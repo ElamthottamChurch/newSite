@@ -50,6 +50,11 @@
       drawer.setAttribute('aria-hidden', String(!open));
       toggleBtn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
+      if (open && closeBtn) {
+        closeBtn.focus();
+      } else if (!open) {
+        toggleBtn.focus();
+      }
     }
 
     toggleBtn.addEventListener('click', () => setOpen(true));
@@ -145,13 +150,16 @@
     const triggers = document.querySelectorAll('[data-video-embed]');
 
     if (!modal || !frame || !triggers.length) return;
+    let lastTrigger = null;
 
-    function openModal(url, title) {
+    function openModal(url, title, triggerEl) {
+      lastTrigger = triggerEl || null;
       if (titleEl) titleEl.textContent = title || 'Parish Video';
       frame.src = url;
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
       document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
     }
 
     function closeModal() {
@@ -159,12 +167,15 @@
       modal.setAttribute('aria-hidden', 'true');
       frame.src = '';
       document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
     }
 
     triggers.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        openModal(btn.getAttribute('data-video-embed'), btn.getAttribute('data-video-title'));
+        openModal(btn.getAttribute('data-video-embed'), btn.getAttribute('data-video-title'), btn);
       });
     });
 
@@ -206,11 +217,36 @@
     sections.forEach((sec) => observer.observe(sec));
   }
 
+  function initTodayScheduleHighlight() {
+    const cards = document.querySelectorAll('[data-schedule-day]');
+    if (!cards.length) return;
+
+    const dayIndex = new Date().getDay(); // 0 = Sun, 3 = Wed, 4 = Thu
+    let todayKey = 'weekday';
+    if (dayIndex === 0) todayKey = 'sunday';
+    else if (dayIndex === 3) todayKey = 'wednesday';
+    else if (dayIndex === 4) todayKey = 'thursday';
+
+    cards.forEach((card) => {
+      if (card.getAttribute('data-schedule-day') === todayKey) {
+        card.classList.add('is-today');
+        const heading = card.querySelector('.schedule-card-head h3');
+        if (heading && !heading.querySelector('.today-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'today-badge';
+          badge.textContent = 'Today';
+          heading.appendChild(badge);
+        }
+      }
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndScrollTop();
     initMobileDrawer();
     initDynamicDates();
     initScheduleFilters();
+    initTodayScheduleHighlight();
     initVicarSearch();
     initVideoModal();
     initTocScrollSpy();

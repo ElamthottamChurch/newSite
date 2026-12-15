@@ -399,13 +399,14 @@ p {
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.3);
   color: #fff;
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   align-items: center;
   justify-content: center;
   font-size: 1.35rem;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .site-header.scrolled .menu-toggle,
@@ -460,8 +461,8 @@ p {
 }
 
 .mobile-close {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   border: 1px solid var(--border-light);
   background: #fff;
@@ -1100,10 +1101,39 @@ p {
 }
 
 .meta-item strong,
+.meta-item a,
+.contact-item strong,
+.contact-item a,
+.footer-links a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.meta-item strong,
 .meta-item a {
   font-size: 0.95rem;
   font-weight: 600;
   color: var(--navy-900);
+}
+
+.today-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  background: var(--gold-500);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-left: 0.4rem;
+}
+
+.schedule-card.is-today {
+  border-color: var(--gold-500);
+  box-shadow: 0 12px 30px rgba(184, 138, 46, 0.14);
 }
 
 .meta-item a:hover {
@@ -1842,11 +1872,14 @@ p {
   background: rgba(255, 255, 255, 0.1);
   border: none;
   color: #fff;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border-radius: 8px;
   cursor: pointer;
   font-size: 1.1rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .modal-video-wrap {
@@ -1967,10 +2000,10 @@ p {
 
 .back-to-top {
   position: fixed;
-  right: 1.35rem;
-  bottom: 1.35rem;
-  width: 44px;
-  height: 44px;
+  right: max(1.15rem, env(safe-area-inset-right));
+  bottom: max(1.15rem, env(safe-area-inset-bottom));
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--navy-900);
   color: #fff;
@@ -2008,6 +2041,20 @@ p {
 
   .toc-box {
     position: static;
+    padding: 1.15rem;
+  }
+
+  .toc-list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .toc-list a {
+    background: var(--bg-ivory);
+    border: 1px solid var(--border-light);
+    padding: 0.45rem 0.85rem;
+    font-size: 0.85rem;
   }
 
   .mission-grid,
@@ -2031,6 +2078,11 @@ p {
     display: inline-flex;
   }
 
+  .hero {
+    min-height: auto;
+    padding: 7rem 0 3.25rem;
+  }
+
   .stats-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2052,14 +2104,28 @@ p {
     grid-template-columns: 1fr;
   }
 
+  .vicar-feature {
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
   .vicar-photo {
-    max-width: 280px;
+    width: min(260px, 100%);
+    margin-inline: auto;
   }
 }
 
 @media (max-width: 600px) {
+  .container {
+    width: min(1220px, calc(100% - 1.5rem));
+  }
+
   .section {
-    padding: 4rem 0;
+    padding: 3.75rem 0;
+  }
+
+  .page-hero {
+    padding: 7.25rem 0 3rem;
   }
 
   .mission-grid,
@@ -2069,6 +2135,37 @@ p {
   .footer-grid,
   .vicar-meta-grid {
     grid-template-columns: 1fr;
+  }
+
+  .schedule-controls {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.4rem;
+    scrollbar-width: none;
+  }
+
+  .schedule-controls::-webkit-scrollbar {
+    display: none;
+  }
+
+  .filter-pill {
+    flex-shrink: 0;
+    min-height: 44px;
+  }
+
+  .schedule-card {
+    padding: 1.35rem;
+  }
+
+  .schedule-card-head {
+    flex-wrap: wrap;
+  }
+
+  .timing-row {
+    flex-wrap: wrap;
+    gap: 0.3rem 0.75rem;
+    min-height: 44px;
   }
 
   .heritage-photos {
@@ -2084,7 +2181,82 @@ p {
     flex-direction: column;
   }
 
+  .visit-card {
+    padding: 1.5rem;
+  }
+
+  .map-frame,
+  .map-frame iframe {
+    min-height: 300px;
+  }
+
   .brand-sub {
     display: none;
+  }
+
+  .priest-contact a,
+  .social-btn,
+  .mobile-nav-list a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    min-height: 46px;
+  }
+
+  .hero-card {
+    padding: 1.25rem;
+  }
+
+  .hero-timing-list li {
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .hero-timing-list span {
+    text-align: left;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  .site-header,
+  .mobile-drawer,
+  .back-to-top,
+  .hero-actions,
+  .schedule-controls,
+  .map-frame,
+  .modal-backdrop,
+  .site-footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .section {
+    padding: 1.5rem 0;
   }
 }
