@@ -129,6 +129,7 @@
         <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#news"><span data-i18n="nav.news">News &amp; Announcements</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#ministries"><span data-i18n="nav.ministries">Ministries &amp; Wards</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#gallery"><span data-i18n="nav.gallery">Photo Gallery</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#visit"><span data-i18n="nav.visit">Visit Parish</span> <i class="bi bi-chevron-right"></i></a></li>
@@ -428,6 +429,110 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parish News & Announcements -->
+    <section id="news" class="section section-cream">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow" data-i18n="news.eyebrow">Parish Bulletin &amp; Feed</span>
+          <h2 data-i18n="news.title">News &amp; Announcements</h2>
+          <p data-i18n="news.sub">Latest parish notices, liturgical updates, and community highlights</p>
+        </div>
+
+        <div class="schedule-controls" role="group" aria-label="Filter parish announcements">
+          <button type="button" class="filter-pill active" data-news-filter="all" aria-pressed="true" data-i18n="news.filter.all">All Updates</button>
+          <button type="button" class="filter-pill" data-news-filter="liturgy" aria-pressed="false" data-i18n="news.filter.liturgy">Liturgy &amp; Devotions</button>
+          <button type="button" class="filter-pill" data-news-filter="feasts" aria-pressed="false" data-i18n="news.filter.feasts">Feasts &amp; Devotions</button>
+          <button type="button" class="filter-pill" data-news-filter="media" aria-pressed="false" data-i18n="news.filter.media">Parish Media</button>
+        </div>
+
+        <div id="news-grid" class="news-grid" aria-live="polite">
+          <article class="news-card is-pinned" data-news-category="liturgy">
+            <div class="news-card-meta">
+              <span class="feast-tag" data-i18n="news.1.cat">Liturgy &amp; Devotions</span>
+              <div class="news-date-group">
+                <span class="news-pin-badge" data-i18n="news.pinned">Pinned</span>
+                <span class="news-date" data-i18n="news.1.date">Every Thursday</span>
+              </div>
+            </div>
+            <h3 data-i18n="news.1.title">Weekly St. Antony Novena &amp; Morning Qurbana</h3>
+            <p data-i18n="news.1.desc">
+              Devotees gather every Thursday morning for Holy Qurbana at 5:00 AM and 6:15 AM, followed by Sapra at 5:55 AM, the Novena of St. Antony the Abbot at 7:15 AM, and Ramsha at 4:00 PM.
+            </p>
+            <div class="news-card-footer">
+              <a href="#timings" class="news-link">
+                <span data-i18n="news.1.cta">View Qurbana Timings</span> <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="news-card" data-news-category="media">
+            <div class="news-card-meta">
+              <span class="feast-tag" data-i18n="news.2.cat">Parish Media</span>
+              <div class="news-date-group">
+                <span class="news-date" data-i18n="news.2.date">Digital Edition</span>
+              </div>
+            </div>
+            <h3 data-i18n="news.2.title">Bava Spandhanam Parish Bulletin Available Online</h3>
+            <p data-i18n="news.2.desc">
+              Read or download the digital PDF edition of our parish magazine and Jubilee bulletin, chronicling parish life, history, and community memories.
+            </p>
+            <div class="news-card-footer">
+              <a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank" rel="noopener noreferrer" class="news-link">
+                <span data-i18n="news.2.cta">Open Bulletin PDF</span> <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="news-card" data-news-category="feasts">
+            <div class="news-card-meta">
+              <span class="feast-tag" data-i18n="news.3.cat">Feasts &amp; Devotions</span>
+              <div class="news-date-group">
+                <span class="news-date" data-i18n="news.3.date">Annual &bull; May 1–31</span>
+              </div>
+            </div>
+            <h3 data-i18n="news.3.title">Marian Devotions at St. George Wayside Chapel, Alappara</h3>
+            <p data-i18n="news.3.desc">
+              Located along the Pala–Thodupuzha road in Alappara, our Wayside Chapel hosts daily evening prayers and annual Vannakkumasam celebrations throughout the month of May.
+            </p>
+            <div class="news-card-footer">
+              <a href="#ministries" class="news-link">
+                <span data-i18n="news.3.cta">Explore Parish Ministries</span> <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="news-card" data-news-category="media">
+            <div class="news-card-meta">
+              <span class="feast-tag" data-i18n="news.4.cat">Parish Media</span>
+              <div class="news-date-group">
+                <span class="news-date" data-i18n="news.4.date">Heritage Film</span>
+              </div>
+            </div>
+            <h3 data-i18n="news.4.title">Watch the 150-Year Parish Heritage Documentary &amp; Broadcasts</h3>
+            <p data-i18n="news.4.desc">
+              Discover the story of our 1872 parish heritage, jubilee celebrations, and liturgical recordings on the official Elamthottam Pally YouTube channel and Facebook.
+            </p>
+            <div class="news-card-footer">
+              <a href="https://www.youtube.com/@elamthottampally2721" target="_blank" rel="noopener noreferrer" class="news-link">
+                <span data-i18n="news.4.cta">Visit YouTube Channel</span> <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="action-group news-actions">
+          <a href="https://www.facebook.com/share/1DaExqZxU9/?mibextid=wwXIfr" target="_blank"
+            rel="noopener noreferrer" class="btn btn-navy">
+            <i class="bi bi-facebook"></i> <span data-i18n="news.cta.fb">View More on Facebook</span>
+          </a>
+          <a href="https://www.youtube.com/@elamthottampally2721" target="_blank"
+            rel="noopener noreferrer" class="btn btn-outline-navy">
+            <i class="bi bi-youtube"></i> <span data-i18n="news.cta.yt">Parish YouTube Channel</span>
+          </a>
         </div>
       </div>
     </section>
@@ -1072,6 +1177,7 @@
           <h4 data-i18n="footer.resources">Parish Resources</h4>
           <ul class="footer-links">
             <li><a href="#timings" data-i18n="footer.link.timings">Holy Qurbana Timings</a></li>
+            <li><a href="#news" data-i18n="footer.link.news">News &amp; Announcements</a></li>
             <li><a href="#ministries" data-i18n="footer.link.ministries">Prayer Wards &amp; Sacraments</a></li>
             <li><a href="#gallery" data-i18n="footer.link.gallery">Photo Gallery</a></li>
             <li><a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" target="_blank"

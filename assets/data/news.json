@@ -1,0 +1,113 @@
+{
+  "maxItems": 10,
+  "items": [
+    {
+      "id": "thursday-novena",
+      "categoryKey": "liturgy",
+      "category": {
+        "en": "Liturgy & Devotions",
+        "ml": "ആരാധനയും നൊവേനയും"
+      },
+      "pinned": true,
+      "date": null,
+      "dateLabel": {
+        "en": "Every Thursday",
+        "ml": "എല്ലാ വ്യാഴാഴ്ചയും"
+      },
+      "title": {
+        "en": "Weekly St. Antony Novena & Morning Qurbana",
+        "ml": "പ്രതിവാര വി. അന്തോനീസ് ബാവ നൊവേനയും കുർബാനയും"
+      },
+      "summary": {
+        "en": "Devotees gather every Thursday morning for Holy Qurbana at 5:00 AM and 6:15 AM, followed by Sapra at 5:55 AM, the Novena of St. Antony the Abbot at 7:15 AM, and Ramsha at 4:00 PM.",
+        "ml": "എല്ലാ വ്യാഴാഴ്ചയും രാവിലെ 5:00-നും 6:15-നും വിശുദ്ധ കുർബാനയും 5:55-ന് സപ്രയും തുടർന്ന് 7:15-ന് വി. അന്തോനീസ് ബാവയുടെ നൊവേനയും വൈകിട്ട് 4:00-ന് റംശയും ഉണ്ടായിരിക്കും."
+      },
+      "link": "#timings",
+      "linkLabel": {
+        "en": "View Qurbana Timings",
+        "ml": "കുർബാന സമയം കാണുക"
+      }
+    },
+    {
+      "id": "bava-spandhanam",
+      "categoryKey": "media",
+      "category": {
+        "en": "Parish Media",
+        "ml": "ഇടവക പ്രസിദ്ധീകരണം"
+      },
+      "pinned": false,
+      "date": null,
+      "dateLabel": {
+        "en": "Digital Edition",
+        "ml": "ഡിജിറ്റൽ പതിപ്പ്"
+      },
+      "title": {
+        "en": "Bava Spandhanam Parish Bulletin Available Online",
+        "ml": "ബാവ സ്പന്ദനം ഇടവക ബുള്ളറ്റിൻ ഓൺലൈനിൽ ലഭ്യമാണ്"
+      },
+      "summary": {
+        "en": "Read or download the digital PDF edition of our parish magazine and Jubilee bulletin, chronicling parish life, history, and community memories.",
+        "ml": "ഇടവകയുടെ ആത്മീയ ജീവിതവും ചരിത്രവും ഓർമ്മകളും ഉൾക്കൊള്ളുന്ന ബാവ സ്പന്ദനം ജൂബിലി ബുള്ളറ്റിൻ PDF ഓൺലൈനായി വായിക്കുകയോ ഡൗൺലോഡ് ചെയ്യുകയോ ചെയ്യാം."
+      },
+      "link": "https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview",
+      "linkLabel": {
+        "en": "Open Bulletin PDF",
+        "ml": "ബുള്ളറ്റിൻ തുറക്കുക"
+      }
+    },
+    {
+      "id": "vannakkumasam-chapel",
+      "categoryKey": "feasts",
+      "category": {
+        "en": "Feasts & Devotions",
+        "ml": "തിരുനാളുകളും ഭക്തിയും"
+      },
+      "pinned": false,
+      "date": null,
+      "dateLabel": {
+        "en": "Annual • May 1–31",
+        "ml": "വാർഷികം • മേയ് 1–31"
+      },
+      "title": {
+        "en": "Marian Devotions at St. George Wayside Chapel, Alappara",
+        "ml": "ആലപ്പാറ വി. ഗീവർഗീസ് വഴിയോര കപ്പേളയിലെ വണക്കമാസം"
+      },
+      "summary": {
+        "en": "Located along the Pala–Thodupuzha road in Alappara, our Wayside Chapel hosts daily evening prayers and annual Vannakkumasam celebrations throughout the month of May.",
+        "ml": "പാലാ–തൊടുപുഴ റോഡരികിൽ ആലപ്പാറയിൽ സ്ഥിതി ചെയ്യുന്ന വഴിയോര കപ്പേളയിൽ എല്ലാ വർഷവും മേയ് 1 മുതൽ 31 വരെ ഭക്തിനിർഭരമായ വണക്കമാസ ആചരണം നടക്കുന്നു."
+      },
+      "link": "#ministries",
+      "linkLabel": {
+        "en": "Explore Parish Ministries",
+        "ml": "ഇടവക ശുശ്രൂഷകൾ കാണുക"
+      }
+    },
+    {
+      "id": "parish-documentary",
+      "categoryKey": "media",
+      "category": {
+        "en": "Parish Media",
+        "ml": "ഇടവക മീഡിയ"
+      },
+      "pinned": false,
+      "date": null,
+      "dateLabel": {
+        "en": "Heritage Film",
+        "ml": "ചരിത്ര ഡോക്യുമെന്ററി"
+      },
+      "title": {
+        "en": "Watch the 150-Year Parish Heritage Documentary & Broadcasts",
+        "ml": "150 വർഷത്തെ ഇടവക പൈതൃക ഡോക്യുമെന്ററിയും സംപ്രേക്ഷണങ്ങളും"
+      },
+      "summary": {
+        "en": "Discover the story of our 1872 parish heritage, jubilee celebrations, and liturgical recordings on the official Elamthottam Pally YouTube channel and Facebook.",
+        "ml": "1872 മുതൽ ഇളന്തോട്ടം ഇടവക സഞ്ചരിച്ച വിശ്വാസപാതയുടെ ഡോക്യുമെന്ററിയും തിരുനാൾ ദൃശ്യങ്ങളും ഇടവകയുടെ ഔദ്യോഗിക യൂട്യൂബ് ചാനലിലും ഫേസ്ബുക്കിലും കാണാവുന്നതാണ്."
+      },
+      "link": "https://www.youtube.com/@elamthottampally2721",
+      "linkLabel": {
+        "en": "Visit YouTube Channel",
+        "ml": "യൂട്യൂബ് ചാനൽ കാണുക"
+      }
+    }
+  ]
+}

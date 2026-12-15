@@ -1120,7 +1120,8 @@ p {
   color: var(--navy-900);
 }
 
-.today-badge {
+.today-badge,
+.news-pin-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
@@ -1229,6 +1230,118 @@ p {
 .feast-card p {
   font-size: 0.93rem;
   margin: 0;
+}
+
+/* ==========================================================================
+   Parish News & Announcements
+   ========================================================================== */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.news-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.news-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-gold);
+}
+
+.news-card.is-pinned {
+  border-color: var(--border-gold);
+  box-shadow: 0 12px 30px rgba(184, 138, 46, 0.12);
+}
+
+.news-card.hidden {
+  display: none;
+}
+
+.news-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.news-card-meta .feast-tag {
+  margin-bottom: 0;
+}
+
+.news-pin-badge {
+  margin-left: 0;
+}
+
+.news-date-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.news-date {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.news-card h3 {
+  font-size: 1.38rem;
+  margin: 0;
+}
+
+.news-card p {
+  font-size: 0.94rem;
+  margin: 0;
+  color: var(--ink-500);
+  flex: 1;
+}
+
+.news-card-footer {
+  margin-top: auto;
+  padding-top: 0.35rem;
+}
+
+.news-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  transition: color var(--transition), gap var(--transition);
+}
+
+.news-link:hover {
+  color: var(--gold-600);
+  gap: 0.65rem;
+}
+
+.news-actions {
+  justify-content: center;
+  margin-top: 2.25rem;
+}
+
+.news-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem;
+  background: var(--bg-white);
+  border: 1px dashed var(--border-light);
+  border-radius: var(--radius-lg);
+  color: var(--ink-500);
 }
 
 /* ==========================================================================
@@ -2105,6 +2218,7 @@ p {
 
   .schedule-grid,
   .feast-grid,
+  .news-grid,
   .institutions-grid,
   .vicar-timeline-grid,
   .vicar-feature,
@@ -2204,8 +2318,13 @@ p {
 
   .priest-contact a,
   .social-btn,
-  .mobile-nav-list a {
+  .mobile-nav-list a,
+  .news-link {
     min-height: 44px;
+  }
+
+  .news-card {
+    padding: 1.35rem;
   }
 }
 
