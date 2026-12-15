@@ -3,18 +3,26 @@
 
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0e223d">
   <title>Our Church &amp; Heritage | St. Antony the Abbot Church, Elamthottam</title>
   <meta name="description"
     content="History and heritage of St. Antony the Abbot Church, Elamthottam — established in 1872, 35th parish of the Eparchy of Pala, consecrated in 2006.">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="St. Antony the Abbot Church, Elamthottam">
+  <meta property="og:title" content="Our Church & Heritage | St. Antony the Abbot Church, Elamthottam">
+  <meta property="og:description"
+    content="Explore the 1872 founding, Thomistic tradition, and 2006 consecration of Elamthottam Pally.">
+  <meta property="og:image" content="assets/img/optimized/churchLarge-1280.jpg">
 
-  <link rel="icon" href="assets/img/custom/logo.png">
-  <link rel="apple-touch-icon" href="assets/img/custom/logo.png">
+  <link rel="icon" href="assets/img/optimized/logo-128.png">
+  <link rel="apple-touch-icon" href="assets/img/optimized/logo-128.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -26,7 +34,11 @@
   <header id="site-header" class="site-header">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/img/custom/logo.png" alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        <picture>
+          <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+          <img src="assets/img/optimized/logo-128.png" width="46" height="46"
+            alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        </picture>
         <span class="brand-text">
           <span class="brand-name">Elamthottam Pally</span>
           <span class="brand-sub">Eparchy of Pala &bull; Est. 1872</span>
@@ -35,27 +47,34 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about_church.html" class="active">Our Church</a></li>
-          <li><a href="about_patron.html">Our Patron</a></li>
-          <li><a href="our_priests.html">Our Priests</a></li>
-          <li><a href="index.html#timings">Qurbana Timings</a></li>
-          <li><a href="#visit" class="nav-cta">Visit Parish</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="about_church.html" class="active" data-i18n="nav.church">Our Church</a></li>
+          <li><a href="about_patron.html" data-i18n="nav.patron">Our Patron</a></li>
+          <li><a href="our_priests.html" data-i18n="nav.priests">Our Priests</a></li>
+          <li><a href="index.html#timings" data-i18n="nav.timings">Qurbana Timings</a></li>
+          <li><a href="#visit" class="nav-cta" data-i18n="nav.visit">Visit Parish</a></li>
         </ul>
       </nav>
 
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
-        aria-controls="mobile-drawer">
-        <i class="bi bi-list"></i>
-      </button>
+      <div class="header-controls">
+        <button type="button" class="lang-btn" data-lang-toggle aria-pressed="false"
+          aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
     </div>
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
         <div class="brand">
-          <img src="assets/img/custom/logo.png" alt="" class="brand-emblem">
+          <picture>
+            <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+            <img src="assets/img/optimized/logo-128.png" width="46" height="46" alt="" class="brand-emblem">
+          </picture>
           <span class="brand-text">
             <span class="brand-name" style="color: var(--navy-900);">Elamthottam Pally</span>
             <span class="brand-sub" style="color: var(--ink-500);">Est. 1872</span>
@@ -66,13 +85,15 @@
         </button>
       </div>
       <ul class="mobile-nav-list">
-        <li><a href="index.html">Home <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="about_church.html" class="active">Our Church <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="about_patron.html">Our Patron <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="more_patron.html">Life of St. Antony <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="our_priests.html">Our Priests <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="index.html#timings">Qurbana Timings <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_church.html" class="active"><span data-i18n="nav.church">Our Church</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_patron.html"><span data-i18n="nav.patron">Our Patron</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
       </ul>
+      <button type="button" class="lang-btn mobile-lang-btn" data-lang-toggle aria-pressed="false"
+        aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
     </div>
   </div>
 
@@ -160,8 +181,11 @@
               <span class="eyebrow">Est. 1872 &bull; PIN 686651</span>
               <h2>St. Antony the Abbot Church, Elamthottam</h2>
               <figure class="editorial-figure">
-                <img src="assets/img/custom/churchLarge.png"
-                  alt="Panoramic view of St. Antony the Abbot Church, Elamthottam">
+                <picture>
+                  <source srcset="assets/img/optimized/churchLarge-1600.webp" type="image/webp">
+                  <img src="assets/img/optimized/churchLarge-1280.jpg" width="1280" height="960"
+                    alt="Panoramic view of St. Antony the Abbot Church, Elamthottam" fetchpriority="high" decoding="async">
+                </picture>
                 <figcaption>
                   Elamthottam Pally is a Syro-Malabar Catholic parish located in Elamthottam, Palai, Kottayam District,
                   Kerala, India (686651).
@@ -193,8 +217,11 @@
             <section id="thomistic-history">
               <h2>Thomistic Tradition &amp; Restoration</h2>
               <figure class="editorial-figure">
-                <img src="assets/img/custom/churchImage1.png"
-                  alt="Stone cross and facade of St. Antony the Abbot Church" loading="lazy">
+                <picture>
+                  <source srcset="assets/img/optimized/churchImage1-900.webp" type="image/webp">
+                  <img src="assets/img/optimized/churchImage1-900.jpg" width="900" height="1200"
+                    alt="Stone cross and facade of St. Antony the Abbot Church" loading="lazy" decoding="async">
+                </picture>
                 <figcaption>
                   The historic open-air granite cross (<em>Kal-kurishu</em>) standing before the sanctuary.
                 </figcaption>
@@ -261,7 +288,11 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/img/custom/logo.png" alt="St. Antony the Abbot Church Logo">
+            <picture>
+              <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+              <img src="assets/img/optimized/logo-128.png" width="48" height="48"
+                alt="St. Antony the Abbot Church Logo" loading="lazy" decoding="async">
+            </picture>
             <div>
               <strong>St. Antony the Abbot Church</strong>
               <span>Elamthottam &bull; Eparchy of Pala</span>

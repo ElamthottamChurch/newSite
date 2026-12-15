@@ -1,0 +1,65 @@
+name: Site Integrity & Link Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  validate-site:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate HTML links, srcset, SEO files, IDs, and CSS
+        shell: pwsh
+        run: |
+          $htmlFiles = Get-ChildItem -Path "*.html"
+          $errors = @()
+
+          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/site.js")) {
+            if (-not (Test-Path $required)) {
+              $errors += "Missing required site file: $required"
+            }
+          }
+
+          foreach ($f in $htmlFiles) {
+            $content = Get-Content $f.FullName -Raw
+
+            $matches = [regex]::Matches($content, '(?:href|src|srcset|data-gallery-src)="([^"]+)"')
+            foreach ($m in $matches) {
+              $val = $m.Groups[1].Value
+              if ($val -match '^(http|https|mailto|tel|#)') { continue }
+              $clean = $val.Split('#')[0].Split('?')[0]
+              if (-not $clean) { continue }
+              if (-not (Test-Path $clean)) {
+                $errors += "$($f.Name): Missing local target '$val'"
+              }
+            }
+
+            $ids = [regex]::Matches($content, 'id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
+            $dups = $ids | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name }
+            if ($dups) {
+              $errors += "$($f.Name): Duplicate IDs found: $($dups -join ', ')"
+            }
+
+            if ($content -notmatch 'viewport-fit=cover') {
+              $errors += "$($f.Name): Missing viewport-fit=cover meta tag"
+            }
+          }
+
+          $css = Get-Content "assets/css/style.css" -Raw
+          $open = ([regex]::Matches($css, '\{')).Count
+          $close = ([regex]::Matches($css, '\}')).Count
+          if ($open -ne $close) {
+            $errors += "assets/css/style.css brace mismatch: $open vs $close"
+          }
+
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_ }
+            exit 1
+          }
+
+          Write-Output "Verified $($htmlFiles.Count) HTML files and CSS ($open/$close braces) with zero broken assets."
