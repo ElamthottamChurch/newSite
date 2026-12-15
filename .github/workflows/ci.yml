@@ -13,20 +13,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate HTML links, srcset, SEO files, IDs, and CSS
+      - name: Validate HTML links, srcset, SEO files, IDs, CSS, and Malayalam i18n keys
         shell: pwsh
         run: |
           $htmlFiles = Get-ChildItem -Path "*.html"
           $errors = @()
 
-          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/site.js")) {
+          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/i18n-ml.js", "assets/js/site.js")) {
             if (-not (Test-Path $required)) {
               $errors += "Missing required site file: $required"
             }
           }
 
+          $mlContent = Get-Content "assets/js/i18n-ml.js" -Raw
+          $mlKeys = [regex]::Matches($mlContent, "'([^']+)':") | ForEach-Object { $_.Groups[1].Value }
+
           foreach ($f in $htmlFiles) {
             $content = Get-Content $f.FullName -Raw
+
+            $keyMatches = [regex]::Matches($content, 'data-(?:i18n|i18n-html|i18n-placeholder|page-title-key|i18n-gallery-title|i18n-gallery-caption|i18n-video-title)="([^"]+)"')
+            foreach ($km in $keyMatches) {
+              $k = $km.Groups[1].Value
+              if ($mlKeys -notcontains $k) {
+                $errors += "$($f.Name): Missing Malayalam translation key '$k'"
+              }
+            }
 
             $matches = [regex]::Matches($content, '(?:href|src|srcset|data-gallery-src)="([^"]+)"')
             foreach ($m in $matches) {
@@ -62,4 +73,4 @@ jobs:
             exit 1
           }
 
-          Write-Output "Verified $($htmlFiles.Count) HTML files and CSS ($open/$close braces) with zero broken assets."
+          Write-Output "Verified $($htmlFiles.Count) HTML files, $($mlKeys.Count) ML keys, and CSS ($open/$close braces) with zero errors."
