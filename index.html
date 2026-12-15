@@ -15,12 +15,12 @@
   <meta property="og:title" content="St. Antony the Abbot Church, Elamthottam | Est. 1872">
   <meta property="og:description"
     content="The only church in Kerala dedicated to St. Antony the Great. Daily Holy Qurbana timings, Thursday novena, parish history, and priest directory.">
-  <meta property="og:image" content="assets/img/custom/churchLarge.png">
+  <meta property="og:image" content="assets/img/optimized/churchLarge-1280.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="St. Antony the Abbot Church, Elamthottam">
   <meta name="twitter:description"
     content="Syro-Malabar Eparchy of Pala (Est. 1872). Qurbana timings, parish history, and St. Antony devotion.">
-  <meta name="twitter:image" content="assets/img/custom/churchLarge.png">
+  <meta name="twitter:image" content="assets/img/optimized/churchLarge-1280.jpg">
 
   <script type="application/ld+json">
   {
@@ -51,13 +51,14 @@
   }
   </script>
 
-  <link rel="icon" href="assets/img/custom/logo.png">
-  <link rel="apple-touch-icon" href="assets/img/custom/logo.png">
+  <link rel="icon" href="assets/img/optimized/logo-128.png">
+  <link rel="apple-touch-icon" href="assets/img/optimized/logo-128.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -70,7 +71,11 @@
   <header id="site-header" class="site-header">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/img/custom/logo.png" alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        <picture>
+          <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+          <img src="assets/img/optimized/logo-128.png" width="46" height="46"
+            alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        </picture>
         <span class="brand-text">
           <span class="brand-name">Elamthottam Pally</span>
           <span class="brand-sub">Eparchy of Pala &bull; Est. 1872</span>
@@ -79,28 +84,35 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="about_church.html">Our Church</a></li>
-          <li><a href="about_patron.html">Our Patron</a></li>
-          <li><a href="our_priests.html">Our Priests</a></li>
-          <li><a href="#timings">Qurbana Timings</a></li>
-          <li><a href="#visit" class="nav-cta">Visit Parish</a></li>
+          <li><a href="index.html" class="active" data-i18n="nav.home">Home</a></li>
+          <li><a href="about_church.html" data-i18n="nav.church">Our Church</a></li>
+          <li><a href="about_patron.html" data-i18n="nav.patron">Our Patron</a></li>
+          <li><a href="our_priests.html" data-i18n="nav.priests">Our Priests</a></li>
+          <li><a href="#timings" data-i18n="nav.timings">Qurbana Timings</a></li>
+          <li><a href="#visit" class="nav-cta" data-i18n="nav.visit">Visit Parish</a></li>
         </ul>
       </nav>
 
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
-        aria-controls="mobile-drawer">
-        <i class="bi bi-list"></i>
-      </button>
+      <div class="header-controls">
+        <button type="button" class="lang-btn" data-lang-toggle aria-pressed="false"
+          aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- Mobile Navigation Drawer -->
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
         <div class="brand">
-          <img src="assets/img/custom/logo.png" alt="" class="brand-emblem">
+          <picture>
+            <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+            <img src="assets/img/optimized/logo-128.png" width="46" height="46" alt="" class="brand-emblem">
+          </picture>
           <span class="brand-text">
             <span class="brand-name" style="color: var(--navy-900);">Elamthottam Pally</span>
             <span class="brand-sub" style="color: var(--ink-500);">Est. 1872</span>
@@ -111,14 +123,18 @@
         </button>
       </div>
       <ul class="mobile-nav-list">
-        <li><a href="index.html" class="active">Home <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="about_church.html">Our Church <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="about_patron.html">Our Patron <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="more_patron.html">Life of St. Antony <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="our_priests.html">Our Priests <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="#timings">Qurbana Timings <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="#visit">Visit &amp; Map <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html" class="active"><span data-i18n="nav.home">Home</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_church.html"><span data-i18n="nav.church">Our Church</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_patron.html"><span data-i18n="nav.patron">Our Patron</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#ministries">Ministries &amp; Wards <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#gallery">Photo Gallery <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#visit"><span data-i18n="nav.visit">Visit Parish</span> <i class="bi bi-chevron-right"></i></a></li>
       </ul>
+      <button type="button" class="lang-btn mobile-lang-btn" data-lang-toggle aria-pressed="false"
+        aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
     </div>
   </div>
 
@@ -132,32 +148,32 @@
           <div>
             <div class="hero-badge">
               <i class="bi bi-stars"></i>
-              <span>Syro-Malabar Eparchy of Pala &bull; Est. 1872</span>
+              <span data-i18n="hero.badge">Syro-Malabar Eparchy of Pala &bull; Est. 1872</span>
             </div>
-            <h1>St. Antony the Abbot Church, Elamthottam</h1>
-            <p class="hero-lead">
+            <h1 data-i18n="hero.title">St. Antony the Abbot Church, Elamthottam</h1>
+            <p class="hero-lead" data-i18n="hero.lead">
               The only church in Kerala dedicated to St. Antony the Great, Father of Christian Monasticism.
               Rooted in living Thomistic heritage and united in daily prayer for over 150 years.
             </p>
             <div class="hero-actions">
               <a href="#timings" class="btn btn-primary">
-                <i class="bi bi-clock"></i> Holy Qurbana Timings
+                <i class="bi bi-clock"></i> <span data-i18n="hero.cta.timings">Holy Qurbana Timings</span>
               </a>
-              <a href="about_church.html" class="btn btn-outline-light">
+              <a href="about_church.html" class="btn btn-outline-light" data-i18n="hero.cta.history">
                 Explore Parish History
               </a>
               <button type="button" class="btn btn-outline-light"
                 data-video-embed="https://www.youtube.com/embed/tl_wcdr1WXo?autoplay=1&rel=0"
                 data-video-title="St. Antony the Abbot Church, Elamthottam">
-                <i class="bi bi-play-circle"></i> Watch Parish Film
+                <i class="bi bi-play-circle"></i> <span data-i18n="hero.cta.film">Watch Parish Film</span>
               </button>
             </div>
           </div>
 
           <aside class="hero-card" aria-label="Key worship timings">
             <div class="hero-card-title">
-              <h2>Worship at a Glance</h2>
-              <span>Weekly</span>
+              <h2 data-i18n="hero.card.title">Worship at a Glance</h2>
+              <span data-i18n="hero.card.freq">Weekly</span>
             </div>
             <ul class="hero-timing-list">
               <li>
@@ -222,7 +238,7 @@
             <p style="font-size: 1.06rem; margin-bottom: 1.1rem;">
               Rooted in apostolic tradition and illuminated by the Spirit, St. Antony the Abbot Church stands as a
               spiritual anchor in Elamthottam. Established in 1872 with 60 families, our parish has grown into a
-              vibrant community of over 310 families within parish boundaries and 40 beyond.
+              vibrant community of over 310 families inside and 40 outside its parish boundaries.
             </p>
             <p style="margin-bottom: 1.75rem;">
               Fiercely faithful to our Thomistic ecclesiastical heritage and consecrated in its present sanctuary by
@@ -241,11 +257,18 @@
 
           <div class="heritage-photos">
             <div class="photo-frame tall">
-              <img src="assets/img/custom/churchImage1.png" alt="St. Antony the Abbot Church courtyard and granite cross"
-                loading="lazy">
+              <picture>
+                <source srcset="assets/img/optimized/churchImage1-900.webp" type="image/webp">
+                <img src="assets/img/optimized/churchImage1-900.jpg" width="900" height="1200"
+                  alt="St. Antony the Abbot Church courtyard and granite cross" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="photo-frame square">
-              <img src="assets/img/custom/churchCropImage.png" alt="Front facade of Elamthottam Church" loading="lazy">
+              <picture>
+                <source srcset="assets/img/optimized/churchCropImage-900.webp" type="image/webp">
+                <img src="assets/img/optimized/churchCropImage-900.jpg" width="900" height="842"
+                  alt="Front facade of Elamthottam Church" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="photo-caption-badge">
               <strong>Consecrated 2006</strong>
@@ -291,9 +314,9 @@
     <section id="timings" class="section section-cream">
       <div class="container">
         <div class="section-header center">
-          <span class="eyebrow">Daily Liturgical Life</span>
-          <h2>Holy Qurbana &amp; Prayer Schedule</h2>
-          <p>
+          <span class="eyebrow" data-i18n="timings.eyebrow">Daily Liturgical Life</span>
+          <h2 data-i18n="timings.title">Holy Qurbana &amp; Prayer Schedule</h2>
+          <p data-i18n="timings.desc">
             Join us in daily worship, Sapra, Ramsa, and weekly novena prayers as we grow together in devotion to
             Christ and our patron, St. Antony the Abbot.
           </p>
@@ -412,10 +435,14 @@
       <div class="container">
         <div class="patron-grid">
           <div class="patron-portrait">
-            <img src="assets/img/custom/anthonisBavaPhoto.png" alt="Statue of St. Antony the Abbot (Anthonis Bava)">
+            <picture>
+              <source srcset="assets/img/optimized/anthonisBavaPhoto-720.webp" type="image/webp">
+              <img src="assets/img/optimized/anthonisBavaPhoto-720.png" width="720" height="1116"
+                alt="Statue of St. Antony the Abbot (Anthonis Bava)" loading="lazy" decoding="async">
+            </picture>
             <div class="patron-portrait-caption">
               <strong>St. Antony of Egypt (251–356)</strong>
-              <span>Father of Christian Monasticism &bull; Anthonis Bava</span>
+              <span data-i18n="patron.prayer">Father of Christian Monasticism &bull; Anthonis Bava</span>
             </div>
           </div>
 
@@ -477,7 +504,11 @@
 
         <article class="vicar-feature">
           <div class="vicar-photo">
-            <img src="assets/img/custom/vicar.png" alt="Rev. Fr. George Ampazhathumkal">
+            <picture>
+              <source srcset="assets/img/optimized/vicar-600.webp" type="image/webp">
+              <img src="assets/img/optimized/vicar-600.jpg" width="440" height="568"
+                alt="Rev. Fr. George Ampazhathumkal" loading="lazy" decoding="async">
+            </picture>
           </div>
           <div>
             <span class="day-badge" style="margin-bottom: 0.75rem; display: inline-block;">Parish Priest &bull; Vicar</span>
@@ -606,8 +637,65 @@
       </div>
     </section>
 
+    <!-- Parish Ministries, Prayer Wards & Sacraments -->
+    <section id="ministries" class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow" data-i18n="ministries.eyebrow">Parish Community</span>
+          <h2 data-i18n="ministries.title">Prayer Wards, Ministries &amp; Sacraments</h2>
+          <p data-i18n="ministries.desc">
+            Active faith formation, family prayer wards, and pastoral care across Elamthottam.
+          </p>
+        </div>
+
+        <div class="ministries-grid">
+          <article class="ministry-card">
+            <div class="card-icon"><i class="bi bi-houses"></i></div>
+            <h3>17 Prayer Wards</h3>
+            <p style="margin: 0; font-size: 0.94rem;">
+              More than 310 families within parish boundaries and 40 outside gather across 17 prayer wards
+              (<em>Kudumba Koottayma</em>) for shared Scripture reading, rosary, and mutual care.
+            </p>
+            <ul class="ministry-list">
+              <li><i class="bi bi-check2-circle"></i> Monthly family prayer gatherings</li>
+              <li><i class="bi bi-check2-circle"></i> Housing &amp; medical support initiatives</li>
+              <li><i class="bi bi-check2-circle"></i> Dukhrana &amp; feast-day participation</li>
+            </ul>
+          </article>
+
+          <article class="ministry-card">
+            <div class="card-icon"><i class="bi bi-people"></i></div>
+            <h3>Formation &amp; Associations</h3>
+            <p style="margin: 0; font-size: 0.94rem;">
+              Guided by our parish priests and DST Sisters, active faith-formation programmes nurture every age
+              group in Gospel living.
+            </p>
+            <ul class="ministry-list">
+              <li><i class="bi bi-check2-circle"></i> Catechism &amp; First Communion preparation</li>
+              <li><i class="bi bi-check2-circle"></i> Youth seminars, camps &amp; liturgical choir</li>
+              <li><i class="bi bi-check2-circle"></i> Women’s &amp; family prayer associations</li>
+            </ul>
+          </article>
+
+          <article class="ministry-card">
+            <div class="card-icon"><i class="bi bi-journal-check"></i></div>
+            <h3>Sacraments &amp; Parish Office</h3>
+            <p style="margin: 0; font-size: 0.94rem;">
+              For Baptism, Matrimony, First Holy Communion, Anointing of the Sick, or Holy Qurbana intentions,
+              contact the parish office.
+            </p>
+            <ul class="ministry-list">
+              <li><i class="bi bi-telephone"></i> <a href="tel:+919447135059">+91 94471 35059</a></li>
+              <li><i class="bi bi-envelope"></i> <a href="mailto:babbapallyelamthottam@gmail.com">babbapallyelamthottam@gmail.com</a></li>
+              <li><i class="bi bi-person-badge"></i> Vicar: <a href="tel:+919496413859">+91 94964 13859</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Parish Institutions & Resources -->
-    <section class="section">
+    <section class="section section-cream">
       <div class="container">
         <div class="section-header center">
           <span class="eyebrow">Parish Life &amp; Media</span>
@@ -618,7 +706,11 @@
         <div class="institutions-grid">
           <article class="media-card">
             <div class="media-card-img">
-              <img src="assets/img/custom/convent.png" alt="DST Convent in Elamthottam" loading="lazy">
+              <picture>
+                <source srcset="assets/img/optimized/convent-900.webp" type="image/webp">
+                <img src="assets/img/optimized/convent-900.jpg" width="900" height="506"
+                  alt="DST Convent in Elamthottam" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="media-card-body">
               <span class="eyebrow">Serving Since 1969</span>
@@ -633,7 +725,11 @@
 
           <article class="media-card">
             <div class="media-card-img">
-              <img src="assets/img/custom/waySideChapel.jpeg" alt="St. George Wayside Chapel at Alappara" loading="lazy">
+              <picture>
+                <source srcset="assets/img/optimized/waySideChapel-900.webp" type="image/webp">
+                <img src="assets/img/optimized/waySideChapel-900.jpg" width="900" height="1062"
+                  alt="St. George Wayside Chapel at Alappara" loading="lazy" decoding="async">
+              </picture>
             </div>
             <div class="media-card-body">
               <span class="eyebrow">Alappara &bull; Pala–Thodupuzha Road</span>
@@ -652,8 +748,8 @@
             data-video-embed="https://www.youtube.com/embed/dCQ-IJFHaPE?autoplay=1&rel=0"
             data-video-title="Novena – St. Antony the Abbot">
             <div class="resource-thumb">
-              <img src="https://img.youtube.com/vi/dCQ-IJFHaPE/hqdefault.jpg"
-                alt="Novena of St. Antony the Abbot video thumbnail" loading="lazy">
+              <img src="https://img.youtube.com/vi/dCQ-IJFHaPE/hqdefault.jpg" width="480" height="360"
+                alt="Novena of St. Antony the Abbot video thumbnail" loading="lazy" decoding="async">
               <span class="play-pill"><i class="bi bi-play-fill"></i> Watch Novena</span>
             </div>
             <div class="resource-body">
@@ -665,7 +761,11 @@
           <a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank"
             rel="noopener noreferrer" class="resource-link-card">
             <div class="resource-thumb">
-              <img src="assets/img/custom/spandhanam.png" alt="Bava Spandhanam parish bulletin cover" loading="lazy">
+              <picture>
+                <source srcset="assets/img/optimized/spandhanam-640.webp" type="image/webp">
+                <img src="assets/img/optimized/spandhanam-640.jpg" width="522" height="678"
+                  alt="Bava Spandhanam parish bulletin cover" loading="lazy" decoding="async">
+              </picture>
               <span class="play-pill"><i class="bi bi-file-earmark-pdf"></i> Open Bulletin</span>
             </div>
             <div class="resource-body">
@@ -677,7 +777,11 @@
           <a href="https://www.youtube.com/@elamthottampally2721" target="_blank" rel="noopener noreferrer"
             class="resource-link-card">
             <div class="resource-thumb">
-              <img src="assets/img/custom/churchLarge.png" alt="Elamthottam Pally YouTube Channel" loading="lazy">
+              <picture>
+                <source srcset="assets/img/optimized/churchLarge-900.webp" type="image/webp">
+                <img src="assets/img/optimized/churchLarge-1280.jpg" width="900" height="675"
+                  alt="Elamthottam Pally YouTube Channel" loading="lazy" decoding="async">
+              </picture>
               <span class="play-pill"><i class="bi bi-youtube"></i> YouTube Channel</span>
             </div>
             <div class="resource-body">
@@ -685,6 +789,109 @@
               <p>Follow feast celebrations, liturgical moments, and parish events online.</p>
             </div>
           </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Parish Photo Gallery -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow" data-i18n="gallery.eyebrow">Sacred Moments</span>
+          <h2 data-i18n="gallery.title">Parish Photo Gallery</h2>
+          <p data-i18n="gallery.desc">Click any photograph to view in full detail.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <button type="button" class="gallery-item"
+            data-gallery-src="assets/img/optimized/churchLarge-1600.webp"
+            data-gallery-title="St. Antony the Abbot Church Grounds"
+            data-gallery-caption="Wide view of the church facade, stone cross, and wayside shrine in Elamthottam.">
+            <picture>
+              <source srcset="assets/img/optimized/churchLarge-900.webp" type="image/webp">
+              <img src="assets/img/optimized/churchLarge-1280.jpg" width="900" height="675"
+                alt="St. Antony the Abbot Church grounds" loading="lazy" decoding="async">
+            </picture>
+            <div class="gallery-caption">
+              <strong>Church Sanctuary Grounds</strong>
+              <span>Elamthottam, Est. 1872</span>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item"
+            data-gallery-src="assets/img/optimized/churchCropImage-900.webp"
+            data-gallery-title="Architectural Church Facade"
+            data-gallery-caption="Consecrated by Mar Joseph Kallarangatt on 26 November 2006.">
+            <picture>
+              <source srcset="assets/img/optimized/churchCropImage-900.webp" type="image/webp">
+              <img src="assets/img/optimized/churchCropImage-900.jpg" width="900" height="842"
+                alt="Church facade at sunrise" loading="lazy" decoding="async">
+            </picture>
+            <div class="gallery-caption">
+              <strong>Church Facade</strong>
+              <span>Consecrated 26 November 2006</span>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item"
+            data-gallery-src="assets/img/optimized/churchImage1-900.webp"
+            data-gallery-title="Historic Open-Air Granite Cross"
+            data-gallery-caption="The Kal-kurishu standing in the courtyard before the church entrance.">
+            <picture>
+              <source srcset="assets/img/optimized/churchImage1-900.webp" type="image/webp">
+              <img src="assets/img/optimized/churchImage1-900.jpg" width="900" height="1200"
+                alt="Historic open-air granite cross" loading="lazy" decoding="async">
+            </picture>
+            <div class="gallery-caption">
+              <strong>Historic Granite Cross</strong>
+              <span>Nazrani Architectural Heritage</span>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item"
+            data-gallery-src="assets/img/optimized/convent-900.webp"
+            data-gallery-title="DST Convent, Elamthottam"
+            data-gallery-caption="Serving the parish community since 1969 through faith formation and outreach.">
+            <picture>
+              <source srcset="assets/img/optimized/convent-900.webp" type="image/webp">
+              <img src="assets/img/optimized/convent-900.jpg" width="900" height="506"
+                alt="DST Convent building" loading="lazy" decoding="async">
+            </picture>
+            <div class="gallery-caption">
+              <strong>DST Convent</strong>
+              <span>Serving Since 1969</span>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item"
+            data-gallery-src="assets/img/optimized/waySideChapel-900.webp"
+            data-gallery-title="St. George Wayside Chapel, Alappara"
+            data-gallery-caption="Located along the Pala–Thodupuzha road; celebrates Vannakkumasam every May.">
+            <picture>
+              <source srcset="assets/img/optimized/waySideChapel-900.webp" type="image/webp">
+              <img src="assets/img/optimized/waySideChapel-900.jpg" width="900" height="1062"
+                alt="St. George Wayside Chapel at Alappara" loading="lazy" decoding="async">
+            </picture>
+            <div class="gallery-caption">
+              <strong>St. George Wayside Chapel</strong>
+              <span>Alappara &bull; Pala–Thodupuzha Road</span>
+            </div>
+          </button>
+
+          <button type="button" class="gallery-item"
+            data-gallery-src="assets/img/optimized/AnthonisBava_drawing-1000.webp"
+            data-gallery-title="St. Antony the Abbot (Anthonis Bava)"
+            data-gallery-caption="Classical depiction honoring the Father of Christian Monasticism (251–356).">
+            <picture>
+              <source srcset="assets/img/optimized/AnthonisBava_drawing-1000.webp" type="image/webp">
+              <img src="assets/img/optimized/AnthonisBava_drawing-1000.jpg" width="1000" height="680"
+                alt="Classical artwork of St. Antony the Abbot" loading="lazy" decoding="async">
+            </picture>
+            <div class="gallery-caption">
+              <strong>St. Antony the Abbot</strong>
+              <span>Patron of Elamthottam Parish</span>
+            </div>
+          </button>
         </div>
       </div>
     </section>
@@ -774,13 +981,44 @@
     </div>
   </div>
 
+  <!-- Photo Gallery Lightbox Modal -->
+  <div id="gallery-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="gallery-modal-title">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="gallery-modal-title">Parish Photo</h3>
+        <button id="gallery-modal-close" class="modal-close" type="button" aria-label="Close photo viewer">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="gallery-modal-body">
+        <img id="gallery-modal-img" src="assets/img/optimized/churchLarge-1280.jpg" alt="Parish photo preview">
+        <div class="gallery-modal-bar">
+          <span id="gallery-modal-caption"></span>
+          <div class="gallery-nav-group">
+            <button id="gallery-prev" class="modal-close" type="button" aria-label="Previous photo">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <button id="gallery-next" class="modal-close" type="button" aria-label="Next photo">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/img/custom/logo.png" alt="St. Antony the Abbot Church Logo">
+            <picture>
+              <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+              <img src="assets/img/optimized/logo-128.png" width="48" height="48"
+                alt="St. Antony the Abbot Church Logo" loading="lazy" decoding="async">
+            </picture>
             <div>
               <strong>St. Antony the Abbot Church</strong>
               <span>Elamthottam &bull; Eparchy of Pala</span>
@@ -817,12 +1055,12 @@
           <h4>Parish Resources</h4>
           <ul class="footer-links">
             <li><a href="#timings">Holy Qurbana Timings</a></li>
+            <li><a href="#ministries">Prayer Wards &amp; Sacraments</a></li>
+            <li><a href="#gallery">Photo Gallery</a></li>
             <li><a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" target="_blank"
                 rel="noopener noreferrer">St. Antony Novena</a></li>
             <li><a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank"
                 rel="noopener noreferrer">Bava Spandhanam</a></li>
-            <li><a href="https://www.palaidiocese.com/priest-profile/401" target="_blank"
-                rel="noopener noreferrer">Diocese Vicar Profile</a></li>
           </ul>
         </div>
 

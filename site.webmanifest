@@ -1,0 +1,21 @@
+{
+  "name": "St. Antony the Abbot Church, Elamthottam",
+  "short_name": "Elamthottam Pally",
+  "description": "Syro-Malabar Eparchy of Pala (Est. 1872) — Holy Qurbana timings, parish history, patron saint, and priest directory.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#0e223d",
+  "icons": [
+    {
+      "src": "assets/img/optimized/logo-128.png",
+      "sizes": "128x128",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/img/optimized/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

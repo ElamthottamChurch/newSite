@@ -13,15 +13,16 @@
   <meta property="og:title" content="Our Patron — St. Antony of Egypt | Elamthottam Pally">
   <meta property="og:description"
     content="Life and devotion of St. Antony the Great (251–356), Father of Christian Monasticism.">
-  <meta property="og:image" content="assets/img/custom/anthonisBavaPhoto.png">
+  <meta property="og:image" content="assets/img/optimized/anthonisBavaPhoto-720.png">
 
-  <link rel="icon" href="assets/img/custom/logo.png">
-  <link rel="apple-touch-icon" href="assets/img/custom/logo.png">
+  <link rel="icon" href="assets/img/optimized/logo-128.png">
+  <link rel="apple-touch-icon" href="assets/img/optimized/logo-128.png">
+  <link rel="manifest" href="site.webmanifest">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
   <link rel="stylesheet" href="assets/css/style.css">
@@ -33,7 +34,11 @@
   <header id="site-header" class="site-header">
     <div class="container nav-inner">
       <a href="index.html" class="brand">
-        <img src="assets/img/custom/logo.png" alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        <picture>
+          <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+          <img src="assets/img/optimized/logo-128.png" width="46" height="46"
+            alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        </picture>
         <span class="brand-text">
           <span class="brand-name">Elamthottam Pally</span>
           <span class="brand-sub">Eparchy of Pala &bull; Est. 1872</span>
@@ -42,27 +47,34 @@
 
       <nav aria-label="Main navigation">
         <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about_church.html">Our Church</a></li>
-          <li><a href="about_patron.html" class="active">Our Patron</a></li>
-          <li><a href="our_priests.html">Our Priests</a></li>
-          <li><a href="index.html#timings">Qurbana Timings</a></li>
-          <li><a href="index.html#visit" class="nav-cta">Visit Parish</a></li>
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="about_church.html" data-i18n="nav.church">Our Church</a></li>
+          <li><a href="about_patron.html" class="active" data-i18n="nav.patron">Our Patron</a></li>
+          <li><a href="our_priests.html" data-i18n="nav.priests">Our Priests</a></li>
+          <li><a href="index.html#timings" data-i18n="nav.timings">Qurbana Timings</a></li>
+          <li><a href="index.html#visit" class="nav-cta" data-i18n="nav.visit">Visit Parish</a></li>
         </ul>
       </nav>
 
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
-        aria-controls="mobile-drawer">
-        <i class="bi bi-list"></i>
-      </button>
+      <div class="header-controls">
+        <button type="button" class="lang-btn" data-lang-toggle aria-pressed="false"
+          aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
     </div>
   </header>
 
   <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
-    <div class="mobile-drawer-panel" role="dialog" aria-label="Mobile Navigation">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
       <div class="mobile-drawer-header">
         <div class="brand">
-          <img src="assets/img/custom/logo.png" alt="" class="brand-emblem">
+          <picture>
+            <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+            <img src="assets/img/optimized/logo-128.png" width="46" height="46" alt="" class="brand-emblem">
+          </picture>
           <span class="brand-text">
             <span class="brand-name" style="color: var(--navy-900);">Elamthottam Pally</span>
             <span class="brand-sub" style="color: var(--ink-500);">Est. 1872</span>
@@ -73,13 +85,15 @@
         </button>
       </div>
       <ul class="mobile-nav-list">
-        <li><a href="index.html">Home <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="about_church.html">Our Church <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="about_patron.html" class="active">Our Patron <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="more_patron.html">Life of St. Antony <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="our_priests.html">Our Priests <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="index.html#timings">Qurbana Timings <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_church.html"><span data-i18n="nav.church">Our Church</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_patron.html" class="active"><span data-i18n="nav.patron">Our Patron</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
       </ul>
+      <button type="button" class="lang-btn mobile-lang-btn" data-lang-toggle aria-pressed="false"
+        aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
     </div>
   </div>
 
@@ -107,10 +121,14 @@
       <div class="container">
         <div class="split-grid" style="align-items: start; margin-bottom: 3.5rem;">
           <div class="patron-portrait" style="background: radial-gradient(circle at 50% 40%, #f6ecd4 0%, #0e223d 92%);">
-            <img src="assets/img/custom/anthonisBavaPhoto.png" alt="Statue of St. Antony the Abbot (Anthonis Bava)">
+            <picture>
+              <source srcset="assets/img/optimized/anthonisBavaPhoto-720.webp" type="image/webp">
+              <img src="assets/img/optimized/anthonisBavaPhoto-720.png" width="720" height="1116"
+                alt="Statue of St. Antony the Abbot (Anthonis Bava)" fetchpriority="high" decoding="async">
+            </picture>
             <div class="patron-portrait-caption">
               <strong>St. Antony of Egypt (251–356)</strong>
-              <span>Born 20 January 251 &bull; Qiman al-Arus, Egypt</span>
+              <span data-i18n="patron.prayer">Born 20 January 251 &bull; Qiman al-Arus, Egypt</span>
             </div>
           </div>
 
@@ -160,7 +178,8 @@
             enduring title, <strong>Father of Christian Monasticism</strong>.
           </p>
 
-          <div style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light);">
+          <div
+            style="display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; padding-top: 1.75rem; border-top: 1px solid var(--border-light);">
             <a href="more_patron.html" class="btn btn-navy">
               Read Complete Chronicle &amp; Teachings <i class="bi bi-arrow-right"></i>
             </a>
@@ -179,7 +198,11 @@
       <div class="footer-grid">
         <div>
           <div class="footer-brand">
-            <img src="assets/img/custom/logo.png" alt="St. Antony the Abbot Church Logo">
+            <picture>
+              <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+              <img src="assets/img/optimized/logo-128.png" width="48" height="48"
+                alt="St. Antony the Abbot Church Logo" loading="lazy" decoding="async">
+            </picture>
             <div>
               <strong>St. Antony the Abbot Church</strong>
               <span>Elamthottam &bull; Eparchy of Pala</span>
