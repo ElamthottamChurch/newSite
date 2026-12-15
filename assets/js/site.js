@@ -1,73 +1,20 @@
 /**
  * St. Antony the Abbot Church, Elamthottam
- * Site interactivity: navigation, focus trapping, bilingual toggle, liturgy filters,
- * dynamic feast dates, vicar search, video & gallery modals, and TOC scroll-spy.
+ * Site interactivity: navigation, focus trapping, full bilingual EN/ML engine,
+ * liturgy filters, dynamic feast dates, vicar search, video & gallery modals, TOC scroll-spy.
  */
 (function () {
   'use strict';
 
-  const TRANSLATIONS = {
-    en: {
-      'nav.home': 'Home',
-      'nav.church': 'Our Church',
-      'nav.patron': 'Our Patron',
-      'nav.life': 'Life of St. Antony',
-      'nav.priests': 'Our Priests',
-      'nav.timings': 'Qurbana Timings',
-      'nav.visit': 'Visit Parish',
-      'hero.badge': 'Syro-Malabar Eparchy of Pala \u2022 Est. 1872',
-      'hero.title': 'St. Antony the Abbot Church, Elamthottam',
-      'hero.lead':
-        'The only church in Kerala dedicated to St. Antony the Great, Father of Christian Monasticism. Rooted in living Thomistic heritage and united in daily prayer for over 150 years.',
-      'hero.cta.timings': 'Holy Qurbana Timings',
-      'hero.cta.history': 'Explore Parish History',
-      'hero.cta.film': 'Watch Parish Film',
-      'hero.card.title': 'Worship at a Glance',
-      'hero.card.freq': 'Weekly',
-      'timings.eyebrow': 'Daily Liturgical Life',
-      'timings.title': 'Holy Qurbana & Prayer Schedule',
-      'timings.desc':
-        'Join us in daily worship, Sapra, Ramsa, and weekly novena prayers as we grow together in devotion to Christ and our patron, St. Antony the Abbot.',
-      'patron.prayer': 'St. Antony the Abbot, pray for us.',
-      'ministries.eyebrow': 'Parish Community',
-      'ministries.title': 'Prayer Wards, Ministries & Sacraments',
-      'ministries.desc':
-        'Active faith formation, family prayer wards, and pastoral care across Elamthottam.',
-      'gallery.eyebrow': 'Sacred Moments',
-      'gallery.title': 'Parish Photo Gallery',
-      'gallery.desc': 'Click any photograph to view in full detail.'
-    },
-    ml: {
-      'nav.home': '\u0d39\u0d4b\u0d02',
-      'nav.church': '\u0d07\u0d1f\u0d35\u0d15\u0d2f\u0d46 \u0d15\u0d41\u0d31\u0d3f\u0d1a\u0d4d\u0d1a\u0d4d',
-      'nav.patron': '\u0d2e\u0d27\u0d4d\u0d2f\u0d38\u0d4d\u0d25\u0d7b',
-      'nav.life': '\u0d35\u0d3f. \u0d05\u0d28\u0d4d\u0d24\u0d4b\u0d28\u0d40\u0d38\u0d4d \u0d2c\u0d3e\u0d35\u0d3e',
-      'nav.priests': '\u0d35\u0d48\u0d26\u0d3f\u0d15\u0d7c',
-      'nav.timings': '\u0d15\u0d41\u0d7c\u0d2c\u0d3e\u0d28 \u0d38\u0d2e\u0d2f\u0d02',
-      'nav.visit': '\u0d38\u0d28\u0d4d\u0d26\u0d7c\u0d36\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15',
-      'hero.badge': '\u0d2a\u0d3e\u0d32\u0d3e \u0d30\u0d42\u0d2a\u0d24 \u2022 \u0d38\u0d4d\u0d25\u0d3e\u0d2a\u0d3f\u0d24\u0d02 1872',
-      'hero.title': '\u0d35\u0d3f. \u0d05\u0d28\u0d4d\u0d24\u0d4b\u0d28\u0d40\u0d38\u0d4d \u0d2c\u0d3e\u0d35\u0d3e \u0d2a\u0d33\u0d4d\u0d33\u0d3f, \u0d07\u0d33\u0d28\u0d4d\u0d24\u0d4b\u0d1f\u0d4d\u0d1f\u0d02',
-      'hero.lead':
-        '\u0d15\u0d4d\u0d30\u0d3f\u0d38\u0d4d\u0d24\u0d40\u0d2f \u0d38\u0d28\u0d4d\u0d2f\u0d3e\u0d38\u0d24\u0d4d\u0d24\u0d3f\u0d28\u0d4d\u0d31\u0d46 \u0d2a\u0d3f\u0d24\u0d3e\u0d35\u0d3e\u0d2f \u0d35\u0d3f. \u0d05\u0d28\u0d4d\u0d24\u0d4b\u0d28\u0d40\u0d38\u0d4d \u0d2c\u0d3e\u0d35\u0d3e\u0d2f\u0d4d\u0d15\u0d4d\u0d15\u0d4d \u0d15\u0d47\u0d30\u0d33\u0d24\u0d4d\u0d24\u0d3f\u0d7d \u0d38\u0d2e\u0d7c\u0d2a\u0d4d\u0d2a\u0d3f\u0d15\u0d4d\u0d15\u0d2a\u0d4d\u0d2a\u0d46\u0d1f\u0d4d\u0d1f \u0d0f\u0d15 \u0d26\u0d47\u0d35\u0d3e\u0d32\u0d2f\u0d02. 150 \u0d35\u0d7c\u0d37\u0d24\u0d4d\u0d24\u0d3f\u0d32\u0d27\u0d3f\u0d15\u0d02 \u0d2a\u0d3e\u0d30\u0d2e\u0d4d\u0d2a\u0d30\u0d4d\u0d2f\u0d35\u0d41\u0d02 \u0d35\u0d3f\u0d36\u0d4d\u0d35\u0d3e\u0d38\u0d2a\u0d48\u0d24\u0d43\u0d15\u0d35\u0d41\u0d02.',
-      'hero.cta.timings': '\u0d35\u0d3f. \u0d15\u0d41\u0d7c\u0d2c\u0d3e\u0d28 \u0d38\u0d2e\u0d2f\u0d02',
-      'hero.cta.history': '\u0d07\u0d1f\u0d35\u0d15 \u0d1a\u0d30\u0d3f\u0d24\u0d4d\u0d30\u0d02',
-      'hero.cta.film': '\u0d2a\u0d33\u0d4d\u0d33\u0d3f \u0d35\u0d40\u0d21\u0d3f\u0d2f\u0d4b',
-      'hero.card.title': '\u0d2a\u0d4d\u0d30\u0d27\u0d3e\u0d28 \u0d06\u0d30\u0d3e\u0d27\u0d28\u0d3e \u0d38\u0d2e\u0d2f\u0d02',
-      'hero.card.freq': '\u0d06\u0d34\u0d4d\u0d1a\u0d24\u0d4b\u0d31\u0d41\u0d02',
-      'timings.eyebrow': '\u0d05\u0d28\u0d41\u0d26\u0d3f\u0d28 \u0d06\u0d30\u0d3e\u0d27\u0d28',
-      'timings.title': '\u0d35\u0d3f\u0d36\u0d41\u0d26\u0d4d\u0d27 \u0d15\u0d41\u0d7c\u0d2c\u0d3e\u0d28 & \u0d2a\u0d4d\u0d30\u0d3e\u0d7c\u0d24\u0d4d\u0d25\u0d28\u0d3e \u0d38\u0d2e\u0d2f\u0d15\u0d4d\u0d30\u0d2e\u0d02',
-      'timings.desc':
-        '\u0d26\u0d3f\u0d35\u0d38\u0d47\u0d28\u0d2f\u0d41\u0d33\u0d4d\u0d33 \u0d35\u0d3f. \u0d15\u0d41\u0d7c\u0d2c\u0d3e\u0d28, \u0d38\u0d2a\u0d4d\u0d30, \u0d31\u0d02\u0d36, \u0d35\u0d4d\u0d2f\u0d3e\u0d34\u0d3e\u0d34\u0d4d\u0d1a \u0d28\u0d4a\u0d35\u0d47\u0d28 \u0d0e\u0d28\u0d4d\u0d28\u0d3f\u0d35\u0d2f\u0d3f\u0d7d \u0d2a\u0d19\u0d4d\u0d15\u0d46\u0d1f\u0d41\u0d15\u0d4d\u0d15\u0d41\u0d15.',
-      'patron.prayer': '\u0d35\u0d3f. \u0d05\u0d28\u0d4d\u0d24\u0d4b\u0d28\u0d40\u0d38\u0d4d \u0d2c\u0d3e\u0d35\u0d3e\u0d2f\u0d47, \u0d1e\u0d19\u0d4d\u0d19\u0d7e\u0d15\u0d4d\u0d15\u0d41\u0d35\u0d47\u0d23\u0d4d\u0d1f\u0d3f \u0d05\u0d2a\u0d47\u0d15\u0d4d\u0d37\u0d3f\u0d15\u0d4d\u0d15\u0d23\u0d2e\u0d47.',
-      'ministries.eyebrow': '\u0d07\u0d1f\u0d35\u0d15 \u0d1c\u0d40\u0d35\u0d3f\u0d24\u0d02',
-      'ministries.title': '\u0d15\u0d41\u0d1f\u0d41\u0d02\u0d2c\u0d15\u0d4d\u0d15\u0d42\u0d1f\u0d4d\u0d1f\u0d3e\u0d2f\u0d4d\u0d2e\u0d15\u0d7e, \u0d2d\u0d15\u0d4d\u0d24\u0d38\u0d02\u0d18\u0d1f\u0d28\u0d15\u0d7e & \u0d15\u0d42\u0d26\u0d3e\u0d36\u0d15\u0d7e',
-      'ministries.desc':
-        '17 \u0d2a\u0d4d\u0d30\u0d3e\u0d7c\u0d24\u0d4d\u0d25\u0d28\u0d3e \u0d35\u0d3e\u0d7c\u0d21\u0d41\u0d15\u0d33\u0d41\u0d02 \u0d35\u0d3f\u0d36\u0d4d\u0d35\u0d3e\u0d38 \u0d2a\u0d30\u0d3f\u0d36\u0d40\u0d32\u0d28\u0d35\u0d41\u0d02 \u0d05\u0d1c\u0d2a\u0d3e\u0d32\u0d28 \u0d38\u0d47\u0d35\u0d28\u0d19\u0d4d\u0d19\u0d33\u0d41\u0d02.',
-      'gallery.eyebrow': '\u0d2a\u0d35\u0d3f\u0d24\u0d4d\u0d30 \u0d26\u0d43\u0d36\u0d4d\u0d2f\u0d19\u0d4d\u0d19\u0d7e',
-      'gallery.title': '\u0d07\u0d1f\u0d35\u0d15 \u0d2b\u0d4b\u0d1f\u0d4d\u0d1f\u0d4b \u0d17\u0d4d\u0d2f\u0d3e\u0d32\u0d31\u0d3f',
-      'gallery.desc': '\u0d35\u0d32\u0d41\u0d24\u0d3e\u0d2f\u0d3f \u0d15\u0d3e\u0d23\u0d41\u0d28\u0d4d\u0d28\u0d24\u0d3f\u0d28\u0d4d \u0d1a\u0d3f\u0d24\u0d4d\u0d30\u0d24\u0d4d\u0d24\u0d3f\u0d7d \u0d15\u0d4d\u0d32\u0d3f\u0d15\u0d4d\u0d15\u0d4d \u0d1a\u0d46\u0d2f\u0d4d\u0d2f\u0d41\u0d15.'
-    }
-  };
+  const ML_DICT = window.ELAMTHOTTAM_I18N_ML || {};
+  const ORIG_TEXT = new WeakMap();
+  const ORIG_HTML = new WeakMap();
+  const ORIG_PLACEHOLDER = new WeakMap();
+  let origPageTitle = document.title;
+
+  function getLang() {
+    return document.documentElement.getAttribute('lang') === 'ml' ? 'ml' : 'en';
+  }
 
   function padDay(n) {
     return String(n).padStart(2, '0');
@@ -166,44 +113,6 @@
     });
   }
 
-  function initLanguageToggle() {
-    const buttons = document.querySelectorAll('[data-lang-toggle]');
-    if (!buttons.length) return;
-
-    function applyLang(lang) {
-      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-      document.documentElement.setAttribute('lang', lang);
-
-      document.querySelectorAll('[data-i18n]').forEach((el) => {
-        const key = el.getAttribute('data-i18n');
-        if (dict[key]) {
-          el.textContent = dict[key];
-        }
-      });
-
-      buttons.forEach((btn) => {
-        btn.textContent = lang === 'ml' ? 'EN' : '\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02';
-        btn.setAttribute(
-          'aria-label',
-          lang === 'ml' ? 'Switch language to English' : 'Switch language to Malayalam'
-        );
-        btn.setAttribute('aria-pressed', String(lang === 'ml'));
-      });
-    }
-
-    const saved = localStorage.getItem('elamthottam_lang') || 'en';
-    applyLang(saved);
-
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('lang') || 'en';
-        const next = current === 'ml' ? 'en' : 'ml';
-        localStorage.setItem('elamthottam_lang', next);
-        applyLang(next);
-      });
-    });
-  }
-
   function initDynamicDates() {
     const year = new Date().getFullYear();
 
@@ -220,6 +129,36 @@
     if (antonyEl) {
       antonyEl.textContent = padDay(getLastSundayOfMonth(year, 10));
     }
+  }
+
+  function updateTodayBadgeText(lang) {
+    document.querySelectorAll('.today-badge').forEach((badge) => {
+      badge.textContent = lang === 'ml' ? '\u0d07\u0d28\u0d4d\u0d28\u0d4d' : 'Today';
+    });
+  }
+
+  function initTodayScheduleHighlight() {
+    const cards = document.querySelectorAll('[data-schedule-day]');
+    if (!cards.length) return;
+
+    const dayIndex = new Date().getDay();
+    let todayKey = 'weekday';
+    if (dayIndex === 0) todayKey = 'sunday';
+    else if (dayIndex === 3) todayKey = 'wednesday';
+    else if (dayIndex === 4) todayKey = 'thursday';
+
+    cards.forEach((card) => {
+      if (card.getAttribute('data-schedule-day') === todayKey) {
+        card.classList.add('is-today');
+        const head = card.querySelector('.schedule-card-head > div');
+        if (head && !head.querySelector('.today-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'today-badge';
+          badge.textContent = getLang() === 'ml' ? '\u0d07\u0d28\u0d4d\u0d28\u0d4d' : 'Today';
+          head.appendChild(badge);
+        }
+      }
+    });
   }
 
   function initScheduleFilters() {
@@ -245,29 +184,7 @@
     });
   }
 
-  function initTodayScheduleHighlight() {
-    const cards = document.querySelectorAll('[data-schedule-day]');
-    if (!cards.length) return;
-
-    const dayIndex = new Date().getDay();
-    let todayKey = 'weekday';
-    if (dayIndex === 0) todayKey = 'sunday';
-    else if (dayIndex === 3) todayKey = 'wednesday';
-    else if (dayIndex === 4) todayKey = 'thursday';
-
-    cards.forEach((card) => {
-      if (card.getAttribute('data-schedule-day') === todayKey) {
-        card.classList.add('is-today');
-        const heading = card.querySelector('.schedule-card-head h3');
-        if (heading && !heading.querySelector('.today-badge')) {
-          const badge = document.createElement('span');
-          badge.className = 'today-badge';
-          badge.textContent = 'Today';
-          heading.appendChild(badge);
-        }
-      }
-    });
-  }
+  let refreshVicarCount = null;
 
   function initVicarSearch() {
     const input = document.getElementById('vicar-search');
@@ -275,24 +192,117 @@
     const countEl = document.getElementById('vicar-count');
     if (!input || !items.length) return;
 
+    items.forEach((item) => {
+      if (!item.hasAttribute('data-en-search')) {
+        item.setAttribute('data-en-search', item.textContent.toLowerCase());
+      }
+    });
+
     function updateFilter() {
       const q = input.value.trim().toLowerCase();
       let shown = 0;
 
       items.forEach((item) => {
-        const text = item.textContent.toLowerCase();
-        const match = !q || text.includes(q);
+        const currentText = item.textContent.toLowerCase();
+        const enText = item.getAttribute('data-en-search') || '';
+        const match = !q || currentText.includes(q) || enText.includes(q);
         item.classList.toggle('hidden', !match);
         if (match) shown += 1;
       });
 
       if (countEl) {
-        countEl.textContent = `${shown} of ${items.length} former vicars`;
+        countEl.textContent =
+          getLang() === 'ml'
+            ? `${items.length} \u0d2e\u0d41\u0d7b \u0d35\u0d3f\u0d15\u0d3e\u0d30\u0d3f\u0d2e\u0d3e\u0d30\u0d3f\u0d7d ${shown} \u0d2a\u0d47\u0d7c`
+            : `${shown} of ${items.length} former vicars`;
       }
     }
 
+    refreshVicarCount = updateFilter;
     input.addEventListener('input', updateFilter);
     updateFilter();
+  }
+
+  function initLanguageToggle() {
+    const buttons = document.querySelectorAll('[data-lang-toggle]');
+    if (!buttons.length) return;
+
+    origPageTitle = document.title;
+
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      ORIG_TEXT.set(el, el.textContent);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      ORIG_HTML.set(el, el.innerHTML);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      ORIG_PLACEHOLDER.set(el, el.getAttribute('placeholder') || '');
+    });
+
+    function applyLang(lang) {
+      const isMl = lang === 'ml';
+      document.documentElement.setAttribute('lang', lang);
+
+      const titleKey = document.documentElement.getAttribute('data-page-title-key');
+      if (isMl && titleKey && ML_DICT[titleKey]) {
+        document.title = ML_DICT[titleKey];
+      } else {
+        document.title = origPageTitle;
+      }
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (isMl && ML_DICT[key]) {
+          el.textContent = ML_DICT[key];
+        } else if (ORIG_TEXT.has(el)) {
+          el.textContent = ORIG_TEXT.get(el);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-html');
+        if (isMl && ML_DICT[key]) {
+          el.innerHTML = ML_DICT[key];
+        } else if (ORIG_HTML.has(el)) {
+          el.innerHTML = ORIG_HTML.get(el);
+        }
+      });
+
+      document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        if (isMl && ML_DICT[key]) {
+          el.setAttribute('placeholder', ML_DICT[key]);
+        } else if (ORIG_PLACEHOLDER.has(el)) {
+          el.setAttribute('placeholder', ORIG_PLACEHOLDER.get(el));
+        }
+      });
+
+      buttons.forEach((btn) => {
+        btn.textContent = isMl ? 'EN' : '\u0d2e\u0d32\u0d2f\u0d3e\u0d33\u0d02';
+        btn.setAttribute(
+          'aria-label',
+          isMl ? 'Switch language to English' : 'Switch language to Malayalam'
+        );
+        btn.setAttribute('aria-pressed', String(isMl));
+      });
+
+      initDynamicDates();
+      updateTodayBadgeText(lang);
+      if (typeof refreshVicarCount === 'function') {
+        refreshVicarCount();
+      }
+    }
+
+    const saved = localStorage.getItem('elamthottam_lang') || 'en';
+    applyLang(saved);
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const next = getLang() === 'ml' ? 'en' : 'ml';
+        localStorage.setItem('elamthottam_lang', next);
+        applyLang(next);
+      });
+    });
   }
 
   function initVideoModal() {
@@ -305,9 +315,14 @@
     if (!modal || !frame || !triggers.length) return;
     let lastTrigger = null;
 
-    function openModal(url, title, triggerEl) {
-      lastTrigger = triggerEl || null;
-      if (titleEl) titleEl.textContent = title || 'Parish Video';
+    function openModal(btn) {
+      lastTrigger = btn || null;
+      const url = btn.getAttribute('data-video-embed');
+      const key = btn.getAttribute('data-i18n-video-title');
+      const fallback = btn.getAttribute('data-video-title') || 'Parish Video';
+      if (titleEl) {
+        titleEl.textContent = getLang() === 'ml' && key && ML_DICT[key] ? ML_DICT[key] : fallback;
+      }
       frame.src = url;
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
@@ -328,7 +343,7 @@
     triggers.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        openModal(btn.getAttribute('data-video-embed'), btn.getAttribute('data-video-title'), btn);
+        openModal(btn);
       });
     });
 
@@ -363,10 +378,16 @@
     function renderItem(idx) {
       currentIndex = (idx + items.length) % items.length;
       const item = items[currentIndex];
+      const isMl = getLang() === 'ml';
+      const tKey = item.getAttribute('data-i18n-gallery-title');
+      const cKey = item.getAttribute('data-i18n-gallery-caption');
+      const titleText = isMl && tKey && ML_DICT[tKey] ? ML_DICT[tKey] : item.getAttribute('data-gallery-title') || '';
+      const capText = isMl && cKey && ML_DICT[cKey] ? ML_DICT[cKey] : item.getAttribute('data-gallery-caption') || '';
+
       imgEl.src = item.getAttribute('data-gallery-src');
-      imgEl.alt = item.getAttribute('data-gallery-title') || '';
-      if (titleEl) titleEl.textContent = item.getAttribute('data-gallery-title') || 'Parish Gallery';
-      if (captionEl) captionEl.textContent = item.getAttribute('data-gallery-caption') || '';
+      imgEl.alt = titleText;
+      if (titleEl) titleEl.textContent = titleText || 'Parish Gallery';
+      if (captionEl) captionEl.textContent = capText;
     }
 
     function openGallery(idx, triggerEl) {
@@ -439,11 +460,11 @@
   document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndScrollTop();
     initMobileDrawer();
-    initLanguageToggle();
     initDynamicDates();
     initScheduleFilters();
     initTodayScheduleHighlight();
     initVicarSearch();
+    initLanguageToggle();
     initVideoModal();
     initGalleryModal();
     initTocScrollSpy();

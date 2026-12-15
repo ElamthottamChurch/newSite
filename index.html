@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page-title-key="page.title.home">
 
 <head>
   <meta charset="utf-8">
@@ -65,7 +65,7 @@
 </head>
 
 <body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
 
   <!-- Header -->
   <header id="site-header" class="site-header">
@@ -77,8 +77,8 @@
             alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
         </picture>
         <span class="brand-text">
-          <span class="brand-name">Elamthottam Pally</span>
-          <span class="brand-sub">Eparchy of Pala &bull; Est. 1872</span>
+          <span class="brand-name" data-i18n="brand.name">Elamthottam Pally</span>
+          <span class="brand-sub" data-i18n="brand.sub">Eparchy of Pala &bull; Est. 1872</span>
         </span>
       </a>
 
@@ -114,8 +114,8 @@
             <img src="assets/img/optimized/logo-128.png" width="46" height="46" alt="" class="brand-emblem">
           </picture>
           <span class="brand-text">
-            <span class="brand-name" style="color: var(--navy-900);">Elamthottam Pally</span>
-            <span class="brand-sub" style="color: var(--ink-500);">Est. 1872</span>
+            <span class="brand-name" style="color: var(--navy-900);" data-i18n="brand.name">Elamthottam Pally</span>
+            <span class="brand-sub" style="color: var(--ink-500);" data-i18n="brand.est">Est. 1872</span>
           </span>
         </div>
         <button id="mobile-close" class="mobile-close" type="button" aria-label="Close menu">
@@ -129,8 +129,8 @@
         <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="#ministries">Ministries &amp; Wards <i class="bi bi-chevron-right"></i></a></li>
-        <li><a href="#gallery">Photo Gallery <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#ministries"><span data-i18n="nav.ministries">Ministries &amp; Wards</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#gallery"><span data-i18n="nav.gallery">Photo Gallery</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#visit"><span data-i18n="nav.visit">Visit Parish</span> <i class="bi bi-chevron-right"></i></a></li>
       </ul>
       <button type="button" class="lang-btn mobile-lang-btn" data-lang-toggle aria-pressed="false"
@@ -164,7 +164,8 @@
               </a>
               <button type="button" class="btn btn-outline-light"
                 data-video-embed="https://www.youtube.com/embed/tl_wcdr1WXo?autoplay=1&rel=0"
-                data-video-title="St. Antony the Abbot Church, Elamthottam">
+                data-video-title="St. Antony the Abbot Church, Elamthottam"
+                data-i18n-video-title="hero.title">
                 <i class="bi bi-play-circle"></i> <span data-i18n="hero.cta.film">Watch Parish Film</span>
               </button>
             </div>
@@ -177,25 +178,25 @@
             </div>
             <ul class="hero-timing-list">
               <li>
-                <strong>Sunday Qurbana</strong>
-                <span>06:45 am &bull; 09:30 am</span>
+                <strong data-i18n="hero.card.sunLabel">Sunday Qurbana</strong>
+                <span data-i18n="hero.card.sunTime">06:45 am &bull; 09:30 am</span>
               </li>
               <li>
-                <strong>Mon – Sat (Except Thu)</strong>
-                <span>06:25 am Qurbana</span>
+                <strong data-i18n="hero.card.wkLabel">Mon – Sat (Except Thu)</strong>
+                <span data-i18n="hero.card.wkTime">06:25 am Qurbana</span>
               </li>
               <li>
-                <strong>Wednesday</strong>
-                <span>07:00 am St. Mary Novena</span>
+                <strong data-i18n="hero.card.wedLabel">Wednesday</strong>
+                <span data-i18n="hero.card.wedTime">07:00 am St. Mary Novena</span>
               </li>
               <li>
-                <strong>Thursday (Patron Day)</strong>
-                <span>05:00 am &bull; 06:15 am Qurbana<br>07:15 am St. Antony Novena</span>
+                <strong data-i18n="hero.card.thuLabel">Thursday (Patron Day)</strong>
+                <span data-i18n-html="hero.card.thuTimeHtml">05:00 am &bull; 06:15 am Qurbana<br>07:15 am St. Antony Novena</span>
               </li>
             </ul>
             <div class="hero-card-footer">
-              <span><i class="bi bi-geo-alt"></i> Elamthottam, Palai 686651</span>
-              <a href="#timings">Full Schedule <i class="bi bi-arrow-right"></i></a>
+              <span><i class="bi bi-geo-alt"></i> <span data-i18n="hero.card.loc">Elamthottam, Palai 686651</span></span>
+              <a href="#timings"><span data-i18n="hero.card.full">Full Schedule</span> <i class="bi bi-arrow-right"></i></a>
             </div>
           </aside>
         </div>
@@ -208,19 +209,19 @@
         <div class="stats-grid">
           <div class="stat-cell">
             <div class="stat-value">1872</div>
-            <div class="stat-label">Year Established</div>
+            <div class="stat-label" data-i18n="stat.1.label">Year Established</div>
           </div>
           <div class="stat-cell">
             <div class="stat-value">350+</div>
-            <div class="stat-label">Parish Families</div>
+            <div class="stat-label" data-i18n="stat.2.label">Parish Families</div>
           </div>
           <div class="stat-cell">
             <div class="stat-value">17</div>
-            <div class="stat-label">Prayer Wards</div>
+            <div class="stat-label" data-i18n="stat.3.label">Prayer Wards</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-value">35<sup>th</sup></div>
-            <div class="stat-label">Parish of Eparchy of Pala</div>
+            <div class="stat-value" data-i18n-html="stat.4.valueHtml">35<sup>th</sup></div>
+            <div class="stat-label" data-i18n="stat.4.label">Parish of Eparchy of Pala</div>
           </div>
         </div>
       </div>
@@ -231,25 +232,26 @@
       <div class="container">
         <div class="split-grid">
           <div>
-            <span class="eyebrow">Our Parish Identity</span>
-            <h2 class="font-serif" style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 1.15rem;">
+            <span class="eyebrow" data-i18n="heritage.eyebrow">Our Parish Identity</span>
+            <h2 class="font-serif" style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 1.15rem;"
+              data-i18n="heritage.title">
               Guided by Faith, United in Grace
             </h2>
-            <p style="font-size: 1.06rem; margin-bottom: 1.1rem;">
+            <p style="font-size: 1.06rem; margin-bottom: 1.1rem;" data-i18n="heritage.p1">
               Rooted in apostolic tradition and illuminated by the Spirit, St. Antony the Abbot Church stands as a
               spiritual anchor in Elamthottam. Established in 1872 with 60 families, our parish has grown into a
               vibrant community of over 310 families inside and 40 outside its parish boundaries.
             </p>
-            <p style="margin-bottom: 1.75rem;">
+            <p style="margin-bottom: 1.75rem;" data-i18n-html="heritage.p2Html">
               Fiercely faithful to our Thomistic ecclesiastical heritage and consecrated in its present sanctuary by
               Mar Joseph Kallarangatt on 26<sup>th</sup> November 2006, we walk together through solemn Holy Qurbana,
               Thursday novenas, and compassionate service.
             </p>
             <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
               <a href="about_church.html" class="btn btn-navy">
-                Read Full Church History <i class="bi bi-arrow-right"></i>
+                <span data-i18n="heritage.cta1">Read Full Church History</span> <i class="bi bi-arrow-right"></i>
               </a>
-              <a href="our_priests.html" class="btn btn-outline-navy">
+              <a href="our_priests.html" class="btn btn-outline-navy" data-i18n="heritage.cta2">
                 Meet Our Clergy
               </a>
             </div>
@@ -271,8 +273,8 @@
               </picture>
             </div>
             <div class="photo-caption-badge">
-              <strong>Consecrated 2006</strong>
-              <span>By Mar Joseph Kallarangatt</span>
+              <strong data-i18n="heritage.badgeTitle">Consecrated 2006</strong>
+              <span data-i18n="heritage.badgeSub">By Mar Joseph Kallarangatt</span>
             </div>
           </div>
         </div>
@@ -280,8 +282,8 @@
         <div class="mission-grid">
           <article class="card">
             <div class="card-icon"><i class="bi bi-compass"></i></div>
-            <h3>Our Mission</h3>
-            <p>
+            <h3 data-i18n="mission.title">Our Mission</h3>
+            <p data-i18n="mission.p">
               To strengthen the spiritual foundation of families through prayer, fellowship, and Christian living —
               fostering a community rooted in love, faith, and the example of St. Antony the Abbot.
             </p>
@@ -289,8 +291,8 @@
 
           <article class="card">
             <div class="card-icon"><i class="bi bi-sun"></i></div>
-            <h3>Our Vision</h3>
-            <p>
+            <h3 data-i18n="vision.title">Our Vision</h3>
+            <p data-i18n="vision.p">
               To build a vibrant and united parish where every family becomes a centre of prayer, every youth grows in
               faith, and every generation carries forward the light of our Syro-Malabar heritage.
             </p>
@@ -298,12 +300,12 @@
 
           <article class="card">
             <div class="card-icon"><i class="bi bi-heart"></i></div>
-            <h3>Our Values</h3>
+            <h3 data-i18n="values.title">Our Values</h3>
             <ul class="values-list">
-              <li>Gospel-rooted community through Holy Qurbana, adoration, and family prayer wards.</li>
-              <li>Faith formation via catechism classes, seminars, and youth camps.</li>
-              <li>Outreach to the marginalized through housing support and medical aid.</li>
-              <li>Vibrant parish associations and harmonious feast-day fellowship.</li>
+              <li data-i18n="values.1">Gospel-rooted community through Holy Qurbana, adoration, and family prayer wards.</li>
+              <li data-i18n="values.2">Faith formation via catechism classes, seminars, and youth camps.</li>
+              <li data-i18n="values.3">Outreach to the marginalized through housing support and medical aid.</li>
+              <li data-i18n="values.4">Vibrant parish associations and harmonious feast-day fellowship.</li>
             </ul>
           </article>
         </div>
@@ -323,38 +325,38 @@
         </div>
 
         <div class="schedule-controls" role="group" aria-label="Filter schedule by day">
-          <button type="button" class="filter-pill active" data-schedule-filter="all" aria-pressed="true">All Days</button>
-          <button type="button" class="filter-pill" data-schedule-filter="sunday" aria-pressed="false">Sunday</button>
-          <button type="button" class="filter-pill" data-schedule-filter="weekday" aria-pressed="false">Mon – Sat</button>
-          <button type="button" class="filter-pill" data-schedule-filter="wednesday" aria-pressed="false">Wednesday</button>
-          <button type="button" class="filter-pill" data-schedule-filter="thursday" aria-pressed="false">Thursday (Novena)</button>
+          <button type="button" class="filter-pill active" data-schedule-filter="all" aria-pressed="true" data-i18n="timings.filter.all">All Days</button>
+          <button type="button" class="filter-pill" data-schedule-filter="sunday" aria-pressed="false" data-i18n="timings.filter.sun">Sunday</button>
+          <button type="button" class="filter-pill" data-schedule-filter="weekday" aria-pressed="false" data-i18n="timings.filter.wk">Mon – Sat</button>
+          <button type="button" class="filter-pill" data-schedule-filter="wednesday" aria-pressed="false" data-i18n="timings.filter.wed">Wednesday</button>
+          <button type="button" class="filter-pill" data-schedule-filter="thursday" aria-pressed="false" data-i18n="timings.filter.thu">Thursday (Novena)</button>
         </div>
 
         <div class="schedule-grid">
           <article class="schedule-card featured" data-schedule-day="sunday">
             <div class="schedule-card-head">
               <div>
-                <h3>Sunday</h3>
-                <p>The Lord’s Day &amp; Parish Assembly</p>
+                <h3 data-i18n="sched.sun.title">Sunday</h3>
+                <p data-i18n="sched.sun.sub">The Lord’s Day &amp; Parish Assembly</p>
               </div>
-              <span class="day-badge">Lord’s Day</span>
+              <span class="day-badge" data-i18n="sched.sun.badge">Lord’s Day</span>
             </div>
             <div class="timing-rows">
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 06:20 am</span>
-                <span class="timing-service">Sapra (Morning Prayer)</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.sun.t1">06:20 am</span></span>
+                <span class="timing-service" data-i18n="sched.sun.s1">Sapra (Morning Prayer)</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 06:45 am</span>
-                <span class="timing-service qurbana">Holy Qurbana</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.sun.t2">06:45 am</span></span>
+                <span class="timing-service qurbana" data-i18n="sched.sun.s2">Holy Qurbana</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 09:30 am</span>
-                <span class="timing-service">Sapra</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.sun.t3">09:30 am</span></span>
+                <span class="timing-service" data-i18n="sched.sun.s3">Sapra</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 09:30 am</span>
-                <span class="timing-service qurbana">Holy Qurbana</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.sun.t4">09:30 am</span></span>
+                <span class="timing-service qurbana" data-i18n="sched.sun.s4">Holy Qurbana</span>
               </div>
             </div>
           </article>
@@ -362,31 +364,31 @@
           <article class="schedule-card featured" data-schedule-day="thursday">
             <div class="schedule-card-head">
               <div>
-                <h3>Thursday</h3>
-                <p>Special Devotion to St. Antony the Abbot</p>
+                <h3 data-i18n="sched.thu.title">Thursday</h3>
+                <p data-i18n="sched.thu.sub">Special Devotion to St. Antony the Abbot</p>
               </div>
-              <span class="day-badge novena">Patron Novena</span>
+              <span class="day-badge novena" data-i18n="sched.thu.badge">Patron Novena</span>
             </div>
             <div class="timing-rows">
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 05:00 am</span>
-                <span class="timing-service qurbana">Holy Qurbana</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.thu.t1">05:00 am</span></span>
+                <span class="timing-service qurbana" data-i18n="sched.thu.s1">Holy Qurbana</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 05:55 am</span>
-                <span class="timing-service">Sapra</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.thu.t2">05:55 am</span></span>
+                <span class="timing-service" data-i18n="sched.thu.s2">Sapra</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 06:15 am</span>
-                <span class="timing-service qurbana">Holy Qurbana</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.thu.t3">06:15 am</span></span>
+                <span class="timing-service qurbana" data-i18n="sched.thu.s3">Holy Qurbana</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 07:15 am</span>
-                <span class="timing-service novena">Novena (St. Antony)</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.thu.t4">07:15 am</span></span>
+                <span class="timing-service novena" data-i18n="sched.thu.s4">Novena (St. Antony)</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 04:00 pm</span>
-                <span class="timing-service">Ramsa (Evening Prayer)</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.thu.t5">04:00 pm</span></span>
+                <span class="timing-service" data-i18n="sched.thu.s5">Ramsa (Evening Prayer)</span>
               </div>
             </div>
           </article>
@@ -394,19 +396,19 @@
           <article class="schedule-card" data-schedule-day="weekday">
             <div class="schedule-card-head">
               <div>
-                <h3>Monday – Saturday</h3>
-                <p>Daily Liturgy (Except Thursday)</p>
+                <h3 data-i18n="sched.wk.title">Monday – Saturday</h3>
+                <p data-i18n="sched.wk.sub">Daily Liturgy (Except Thursday)</p>
               </div>
-              <span class="day-badge">Weekdays</span>
+              <span class="day-badge" data-i18n="sched.wk.badge">Weekdays</span>
             </div>
             <div class="timing-rows">
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 06:10 am</span>
-                <span class="timing-service">Sapra</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.wk.t1">06:10 am</span></span>
+                <span class="timing-service" data-i18n="sched.wk.s1">Sapra</span>
               </div>
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 06:25 am</span>
-                <span class="timing-service qurbana">Holy Qurbana</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.wk.t2">06:25 am</span></span>
+                <span class="timing-service qurbana" data-i18n="sched.wk.s2">Holy Qurbana</span>
               </div>
             </div>
           </article>
@@ -414,15 +416,15 @@
           <article class="schedule-card" data-schedule-day="wednesday">
             <div class="schedule-card-head">
               <div>
-                <h3>Wednesday</h3>
-                <p>Marian Devotion Following Daily Qurbana</p>
+                <h3 data-i18n="sched.wed.title">Wednesday</h3>
+                <p data-i18n="sched.wed.sub">Marian Devotion Following Daily Qurbana</p>
               </div>
-              <span class="day-badge">Marian Day</span>
+              <span class="day-badge" data-i18n="sched.wed.badge">Marian Day</span>
             </div>
             <div class="timing-rows">
               <div class="timing-row">
-                <span class="timing-time"><i class="bi bi-clock"></i> 07:00 am</span>
-                <span class="timing-service novena">Novena (St. Mary)</span>
+                <span class="timing-time"><i class="bi bi-clock"></i> <span data-i18n="sched.wed.t1">07:00 am</span></span>
+                <span class="timing-service novena" data-i18n="sched.wed.s1">Novena (St. Mary)</span>
               </div>
             </div>
           </article>
@@ -441,17 +443,18 @@
                 alt="Statue of St. Antony the Abbot (Anthonis Bava)" loading="lazy" decoding="async">
             </picture>
             <div class="patron-portrait-caption">
-              <strong>St. Antony of Egypt (251–356)</strong>
+              <strong data-i18n="patron.nameCaption">St. Antony of Egypt (251–356)</strong>
               <span data-i18n="patron.prayer">Father of Christian Monasticism &bull; Anthonis Bava</span>
             </div>
           </div>
 
           <div>
-            <span class="eyebrow">Our Heavenly Patron</span>
-            <h2 class="font-serif" style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 1rem;">
+            <span class="eyebrow" data-i18n="patron.eyebrow">Our Heavenly Patron</span>
+            <h2 class="font-serif" style="font-size: clamp(2.1rem, 4vw, 3.1rem); margin-bottom: 1rem;"
+              data-i18n="patron.title">
               Pioneer of the Desert, Light for Every Soul
             </h2>
-            <p style="margin-bottom: 2rem; color: rgba(255,255,255,0.8);">
+            <p style="margin-bottom: 2rem; color: rgba(255,255,255,0.8);" data-i18n="patron.desc">
               Born in Egypt in 251 AD, St. Antony heeded Christ’s call to leave everything behind, retiring to Mount
               Pispir in silence, fasting, and prayer. His holiness drew countless seekers, shaping Christian monasticism
               and defending the Nicene faith in Alexandria.
@@ -460,31 +463,31 @@
             <div class="patron-pillars">
               <div class="pillar-card">
                 <i class="bi bi-person-hearts"></i>
-                <h3>Father of Monks</h3>
-                <p>Guided hermits into communities anchored in discipline, humility, and charity.</p>
+                <h3 data-i18n="patron.p1.title">Father of Monks</h3>
+                <p data-i18n="patron.p1.desc">Guided hermits into communities anchored in discipline, humility, and charity.</p>
               </div>
               <div class="pillar-card">
                 <i class="bi bi-brightness-high"></i>
-                <h3>Life in Solitude</h3>
-                <p>Conquered inner trials in the Eastern Desert through prayer, fasting, and silence.</p>
+                <h3 data-i18n="patron.p2.title">Life in Solitude</h3>
+                <p data-i18n="patron.p2.desc">Conquered inner trials in the Eastern Desert through prayer, fasting, and silence.</p>
               </div>
               <div class="pillar-card">
                 <i class="bi bi-journal-bookmark"></i>
-                <h3>Spiritual Legacy</h3>
-                <p>Immortalized by St. Athanasius in <em>The Life of Antony</em>, inspiring centuries of saints.</p>
+                <h3 data-i18n="patron.p3.title">Spiritual Legacy</h3>
+                <p data-i18n-html="patron.p3.descHtml">Immortalized by St. Athanasius in <em>The Life of Antony</em>, inspiring centuries of saints.</p>
               </div>
               <div class="pillar-card">
                 <i class="bi bi-shield-check"></i>
-                <h3>Defender of Faith</h3>
-                <p>Stood courageously against Arianism, testifying openly to the truth of Christ.</p>
+                <h3 data-i18n="patron.p4.title">Defender of Faith</h3>
+                <p data-i18n="patron.p4.desc">Stood courageously against Arianism, testifying openly to the truth of Christ.</p>
               </div>
             </div>
 
             <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
               <a href="about_patron.html" class="btn btn-primary">
-                About Our Patron <i class="bi bi-arrow-right"></i>
+                <span data-i18n="patron.cta1">About Our Patron</span> <i class="bi bi-arrow-right"></i>
               </a>
-              <a href="more_patron.html" class="btn btn-outline-light">
+              <a href="more_patron.html" class="btn btn-outline-light" data-i18n="patron.cta2">
                 Read Full Biography
               </a>
             </div>
@@ -497,9 +500,9 @@
     <section class="section">
       <div class="container">
         <div class="section-header center">
-          <span class="eyebrow">Parish Leadership</span>
-          <h2>Present Vicar</h2>
-          <p>Shepherding the parish community with wisdom, pastoral care, and grace</p>
+          <span class="eyebrow" data-i18n="vicar.eyebrow">Parish Leadership</span>
+          <h2 data-i18n="vicar.title">Present Vicar</h2>
+          <p data-i18n="vicar.sub">Shepherding the parish community with wisdom, pastoral care, and grace</p>
         </div>
 
         <article class="vicar-feature">
@@ -511,37 +514,38 @@
             </picture>
           </div>
           <div>
-            <span class="day-badge" style="margin-bottom: 0.75rem; display: inline-block;">Parish Priest &bull; Vicar</span>
-            <h3 class="font-serif" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;">
+            <span class="day-badge" style="margin-bottom: 0.75rem; display: inline-block;" data-i18n="vicar.badge">Parish Priest &bull; Vicar</span>
+            <h3 class="font-serif" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;"
+              data-i18n="vicar.name">
               Rev. Fr. George Ampazhathumkal MCom, PhD
             </h3>
-            <p style="color: var(--ink-500); margin-bottom: 0;">
+            <p style="color: var(--ink-500); margin-bottom: 0;" data-i18n="vicar.serving">
               Serving St. Antony the Abbot Church, Elamthottam
             </p>
 
             <div class="vicar-meta-grid">
               <div class="meta-item">
-                <span>Home Parish</span>
-                <strong>Adivaram</strong>
+                <span data-i18n="vicar.meta.home">Home Parish</span>
+                <strong data-i18n="vicar.meta.homeVal">Adivaram</strong>
               </div>
               <div class="meta-item">
-                <span>Ordained On</span>
-                <strong>18 December 1981</strong>
+                <span data-i18n="vicar.meta.ordained">Ordained On</span>
+                <strong data-i18n="vicar.meta.ordainedVal">18 December 1981</strong>
               </div>
               <div class="meta-item">
-                <span>Birthday</span>
-                <strong>26 June 1954</strong>
+                <span data-i18n="vicar.meta.birthday">Birthday</span>
+                <strong data-i18n="vicar.meta.birthdayVal">26 June 1954</strong>
               </div>
               <div class="meta-item">
-                <span>Feast Day</span>
-                <strong>April 24</strong>
+                <span data-i18n="vicar.meta.feast">Feast Day</span>
+                <strong data-i18n="vicar.meta.feastVal">April 24</strong>
               </div>
               <div class="meta-item">
-                <span>Email</span>
+                <span data-i18n="vicar.meta.email">Email</span>
                 <a href="mailto:georgeaj2010@gmail.com">georgeaj2010@gmail.com</a>
               </div>
               <div class="meta-item">
-                <span>Mobile</span>
+                <span data-i18n="vicar.meta.mobile">Mobile</span>
                 <a href="tel:+919496413859">+91 94964 13859</a>
               </div>
             </div>
@@ -549,9 +553,9 @@
             <div style="display: flex; flex-wrap: wrap; gap: 0.85rem;">
               <a href="https://www.palaidiocese.com/priest-profile/401" target="_blank" rel="noopener noreferrer"
                 class="btn btn-navy">
-                Diocese Profile <i class="bi bi-box-arrow-up-right"></i>
+                <span data-i18n="vicar.cta1">Diocese Profile</span> <i class="bi bi-box-arrow-up-right"></i>
               </a>
-              <a href="our_priests.html" class="btn btn-outline-navy">
+              <a href="our_priests.html" class="btn btn-outline-navy" data-i18n="vicar.cta2">
                 All Parish Priests &amp; Former Vicars
               </a>
             </div>
@@ -564,22 +568,22 @@
     <section class="section section-cream">
       <div class="container">
         <div class="section-header center">
-          <span class="eyebrow">Liturgical Calendar</span>
-          <h2>Our Sacred Celebrations</h2>
-          <p>Cherished annual feast days celebrated with solemn Qurbana, processions, and parish fellowship</p>
+          <span class="eyebrow" data-i18n="feasts.eyebrow">Liturgical Calendar</span>
+          <h2 data-i18n="feasts.title">Our Sacred Celebrations</h2>
+          <p data-i18n="feasts.sub">Cherished annual feast days celebrated with solemn Qurbana, processions, and parish fellowship</p>
         </div>
 
         <div class="feast-grid">
           <article class="feast-card">
             <div class="feast-date-box">
-              <span class="feast-month">JUL</span>
+              <span class="feast-month" data-i18n="feast.1.mon">JUL</span>
               <span class="feast-day">03</span>
               <span class="feast-year current-year">2026</span>
             </div>
             <div>
-              <span class="feast-tag">Apostolic Feast</span>
-              <h3>Dukhrana – St. Thomas the Apostle</h3>
-              <p>
+              <span class="feast-tag" data-i18n="feast.1.tag">Apostolic Feast</span>
+              <h3 data-i18n="feast.1.title">Dukhrana – St. Thomas the Apostle</h3>
+              <p data-i18n-html="feast.1.descHtml">
                 Commemorating the martyrdom of the Apostle of India with solemn Qurbana and traditional
                 <em>Pachoru Nercha</em> uniting every family of the parish.
               </p>
@@ -588,14 +592,14 @@
 
           <article class="feast-card">
             <div class="feast-date-box">
-              <span class="feast-month">JUL</span>
+              <span class="feast-month" data-i18n="feast.2.mon">JUL</span>
               <span class="feast-day">30</span>
               <span class="feast-year current-year">2026</span>
             </div>
             <div>
-              <span class="feast-tag">Feast Day</span>
-              <h3>Feast of St. Alphonsa</h3>
-              <p>
+              <span class="feast-tag" data-i18n="feast.2.tag">Feast Day</span>
+              <h3 data-i18n="feast.2.title">Feast of St. Alphonsa</h3>
+              <p data-i18n="feast.2.desc">
                 Honoring the first woman saint of India through Holy Qurbana, intercessory prayers, and community
                 gatherings.
               </p>
@@ -604,14 +608,14 @@
 
           <article class="feast-card">
             <div class="feast-date-box">
-              <span class="feast-month">JAN</span>
+              <span class="feast-month" data-i18n="feast.3.mon">JAN</span>
               <span class="feast-day" id="sebastian-date">--</span>
               <span class="feast-year current-year">2026</span>
             </div>
             <div>
-              <span class="feast-tag">Last Sunday of January</span>
-              <h3>Feast of St. Sebastian</h3>
-              <p>
+              <span class="feast-tag" data-i18n="feast.3.tag">Last Sunday of January</span>
+              <h3 data-i18n="feast.3.title">Feast of St. Sebastian</h3>
+              <p data-i18n="feast.3.desc">
                 The annual parish celebration honoring St. Sebastian with solemn Qurbana, ceremonial procession, and
                 traditional offerings.
               </p>
@@ -620,14 +624,14 @@
 
           <article class="feast-card">
             <div class="feast-date-box patron">
-              <span class="feast-month">NOV</span>
+              <span class="feast-month" data-i18n="feast.4.mon">NOV</span>
               <span class="feast-day" id="antony-date">--</span>
               <span class="feast-year current-year">2026</span>
             </div>
             <div>
-              <span class="feast-tag">Principal Patronal Feast</span>
-              <h3>Feast of St. Antony the Abbot</h3>
-              <p>
+              <span class="feast-tag" data-i18n="feast.4.tag">Principal Patronal Feast</span>
+              <h3 data-i18n="feast.4.title">Feast of St. Antony the Abbot</h3>
+              <p data-i18n="feast.4.desc">
                 Our grand annual patronal feast during the last week of November — marked by novena days, solemn
                 Qurbana, procession, and parish meals.
               </p>
@@ -651,43 +655,43 @@
         <div class="ministries-grid">
           <article class="ministry-card">
             <div class="card-icon"><i class="bi bi-houses"></i></div>
-            <h3>17 Prayer Wards</h3>
-            <p style="margin: 0; font-size: 0.94rem;">
+            <h3 data-i18n="min.1.title">17 Prayer Wards</h3>
+            <p style="margin: 0; font-size: 0.94rem;" data-i18n-html="min.1.descHtml">
               More than 310 families within parish boundaries and 40 outside gather across 17 prayer wards
               (<em>Kudumba Koottayma</em>) for shared Scripture reading, rosary, and mutual care.
             </p>
             <ul class="ministry-list">
-              <li><i class="bi bi-check2-circle"></i> Monthly family prayer gatherings</li>
-              <li><i class="bi bi-check2-circle"></i> Housing &amp; medical support initiatives</li>
-              <li><i class="bi bi-check2-circle"></i> Dukhrana &amp; feast-day participation</li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="min.1.li1">Monthly family prayer gatherings</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="min.1.li2">Housing &amp; medical support initiatives</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="min.1.li3">Dukhrana &amp; feast-day participation</span></li>
             </ul>
           </article>
 
           <article class="ministry-card">
             <div class="card-icon"><i class="bi bi-people"></i></div>
-            <h3>Formation &amp; Associations</h3>
-            <p style="margin: 0; font-size: 0.94rem;">
+            <h3 data-i18n="min.2.title">Formation &amp; Associations</h3>
+            <p style="margin: 0; font-size: 0.94rem;" data-i18n="min.2.desc">
               Guided by our parish priests and DST Sisters, active faith-formation programmes nurture every age
               group in Gospel living.
             </p>
             <ul class="ministry-list">
-              <li><i class="bi bi-check2-circle"></i> Catechism &amp; First Communion preparation</li>
-              <li><i class="bi bi-check2-circle"></i> Youth seminars, camps &amp; liturgical choir</li>
-              <li><i class="bi bi-check2-circle"></i> Women’s &amp; family prayer associations</li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="min.2.li1">Catechism &amp; First Communion preparation</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="min.2.li2">Youth seminars, camps &amp; liturgical choir</span></li>
+              <li><i class="bi bi-check2-circle"></i> <span data-i18n="min.2.li3">Women’s &amp; family prayer associations</span></li>
             </ul>
           </article>
 
           <article class="ministry-card">
             <div class="card-icon"><i class="bi bi-journal-check"></i></div>
-            <h3>Sacraments &amp; Parish Office</h3>
-            <p style="margin: 0; font-size: 0.94rem;">
+            <h3 data-i18n="min.3.title">Sacraments &amp; Parish Office</h3>
+            <p style="margin: 0; font-size: 0.94rem;" data-i18n="min.3.desc">
               For Baptism, Matrimony, First Holy Communion, Anointing of the Sick, or Holy Qurbana intentions,
               contact the parish office.
             </p>
             <ul class="ministry-list">
               <li><i class="bi bi-telephone"></i> <a href="tel:+919447135059">+91 94471 35059</a></li>
               <li><i class="bi bi-envelope"></i> <a href="mailto:babbapallyelamthottam@gmail.com">babbapallyelamthottam@gmail.com</a></li>
-              <li><i class="bi bi-person-badge"></i> Vicar: <a href="tel:+919496413859">+91 94964 13859</a></li>
+              <li><i class="bi bi-person-badge"></i> <span data-i18n="min.3.vicarLabel">Vicar:</span> <a href="tel:+919496413859">+91 94964 13859</a></li>
             </ul>
           </article>
         </div>
@@ -698,9 +702,9 @@
     <section class="section section-cream">
       <div class="container">
         <div class="section-header center">
-          <span class="eyebrow">Parish Life &amp; Media</span>
-          <h2>Convents, Chapels &amp; Publications</h2>
-          <p>Dedicated ministries and devotional resources nurturing faith across our parish boundaries</p>
+          <span class="eyebrow" data-i18n="inst.eyebrow">Parish Life &amp; Media</span>
+          <h2 data-i18n="inst.title">Convents, Chapels &amp; Publications</h2>
+          <p data-i18n="inst.sub">Dedicated ministries and devotional resources nurturing faith across our parish boundaries</p>
         </div>
 
         <div class="institutions-grid">
@@ -713,9 +717,9 @@
               </picture>
             </div>
             <div class="media-card-body">
-              <span class="eyebrow">Serving Since 1969</span>
-              <h3>DST Convent</h3>
-              <p>
+              <span class="eyebrow" data-i18n="convent.eyebrow">Serving Since 1969</span>
+              <h3 data-i18n="convent.title">DST Convent</h3>
+              <p data-i18n="convent.desc">
                 Since its founding in 1969, the convent has been a pillar of compassion and service — supporting
                 families through home visits, faith formation classes, First Communion preparation, women’s
                 organizations, and prayer groups, as well as nurturing aspirants to religious life.
@@ -732,9 +736,9 @@
               </picture>
             </div>
             <div class="media-card-body">
-              <span class="eyebrow">Alappara &bull; Pala–Thodupuzha Road</span>
-              <h3>St. George Wayside Chapel</h3>
-              <p>
+              <span class="eyebrow" data-i18n="chapel.eyebrow">Alappara &bull; Pala–Thodupuzha Road</span>
+              <h3 data-i18n="chapel.title">St. George Wayside Chapel</h3>
+              <p data-i18n-html="chapel.descHtml">
                 Nestled in the serene surroundings of Alappara along the Pala–Thodupuzha road, the Wayside Chapel
                 gathers devotees throughout the year and comes alive each May with the vibrant celebration of
                 <em>Vannakkumasam</em> from May 1<sup>st</sup> to 31<sup>st</sup>.
@@ -746,15 +750,16 @@
         <div class="resources-grid">
           <a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" class="resource-link-card"
             data-video-embed="https://www.youtube.com/embed/dCQ-IJFHaPE?autoplay=1&rel=0"
-            data-video-title="Novena – St. Antony the Abbot">
+            data-video-title="Novena – St. Antony the Abbot"
+            data-i18n-video-title="res.1.title">
             <div class="resource-thumb">
               <img src="https://img.youtube.com/vi/dCQ-IJFHaPE/hqdefault.jpg" width="480" height="360"
                 alt="Novena of St. Antony the Abbot video thumbnail" loading="lazy" decoding="async">
-              <span class="play-pill"><i class="bi bi-play-fill"></i> Watch Novena</span>
+              <span class="play-pill"><i class="bi bi-play-fill"></i> <span data-i18n="res.1.pill">Watch Novena</span></span>
             </div>
             <div class="resource-body">
-              <h3>Novena – St. Antony the Abbot</h3>
-              <p>Pray along with the parish novena hymn and devotional video.</p>
+              <h3 data-i18n="res.1.title">Novena – St. Antony the Abbot</h3>
+              <p data-i18n="res.1.desc">Pray along with the parish novena hymn and devotional video.</p>
             </div>
           </a>
 
@@ -766,11 +771,11 @@
                 <img src="assets/img/optimized/spandhanam-640.jpg" width="522" height="678"
                   alt="Bava Spandhanam parish bulletin cover" loading="lazy" decoding="async">
               </picture>
-              <span class="play-pill"><i class="bi bi-file-earmark-pdf"></i> Open Bulletin</span>
+              <span class="play-pill"><i class="bi bi-file-earmark-pdf"></i> <span data-i18n="res.2.pill">Open Bulletin</span></span>
             </div>
             <div class="resource-body">
-              <h3>Bava Spandhanam</h3>
-              <p>Read or download our parish magazine &amp; Jubilee bulletin PDF.</p>
+              <h3 data-i18n="res.2.title">Bava Spandhanam</h3>
+              <p data-i18n="res.2.desc">Read or download our parish magazine &amp; Jubilee bulletin PDF.</p>
             </div>
           </a>
 
@@ -782,11 +787,11 @@
                 <img src="assets/img/optimized/churchLarge-1280.jpg" width="900" height="675"
                   alt="Elamthottam Pally YouTube Channel" loading="lazy" decoding="async">
               </picture>
-              <span class="play-pill"><i class="bi bi-youtube"></i> YouTube Channel</span>
+              <span class="play-pill"><i class="bi bi-youtube"></i> <span data-i18n="res.3.pill">YouTube Channel</span></span>
             </div>
             <div class="resource-body">
-              <h3>Parish Broadcasts</h3>
-              <p>Follow feast celebrations, liturgical moments, and parish events online.</p>
+              <h3 data-i18n="res.3.title">Parish Broadcasts</h3>
+              <p data-i18n="res.3.desc">Follow feast celebrations, liturgical moments, and parish events online.</p>
             </div>
           </a>
         </div>
@@ -806,90 +811,102 @@
           <button type="button" class="gallery-item"
             data-gallery-src="assets/img/optimized/churchLarge-1600.webp"
             data-gallery-title="St. Antony the Abbot Church Grounds"
-            data-gallery-caption="Wide view of the church facade, stone cross, and wayside shrine in Elamthottam.">
+            data-gallery-caption="Wide view of the church facade, stone cross, and wayside shrine in Elamthottam."
+            data-i18n-gallery-title="gal.1.title"
+            data-i18n-gallery-caption="gal.1.cap">
             <picture>
               <source srcset="assets/img/optimized/churchLarge-900.webp" type="image/webp">
               <img src="assets/img/optimized/churchLarge-1280.jpg" width="900" height="675"
                 alt="St. Antony the Abbot Church grounds" loading="lazy" decoding="async">
             </picture>
             <div class="gallery-caption">
-              <strong>Church Sanctuary Grounds</strong>
-              <span>Elamthottam, Est. 1872</span>
+              <strong data-i18n="gal.1.title">Church Sanctuary Grounds</strong>
+              <span data-i18n="gal.1.sub">Elamthottam, Est. 1872</span>
             </div>
           </button>
 
           <button type="button" class="gallery-item"
             data-gallery-src="assets/img/optimized/churchCropImage-900.webp"
             data-gallery-title="Architectural Church Facade"
-            data-gallery-caption="Consecrated by Mar Joseph Kallarangatt on 26 November 2006.">
+            data-gallery-caption="Consecrated by Mar Joseph Kallarangatt on 26 November 2006."
+            data-i18n-gallery-title="gal.2.title"
+            data-i18n-gallery-caption="gal.2.cap">
             <picture>
               <source srcset="assets/img/optimized/churchCropImage-900.webp" type="image/webp">
               <img src="assets/img/optimized/churchCropImage-900.jpg" width="900" height="842"
                 alt="Church facade at sunrise" loading="lazy" decoding="async">
             </picture>
             <div class="gallery-caption">
-              <strong>Church Facade</strong>
-              <span>Consecrated 26 November 2006</span>
+              <strong data-i18n="gal.2.title">Church Facade</strong>
+              <span data-i18n="gal.2.sub">Consecrated 26 November 2006</span>
             </div>
           </button>
 
           <button type="button" class="gallery-item"
             data-gallery-src="assets/img/optimized/churchImage1-900.webp"
             data-gallery-title="Historic Open-Air Granite Cross"
-            data-gallery-caption="The Kal-kurishu standing in the courtyard before the church entrance.">
+            data-gallery-caption="The Kal-kurishu standing in the courtyard before the church entrance."
+            data-i18n-gallery-title="gal.3.title"
+            data-i18n-gallery-caption="gal.3.cap">
             <picture>
               <source srcset="assets/img/optimized/churchImage1-900.webp" type="image/webp">
               <img src="assets/img/optimized/churchImage1-900.jpg" width="900" height="1200"
                 alt="Historic open-air granite cross" loading="lazy" decoding="async">
             </picture>
             <div class="gallery-caption">
-              <strong>Historic Granite Cross</strong>
-              <span>Nazrani Architectural Heritage</span>
+              <strong data-i18n="gal.3.title">Historic Granite Cross</strong>
+              <span data-i18n="gal.3.sub">Nazrani Architectural Heritage</span>
             </div>
           </button>
 
           <button type="button" class="gallery-item"
             data-gallery-src="assets/img/optimized/convent-900.webp"
             data-gallery-title="DST Convent, Elamthottam"
-            data-gallery-caption="Serving the parish community since 1969 through faith formation and outreach.">
+            data-gallery-caption="Serving the parish community since 1969 through faith formation and outreach."
+            data-i18n-gallery-title="gal.4.title"
+            data-i18n-gallery-caption="gal.4.cap">
             <picture>
               <source srcset="assets/img/optimized/convent-900.webp" type="image/webp">
               <img src="assets/img/optimized/convent-900.jpg" width="900" height="506"
                 alt="DST Convent building" loading="lazy" decoding="async">
             </picture>
             <div class="gallery-caption">
-              <strong>DST Convent</strong>
-              <span>Serving Since 1969</span>
+              <strong data-i18n="gal.4.title">DST Convent</strong>
+              <span data-i18n="gal.4.sub">Serving Since 1969</span>
             </div>
           </button>
 
           <button type="button" class="gallery-item"
             data-gallery-src="assets/img/optimized/waySideChapel-900.webp"
             data-gallery-title="St. George Wayside Chapel, Alappara"
-            data-gallery-caption="Located along the Pala–Thodupuzha road; celebrates Vannakkumasam every May.">
+            data-gallery-caption="Located along the Pala–Thodupuzha road; celebrates Vannakkumasam every May."
+            data-i18n-gallery-title="gal.5.title"
+            data-i18n-gallery-caption="gal.5.cap">
             <picture>
               <source srcset="assets/img/optimized/waySideChapel-900.webp" type="image/webp">
               <img src="assets/img/optimized/waySideChapel-900.jpg" width="900" height="1062"
                 alt="St. George Wayside Chapel at Alappara" loading="lazy" decoding="async">
             </picture>
             <div class="gallery-caption">
-              <strong>St. George Wayside Chapel</strong>
-              <span>Alappara &bull; Pala–Thodupuzha Road</span>
+              <strong data-i18n="gal.5.title">St. George Wayside Chapel</strong>
+              <span data-i18n="gal.5.sub">Alappara &bull; Pala–Thodupuzha Road</span>
             </div>
           </button>
 
           <button type="button" class="gallery-item"
             data-gallery-src="assets/img/optimized/AnthonisBava_drawing-1000.webp"
             data-gallery-title="St. Antony the Abbot (Anthonis Bava)"
-            data-gallery-caption="Classical depiction honoring the Father of Christian Monasticism (251–356).">
+            data-gallery-caption="Classical depiction honoring the Father of Christian Monasticism (251–356)."
+            data-i18n-gallery-title="gal.6.title"
+            data-i18n-gallery-caption="gal.6.cap">
             <picture>
               <source srcset="assets/img/optimized/AnthonisBava_drawing-1000.webp" type="image/webp">
               <img src="assets/img/optimized/AnthonisBava_drawing-1000.jpg" width="1000" height="680"
                 alt="Classical artwork of St. Antony the Abbot" loading="lazy" decoding="async">
             </picture>
             <div class="gallery-caption">
-              <strong>St. Antony the Abbot</strong>
-              <span>Patron of Elamthottam Parish</span>
+              <strong data-i18n="gal.6.title">St. Antony the Abbot</strong>
+              <span data-i18n="gal.6.sub">Patron of Elamthottam Parish</span>
             </div>
           </button>
         </div>
@@ -900,9 +917,9 @@
     <section id="visit" class="section section-cream">
       <div class="container">
         <div class="section-header center">
-          <span class="eyebrow">Plan Your Visit</span>
-          <h2>Find Us in Elamthottam</h2>
-          <p>
+          <span class="eyebrow" data-i18n="visit.eyebrow">Plan Your Visit</span>
+          <h2 data-i18n="visit.title">Find Us in Elamthottam</h2>
+          <p data-i18n="visit.sub">
             Whether you are joining us for Sunday Qurbana, Thursday Novena, or exploring our historic parish, we
             warmly welcome you.
           </p>
@@ -911,26 +928,26 @@
         <div class="visit-grid">
           <div class="visit-card">
             <div>
-              <h3 class="font-serif" style="font-size: 1.85rem; margin-bottom: 1.5rem;">Parish Contact</h3>
+              <h3 class="font-serif" style="font-size: 1.85rem; margin-bottom: 1.5rem;" data-i18n="visit.cardTitle">Parish Contact</h3>
               <div class="contact-list">
                 <div class="contact-item">
                   <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
                   <div>
-                    <span>Address</span>
-                    <strong>St. Antony the Abbot Church<br>Elamthottam, Palai, Kottayam, Kerala 686651</strong>
+                    <span data-i18n="visit.addrLabel">Address</span>
+                    <strong data-i18n-html="visit.addrHtml">St. Antony the Abbot Church<br>Elamthottam, Palai, Kottayam, Kerala 686651</strong>
                   </div>
                 </div>
                 <div class="contact-item">
                   <div class="contact-icon"><i class="bi bi-telephone"></i></div>
                   <div>
-                    <span>Phone</span>
+                    <span data-i18n="visit.phoneLabel">Phone</span>
                     <a href="tel:+919447135059">+91 94471 35059</a>
                   </div>
                 </div>
                 <div class="contact-item">
                   <div class="contact-icon"><i class="bi bi-envelope"></i></div>
                   <div>
-                    <span>Email</span>
+                    <span data-i18n="visit.emailLabel">Email</span>
                     <a href="mailto:babbapallyelamthottam@gmail.com">babbapallyelamthottam@gmail.com</a>
                   </div>
                 </div>
@@ -938,17 +955,17 @@
             </div>
 
             <div>
-              <p style="font-size: 0.9rem; color: var(--ink-500); margin-bottom: 1rem;">
+              <p style="font-size: 0.9rem; color: var(--ink-500); margin-bottom: 1rem;" data-i18n="visit.socialPrompt">
                 Connect with our parish community online:
               </p>
               <div style="display: flex; flex-wrap: wrap; gap: 0.75rem;">
                 <a href="https://www.facebook.com/share/1DaExqZxU9/?mibextid=wwXIfr" target="_blank"
                   rel="noopener noreferrer" class="btn btn-outline-navy">
-                  <i class="bi bi-facebook"></i> Facebook
+                  <i class="bi bi-facebook"></i> <span data-i18n="visit.fb">Facebook</span>
                 </a>
                 <a href="https://www.youtube.com/@elamthottampally2721" target="_blank" rel="noopener noreferrer"
                   class="btn btn-outline-navy">
-                  <i class="bi bi-youtube"></i> YouTube
+                  <i class="bi bi-youtube"></i> <span data-i18n="visit.yt">YouTube</span>
                 </a>
               </div>
             </div>
@@ -1020,11 +1037,11 @@
                 alt="St. Antony the Abbot Church Logo" loading="lazy" decoding="async">
             </picture>
             <div>
-              <strong>St. Antony the Abbot Church</strong>
-              <span>Elamthottam &bull; Eparchy of Pala</span>
+              <strong data-i18n="footer.brandName">St. Antony the Abbot Church</strong>
+              <span data-i18n="footer.brandSub">Elamthottam &bull; Eparchy of Pala</span>
             </div>
           </div>
-          <p style="font-size: 0.92rem; max-width: 340px;">
+          <p style="font-size: 0.92rem; max-width: 340px;" data-i18n="footer.desc">
             Established in 1872, our Syro-Malabar parish is the only church in Kerala dedicated to St. Antony the
             Great, Father of Christian Monasticism.
           </p>
@@ -1041,33 +1058,33 @@
         </div>
 
         <div>
-          <h4>Explore</h4>
+          <h4 data-i18n="footer.explore">Explore</h4>
           <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about_church.html">About Church</a></li>
-            <li><a href="about_patron.html">About Patron</a></li>
-            <li><a href="more_patron.html">Life of St. Antony</a></li>
-            <li><a href="our_priests.html">Our Priests</a></li>
+            <li><a href="index.html" data-i18n="footer.link.home">Home</a></li>
+            <li><a href="about_church.html" data-i18n="footer.link.church">About Church</a></li>
+            <li><a href="about_patron.html" data-i18n="footer.link.patron">About Patron</a></li>
+            <li><a href="more_patron.html" data-i18n="footer.link.life">Life of St. Antony</a></li>
+            <li><a href="our_priests.html" data-i18n="footer.link.priests">Our Priests</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Parish Resources</h4>
+          <h4 data-i18n="footer.resources">Parish Resources</h4>
           <ul class="footer-links">
-            <li><a href="#timings">Holy Qurbana Timings</a></li>
-            <li><a href="#ministries">Prayer Wards &amp; Sacraments</a></li>
-            <li><a href="#gallery">Photo Gallery</a></li>
+            <li><a href="#timings" data-i18n="footer.link.timings">Holy Qurbana Timings</a></li>
+            <li><a href="#ministries" data-i18n="footer.link.ministries">Prayer Wards &amp; Sacraments</a></li>
+            <li><a href="#gallery" data-i18n="footer.link.gallery">Photo Gallery</a></li>
             <li><a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" target="_blank"
-                rel="noopener noreferrer">St. Antony Novena</a></li>
+                rel="noopener noreferrer" data-i18n="footer.link.novena">St. Antony Novena</a></li>
             <li><a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank"
-                rel="noopener noreferrer">Bava Spandhanam</a></li>
+                rel="noopener noreferrer" data-i18n="footer.link.bulletin">Bava Spandhanam</a></li>
           </ul>
         </div>
 
         <div>
-          <h4>Contact</h4>
+          <h4 data-i18n="footer.contact">Contact</h4>
           <ul class="footer-links">
-            <li>Elamthottam, Palai<br>Kerala, India – 686651</li>
+            <li data-i18n-html="footer.addressHtml">Elamthottam, Palai<br>Kerala, India – 686651</li>
             <li><a href="tel:+919447135059">+91 94471 35059</a></li>
             <li><a href="mailto:babbapallyelamthottam@gmail.com">babbapallyelamthottam@gmail.com</a></li>
           </ul>
@@ -1075,9 +1092,9 @@
       </div>
 
       <div class="footer-bottom">
-        <span>&copy; <span class="current-year">2026</span> St. Antony the Abbot Church, Elamthottam. All rights
+        <span data-i18n-html="footer.copyHtml">&copy; <span class="current-year">2026</span> St. Antony the Abbot Church, Elamthottam. All rights
           reserved.</span>
-        <span>Designed with care by Johns Raju</span>
+        <span data-i18n="footer.credits">Designed with care by Johns Raju</span>
       </div>
     </div>
   </footer>
@@ -1086,6 +1103,7 @@
     <i class="bi bi-arrow-up"></i>
   </button>
 
+  <script src="assets/js/i18n-ml.js"></script>
   <script src="assets/js/site.js"></script>
 </body>
 

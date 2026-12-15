@@ -2461,6 +2461,37 @@ p {
   }
 }
 
+html[lang="ml"] body {
+  line-height: 1.82;
+}
+
+html[lang="ml"] h1,
+html[lang="ml"] h2,
+html[lang="ml"] h3,
+html[lang="ml"] h4,
+html[lang="ml"] .font-serif {
+  font-family: var(--font-sans);
+  line-height: 1.32;
+}
+
+html[lang="ml"] .hero h1 {
+  font-size: clamp(2rem, 4.3vw, 3.45rem);
+}
+
+html[lang="ml"] .page-hero h1 {
+  font-size: clamp(1.9rem, 3.9vw, 3rem);
+}
+
+html[lang="ml"] .eyebrow {
+  letter-spacing: 0.03em;
+  text-transform: none;
+}
+
+html[lang="ml"] .nav-links a {
+  font-size: 0.85rem;
+  padding: 0.45rem 0.72rem;
+}
+
 @media print {
   .site-header,
   .mobile-drawer,
