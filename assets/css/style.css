@@ -1057,6 +1057,12 @@ p {
 /* ==========================================================================
    Vicar & Priests Cards
    ========================================================================== */
+.vicar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
 .vicar-feature {
   display: grid;
   grid-template-columns: 300px 1fr;
