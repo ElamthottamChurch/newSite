@@ -613,7 +613,9 @@
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
         if (!data || !Array.isArray(data.items) || !data.items.length) return;
-        const limit = Math.min(Math.max(Number(data.maxItems) || 10, 1), 10);
+        const gridLimit = Number(grid.getAttribute('data-news-limit'));
+        const maxItems = Math.min(Math.max(Number(data.maxItems) || 10, 1), 10);
+        const limit = gridLimit > 0 ? Math.min(gridLimit, maxItems) : maxItems;
         loadedItems = data.items.slice(0, limit);
         renderNewsCards();
       })
