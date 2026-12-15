@@ -13,17 +13,22 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate local HTML links, assets, and duplicate IDs
+      - name: Validate HTML links, srcset, SEO files, IDs, and CSS
         shell: pwsh
         run: |
           $htmlFiles = Get-ChildItem -Path "*.html"
           $errors = @()
 
+          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/site.js")) {
+            if (-not (Test-Path $required)) {
+              $errors += "Missing required site file: $required"
+            }
+          }
+
           foreach ($f in $htmlFiles) {
             $content = Get-Content $f.FullName -Raw
 
-            # Verify local href and src targets exist
-            $matches = [regex]::Matches($content, '(?:href|src)="([^"]+)"')
+            $matches = [regex]::Matches($content, '(?:href|src|srcset|data-gallery-src)="([^"]+)"')
             foreach ($m in $matches) {
               $val = $m.Groups[1].Value
               if ($val -match '^(http|https|mailto|tel|#)') { continue }
@@ -34,17 +39,22 @@ jobs:
               }
             }
 
-            # Verify no duplicate element IDs
             $ids = [regex]::Matches($content, 'id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
             $dups = $ids | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name }
             if ($dups) {
               $errors += "$($f.Name): Duplicate IDs found: $($dups -join ', ')"
             }
 
-            # Verify viewport meta tag includes viewport-fit=cover
             if ($content -notmatch 'viewport-fit=cover') {
               $errors += "$($f.Name): Missing viewport-fit=cover meta tag"
             }
+          }
+
+          $css = Get-Content "assets/css/style.css" -Raw
+          $open = ([regex]::Matches($css, '\{')).Count
+          $close = ([regex]::Matches($css, '\}')).Count
+          if ($open -ne $close) {
+            $errors += "assets/css/style.css brace mismatch: $open vs $close"
           }
 
           if ($errors.Count -gt 0) {
@@ -52,4 +62,4 @@ jobs:
             exit 1
           }
 
-          Write-Output "Verified $($htmlFiles.Count) HTML files with zero broken local assets or duplicate IDs."
+          Write-Output "Verified $($htmlFiles.Count) HTML files and CSS ($open/$close braces) with zero broken assets."
