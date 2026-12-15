@@ -2146,20 +2146,20 @@ p {
   }
 
   .schedule-controls {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 0.4rem;
-    scrollbar-width: none;
-  }
-
-  .schedule-controls::-webkit-scrollbar {
-    display: none;
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.5rem;
+    padding-bottom: 0;
   }
 
   .filter-pill {
-    flex-shrink: 0;
+    flex: 0 1 auto;
     min-height: 44px;
+    padding: 0.52rem 0.95rem;
+    font-size: 0.84rem;
+    white-space: normal;
+    text-align: center;
   }
 
   .schedule-card {
@@ -2461,17 +2461,82 @@ p {
   }
 }
 
+.action-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .vicar-feature .action-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vicar-feature .action-group .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    min-height: 46px;
+  }
+}
+
+@media (max-width: 640px) {
+  .action-group {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .action-group .btn {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
+    min-height: 46px;
+  }
+}
+
 html[lang="ml"] body {
-  line-height: 1.82;
+  font-size: 15px;
+  line-height: 1.66;
 }
 
 html[lang="ml"] h1,
 html[lang="ml"] h2,
 html[lang="ml"] h3,
 html[lang="ml"] h4,
-html[lang="ml"] .font-serif {
+html[lang="ml"] .font-serif,
+html[lang="ml"] .stat-value,
+html[lang="ml"] .photo-caption-badge strong,
+html[lang="ml"] .milestone-year,
+html[lang="ml"] .feast-day,
+html[lang="ml"] .brand-name,
+html[lang="ml"] .footer-brand strong,
+html[lang="ml"] .patron-portrait-caption strong,
+html[lang="ml"] .quote-box p,
+html[lang="ml"] .gallery-caption strong {
   font-family: var(--font-sans);
   line-height: 1.32;
+}
+
+html[lang="ml"] .stat-value {
+  font-size: clamp(1.8rem, 3.1vw, 2.45rem);
+  font-weight: 700;
+}
+
+html[lang="ml"] .photo-caption-badge strong {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+html[lang="ml"] .card p,
+html[lang="ml"] .values-list {
+  font-size: 0.9rem;
+  line-height: 1.62;
+}
+
+html[lang="ml"] .values-list {
+  gap: 0.42rem;
 }
 
 html[lang="ml"] .hero h1 {
@@ -2490,6 +2555,11 @@ html[lang="ml"] .eyebrow {
 html[lang="ml"] .nav-links a {
   font-size: 0.85rem;
   padding: 0.45rem 0.72rem;
+}
+
+html[lang="ml"] .vicar-feature .action-group .btn {
+  padding: 0.78rem 1.25rem;
+  font-size: 0.88rem;
 }
 
 @media print {
