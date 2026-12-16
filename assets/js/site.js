@@ -196,14 +196,26 @@
 
   function formatNewsDate(item, lang) {
     if (item.date) {
-      const parsed = new Date(item.date + 'T00:00:00');
-      if (!Number.isNaN(parsed.getTime())) {
-        return new Intl.DateTimeFormat(lang === 'ml' ? 'ml-IN' : 'en-IN', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric'
-        }).format(parsed);
+      const m = String(item.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) {
+        const yr = Number(m[1]);
+        const mo = Number(m[2]);
+        const dy = Number(m[3]);
+        const parsed = new Date(yr, mo - 1, dy);
+        if (
+          !Number.isNaN(parsed.getTime()) &&
+          parsed.getFullYear() === yr &&
+          parsed.getMonth() === mo - 1 &&
+          parsed.getDate() === dy
+        ) {
+          return new Intl.DateTimeFormat(lang === 'ml' ? 'ml-IN' : 'en-IN', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          }).format(parsed);
+        }
       }
+      return String(item.date);
     }
     return pickNewsText(item.dateLabel, lang);
   }
@@ -237,6 +249,142 @@
     return '';
   }
 
+  let newsPhotoModalTrigger = null;
+
+  function openNewsPhotoModal(src, titleText, triggerEl) {
+    let modal = document.getElementById('news-photo-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'news-photo-modal';
+      modal.className = 'modal-backdrop';
+      modal.setAttribute('aria-hidden', 'true');
+      modal.setAttribute('role', 'dialog');
+      modal.setAttribute('aria-modal', 'true');
+      modal.setAttribute('aria-labelledby', 'news-photo-modal-title');
+
+      const box = document.createElement('div');
+      box.className = 'modal-box';
+
+      const head = document.createElement('div');
+      head.className = 'modal-head';
+
+      const titleH3 = document.createElement('h3');
+      titleH3.id = 'news-photo-modal-title';
+      head.appendChild(titleH3);
+
+      const closeBtn = document.createElement('button');
+      closeBtn.id = 'news-photo-modal-close';
+      closeBtn.className = 'modal-close';
+      closeBtn.type = 'button';
+      closeBtn.setAttribute('aria-label', 'Close photo preview');
+      const closeIcon = document.createElement('i');
+      closeIcon.className = 'bi bi-x-lg';
+      closeBtn.appendChild(closeIcon);
+      head.appendChild(closeBtn);
+
+      const body = document.createElement('div');
+      body.className = 'news-lightbox-body';
+      const fullImg = document.createElement('img');
+      fullImg.id = 'news-photo-modal-img';
+      fullImg.alt = '';
+      body.appendChild(fullImg);
+
+      box.appendChild(head);
+      box.appendChild(body);
+      modal.appendChild(box);
+      document.body.appendChild(modal);
+
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        fullImg.src = '';
+        document.body.style.overflow = '';
+        if (newsPhotoModalTrigger && typeof newsPhotoModalTrigger.focus === 'function') {
+          newsPhotoModalTrigger.focus();
+        }
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeModal();
+        else trapTabKey(e, modal);
+      });
+    }
+
+    newsPhotoModalTrigger = triggerEl || null;
+    const modalImg = document.getElementById('news-photo-modal-img');
+    const modalTitle = document.getElementById('news-photo-modal-title');
+    const modalClose = document.getElementById('news-photo-modal-close');
+    if (modalTitle) modalTitle.textContent = titleText || 'Parish Announcement Photo';
+    if (modalImg) {
+      modalImg.src = src;
+      modalImg.alt = titleText || 'Parish Announcement Photo';
+    }
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (modalClose) modalClose.focus();
+  }
+
+  function createNewsMediaElement(rawImageUrl, titleText, className) {
+    const imgSrc = normalizeNewsImageUrl(rawImageUrl);
+    if (!imgSrc) return null;
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = className;
+    btn.setAttribute('aria-label', 'View full photo: ' + (titleText || 'Announcement'));
+
+    const bgImg = document.createElement('img');
+    bgImg.className = 'news-media-backdrop';
+    bgImg.src = imgSrc;
+    bgImg.alt = '';
+    bgImg.setAttribute('aria-hidden', 'true');
+    bgImg.loading = 'lazy';
+    bgImg.decoding = 'async';
+
+    const img = document.createElement('img');
+    img.className = 'news-media-fg';
+    img.src = imgSrc;
+    img.alt = titleText || 'Parish announcement photo';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+
+    const zoomBadge = document.createElement('span');
+    zoomBadge.className = 'news-zoom-hint';
+    zoomBadge.setAttribute('aria-hidden', 'true');
+    const zoomIcon = document.createElement('i');
+    zoomIcon.className = 'bi bi-arrows-fullscreen';
+    zoomBadge.appendChild(zoomIcon);
+
+    let triedThumbnailFallback = false;
+    const driveMatch = imgSrc.match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
+
+    img.addEventListener('error', () => {
+      if (driveMatch && driveMatch[1] && !triedThumbnailFallback) {
+        triedThumbnailFallback = true;
+        const thumbUrl = 'https://drive.google.com/thumbnail?id=' + driveMatch[1] + '&sz=w1600';
+        img.src = thumbUrl;
+        bgImg.src = thumbUrl;
+        return;
+      }
+      if (btn.parentNode) btn.remove();
+    });
+
+    btn.addEventListener('click', () => {
+      openNewsPhotoModal(img.currentSrc || img.src, titleText, btn);
+    });
+
+    btn.appendChild(bgImg);
+    btn.appendChild(img);
+    btn.appendChild(zoomBadge);
+    return btn;
+  }
+
   function buildNewsCardElement(item, lang, isMl) {
     const card = document.createElement('article');
     card.className = 'news-card' + (item.pinned ? ' is-pinned' : '');
@@ -244,20 +392,13 @@
       card.setAttribute('data-news-category', item.categoryKey);
     }
 
-    const imageSrc = normalizeNewsImageUrl(item.image || item.imageUrl || '');
-    if (imageSrc) {
-      const mediaWrap = document.createElement('div');
-      mediaWrap.className = 'news-card-media';
-      const img = document.createElement('img');
-      img.src = imageSrc;
-      img.alt = pickNewsText(item.title, lang) || 'Parish announcement image';
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.addEventListener('error', () => {
-        if (mediaWrap.parentNode) mediaWrap.remove();
-      });
-      mediaWrap.appendChild(img);
-      card.appendChild(mediaWrap);
+    const cardMedia = createNewsMediaElement(
+      item.image || item.imageUrl || '',
+      pickNewsText(item.title, lang),
+      'news-card-media'
+    );
+    if (cardMedia) {
+      card.appendChild(cardMedia);
     }
 
     const meta = document.createElement('div');
@@ -606,20 +747,13 @@
       const item = popupItems[popupIndex];
 
       popupBodyEl.textContent = '';
-      const imgSrc = normalizeNewsImageUrl(item.image || item.imageUrl || '');
-      if (imgSrc) {
-        const mediaWrap = document.createElement('div');
-        mediaWrap.className = 'news-popup-media';
-        const photo = document.createElement('img');
-        photo.src = imgSrc;
-        photo.alt = pickNewsText(item.title, lang) || 'Latest announcement';
-        photo.loading = 'lazy';
-        photo.decoding = 'async';
-        photo.addEventListener('error', () => {
-          if (mediaWrap.parentNode) mediaWrap.remove();
-        });
-        mediaWrap.appendChild(photo);
-        popupBodyEl.appendChild(mediaWrap);
+      const popupMedia = createNewsMediaElement(
+        item.image || item.imageUrl || '',
+        pickNewsText(item.title, lang),
+        'news-popup-media'
+      );
+      if (popupMedia) {
+        popupBodyEl.appendChild(popupMedia);
       }
 
       const textWrap = document.createElement('div');
