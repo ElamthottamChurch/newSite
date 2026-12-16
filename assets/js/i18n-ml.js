@@ -165,7 +165,7 @@ window.ELAMTHOTTAM_I18N_ML = {
 
   /* Present Vicar (Home & Priests) */
   'vicar.eyebrow': 'ഇടവക നേതൃത്വം',
-  'vicar.title': 'ഇപ്പോഴത്തെ വികാരി',
+  'vicar.title': 'ഇടവക ഭരണസാരഥികൾ',
   'vicar.sub': 'ജ്ഞാനത്തോടും അജപാലന കരുതലോടും കൂടി ഇടവകയെ നയിക്കുന്നു',
   'vicar.badge': 'ഇടവക വികാരി',
   'vicar.name': 'റവ. ഫാ. ജോർജ് അമ്പഴത്തുങ്കൽ (MCom, PhD)',
@@ -183,6 +183,14 @@ window.ELAMTHOTTAM_I18N_ML = {
   'vicar.meta.mobile': 'മൊബൈൽ',
   'vicar.cta1': 'രൂപതാ പ്രൊഫൈൽ കാണുക',
   'vicar.cta2': 'എല്ലാ വൈദികരും മുൻ വികാരിമാരും',
+  'asst.badge': 'സഹവികാരി',
+  'asst.name': 'റവ. ഫാ. ജോസഫ് കൂനാനിക്കൽ',
+  'asst.serving': 'വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം (07-02-2026 മുതൽ)',
+  'asst.meta.homeVal': 'പൂവരണി',
+  'asst.meta.ordainedVal': '26 ഡിസംബർ 2013',
+  'asst.meta.birthdayVal': '18 ഡിസംബർ 1986',
+  'asst.meta.feastVal': 'മാർച്ച് 19',
+  'asst.meta.priestId': 'വൈദിക ഐഡി',
 
   /* Sacred Celebrations */
   'feasts.eyebrow': 'തിരുനാൾ കലണ്ടർ',
