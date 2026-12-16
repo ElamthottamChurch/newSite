@@ -334,10 +334,8 @@
     const imgSrc = normalizeNewsImageUrl(rawImageUrl);
     if (!imgSrc) return null;
 
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = className;
-    btn.setAttribute('aria-label', 'View full photo: ' + (titleText || 'Announcement'));
+    const wrap = document.createElement('div');
+    wrap.className = className;
 
     const bgImg = document.createElement('img');
     bgImg.className = 'news-media-backdrop';
@@ -346,6 +344,11 @@
     bgImg.setAttribute('aria-hidden', 'true');
     bgImg.loading = 'lazy';
     bgImg.decoding = 'async';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'news-media-trigger';
+    btn.setAttribute('aria-label', 'View full photo: ' + (titleText || 'Announcement'));
 
     const img = document.createElement('img');
     img.className = 'news-media-fg';
@@ -372,17 +375,18 @@
         bgImg.src = thumbUrl;
         return;
       }
-      if (btn.parentNode) btn.remove();
+      if (wrap.parentNode) wrap.remove();
     });
 
     btn.addEventListener('click', () => {
       openNewsPhotoModal(img.currentSrc || img.src, titleText, btn);
     });
 
-    btn.appendChild(bgImg);
     btn.appendChild(img);
-    btn.appendChild(zoomBadge);
-    return btn;
+    wrap.appendChild(bgImg);
+    wrap.appendChild(btn);
+    wrap.appendChild(zoomBadge);
+    return wrap;
   }
 
   function buildNewsCardElement(item, lang, isMl) {
@@ -392,14 +396,20 @@
       card.setAttribute('data-news-category', item.categoryKey);
     }
 
+    const layout = document.createElement('div');
+    layout.className = 'news-card-layout';
+
     const cardMedia = createNewsMediaElement(
       item.image || item.imageUrl || '',
       pickNewsText(item.title, lang),
       'news-card-media'
     );
     if (cardMedia) {
-      card.appendChild(cardMedia);
+      layout.appendChild(cardMedia);
     }
+
+    const content = document.createElement('div');
+    content.className = 'news-card-content';
 
     const meta = document.createElement('div');
     meta.className = 'news-card-meta';
@@ -428,15 +438,15 @@
     }
 
     meta.appendChild(dateGroup);
-    card.appendChild(meta);
+    content.appendChild(meta);
 
     const titleEl = document.createElement('h3');
     titleEl.textContent = pickNewsText(item.title, lang);
-    card.appendChild(titleEl);
+    content.appendChild(titleEl);
 
     const summaryEl = document.createElement('p');
     summaryEl.textContent = pickNewsText(item.summary, lang);
-    card.appendChild(summaryEl);
+    content.appendChild(summaryEl);
 
     if (item.link && isSafeNewsUrl(item.link)) {
       const trimmedUrl = item.link.trim();
@@ -465,8 +475,11 @@
       link.appendChild(icon);
 
       footer.appendChild(link);
-      card.appendChild(footer);
+      content.appendChild(footer);
     }
+
+    layout.appendChild(content);
+    card.appendChild(layout);
 
     return card;
   }
