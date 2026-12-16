@@ -840,21 +840,33 @@
           renderNewsCards();
         }
 
+        function applyExternalText(raw) {
+          const rows = parseExternalResponse(raw);
+          let normalized = rows.map(normalizeExternalRow).filter(Boolean);
+          if (normalized.some((it) => it.timestamp)) {
+            normalized = [...normalized].sort(
+              (a, b) => Date.parse(b.timestamp || 0) - Date.parse(a.timestamp || 0)
+            );
+          }
+          if (normalized.length) {
+            loadedItems = sortAndSlice(normalized, limit);
+            renderNewsCards();
+            return true;
+          }
+          return false;
+        }
+
         const extUrl = typeof data.externalFeedUrl === 'string' ? data.externalFeedUrl.trim() : '';
         if (/^https:\/\//i.test(extUrl)) {
           fetch(extUrl)
             .then((r) => (r.ok ? r.text() : ''))
             .then((raw) => {
-              const rows = parseExternalResponse(raw);
-              let normalized = rows.map(normalizeExternalRow).filter(Boolean);
-              if (normalized.some((it) => it.timestamp)) {
-                normalized = [...normalized].sort(
-                  (a, b) => Date.parse(b.timestamp || 0) - Date.parse(a.timestamp || 0)
-                );
-              }
-              if (normalized.length) {
-                loadedItems = sortAndSlice(normalized, limit);
-                renderNewsCards();
+              if (applyExternalText(raw)) return;
+              if (/\/gviz\/tq/i.test(extUrl) && !/[?&]sheet=/i.test(extUrl)) {
+                const sep = extUrl.includes('?') ? '&' : '?';
+                return fetch(extUrl + sep + 'sheet=' + encodeURIComponent('Form Responses 1'))
+                  .then((r2) => (r2.ok ? r2.text() : ''))
+                  .then((raw2) => applyExternalText(raw2));
               }
             })
             .catch(() => {
