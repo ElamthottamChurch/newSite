@@ -196,14 +196,26 @@
 
   function formatNewsDate(item, lang) {
     if (item.date) {
-      const parsed = new Date(item.date + 'T00:00:00');
-      if (!Number.isNaN(parsed.getTime())) {
-        return new Intl.DateTimeFormat(lang === 'ml' ? 'ml-IN' : 'en-IN', {
-          year: 'numeric',
-          month: 'short',
-          day: 'numeric'
-        }).format(parsed);
+      const m = String(item.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      if (m) {
+        const yr = Number(m[1]);
+        const mo = Number(m[2]);
+        const dy = Number(m[3]);
+        const parsed = new Date(yr, mo - 1, dy);
+        if (
+          !Number.isNaN(parsed.getTime()) &&
+          parsed.getFullYear() === yr &&
+          parsed.getMonth() === mo - 1 &&
+          parsed.getDate() === dy
+        ) {
+          return new Intl.DateTimeFormat(lang === 'ml' ? 'ml-IN' : 'en-IN', {
+            year: 'numeric',
+            month: 'short',
+            day: 'numeric'
+          }).format(parsed);
+        }
       }
+      return String(item.date);
     }
     return pickNewsText(item.dateLabel, lang);
   }
@@ -327,11 +339,27 @@
     btn.className = className;
     btn.setAttribute('aria-label', 'View full photo: ' + (titleText || 'Announcement'));
 
+    const bgImg = document.createElement('img');
+    bgImg.className = 'news-media-backdrop';
+    bgImg.src = imgSrc;
+    bgImg.alt = '';
+    bgImg.setAttribute('aria-hidden', 'true');
+    bgImg.loading = 'lazy';
+    bgImg.decoding = 'async';
+
     const img = document.createElement('img');
+    img.className = 'news-media-fg';
     img.src = imgSrc;
     img.alt = titleText || 'Parish announcement photo';
     img.loading = 'lazy';
     img.decoding = 'async';
+
+    const zoomBadge = document.createElement('span');
+    zoomBadge.className = 'news-zoom-hint';
+    zoomBadge.setAttribute('aria-hidden', 'true');
+    const zoomIcon = document.createElement('i');
+    zoomIcon.className = 'bi bi-arrows-fullscreen';
+    zoomBadge.appendChild(zoomIcon);
 
     let triedThumbnailFallback = false;
     const driveMatch = imgSrc.match(/^https:\/\/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/);
@@ -339,7 +367,9 @@
     img.addEventListener('error', () => {
       if (driveMatch && driveMatch[1] && !triedThumbnailFallback) {
         triedThumbnailFallback = true;
-        img.src = 'https://drive.google.com/thumbnail?id=' + driveMatch[1] + '&sz=w1600';
+        const thumbUrl = 'https://drive.google.com/thumbnail?id=' + driveMatch[1] + '&sz=w1600';
+        img.src = thumbUrl;
+        bgImg.src = thumbUrl;
         return;
       }
       if (btn.parentNode) btn.remove();
@@ -349,7 +379,9 @@
       openNewsPhotoModal(img.currentSrc || img.src, titleText, btn);
     });
 
+    btn.appendChild(bgImg);
     btn.appendChild(img);
+    btn.appendChild(zoomBadge);
     return btn;
   }
 
