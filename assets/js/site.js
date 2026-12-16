@@ -585,6 +585,133 @@
 
     let activeFilter = 'all';
     let loadedItems = null;
+    let popupItems = [];
+    let popupIndex = 0;
+
+    const popupEl = document.getElementById('news-popup');
+    const popupBodyEl = document.getElementById('news-popup-body');
+    const popupFootEl = document.getElementById('news-popup-foot');
+    const popupPrevBtn = document.getElementById('news-popup-prev');
+    const popupNextBtn = document.getElementById('news-popup-next');
+    const popupCountEl = document.getElementById('news-popup-count');
+    const popupCloseBtn = document.getElementById('news-popup-close');
+
+    function renderNewsPopup() {
+      if (!popupEl || !popupBodyEl || !popupItems.length) return;
+      const lang = getLang();
+      const isMl = lang === 'ml';
+      popupIndex = ((popupIndex % popupItems.length) + popupItems.length) % popupItems.length;
+      const item = popupItems[popupIndex];
+
+      popupBodyEl.textContent = '';
+      const imgSrc = normalizeNewsImageUrl(item.image || item.imageUrl || '');
+      if (imgSrc) {
+        const thumb = document.createElement('img');
+        thumb.className = 'news-popup-thumb';
+        thumb.src = imgSrc;
+        thumb.alt = pickNewsText(item.title, lang) || 'Latest announcement';
+        thumb.loading = 'lazy';
+        thumb.decoding = 'async';
+        thumb.addEventListener('error', () => {
+          if (thumb.parentNode) thumb.remove();
+        });
+        popupBodyEl.appendChild(thumb);
+      }
+
+      const textWrap = document.createElement('div');
+      textWrap.className = 'news-popup-text';
+
+      const dateStr = formatNewsDate(item, lang);
+      const catStr = pickNewsText(item.category, lang);
+      const metaStr = [catStr, dateStr].filter(Boolean).join(' \u2022 ');
+      if (metaStr) {
+        const metaEl = document.createElement('div');
+        metaEl.className = 'news-popup-meta';
+        metaEl.textContent = metaStr;
+        textWrap.appendChild(metaEl);
+      }
+
+      const h4 = document.createElement('h4');
+      h4.className = 'news-popup-title';
+      h4.textContent = pickNewsText(item.title, lang);
+      textWrap.appendChild(h4);
+
+      const p = document.createElement('p');
+      p.className = 'news-popup-desc';
+      p.textContent = pickNewsText(item.summary, lang);
+      textWrap.appendChild(p);
+
+      popupBodyEl.appendChild(textWrap);
+
+      if (popupFootEl) {
+        popupFootEl.textContent = '';
+        const leftUrl = item.link && isSafeNewsUrl(item.link) ? item.link.trim() : '#news';
+        const isExt = /^https?:\/\//i.test(leftUrl);
+        const primaryA = document.createElement('a');
+        primaryA.href = leftUrl;
+        if (isExt) {
+          primaryA.target = '_blank';
+          primaryA.rel = 'noopener noreferrer';
+        }
+        const primarySpan = document.createElement('span');
+        primarySpan.textContent =
+          (item.link && isSafeNewsUrl(item.link) && pickNewsText(item.linkLabel, lang)) ||
+          (isMl ? '\u0d15\u0d42\u0d1f\u0d41\u0d24\u0d7d \u0d15\u0d3e\u0d23\u0d41\u0d15' : 'Read Update');
+        primaryA.appendChild(primarySpan);
+        const primaryIcon = document.createElement('i');
+        primaryIcon.className = isExt ? 'bi bi-box-arrow-up-right' : 'bi bi-arrow-right-short';
+        primaryA.appendChild(primaryIcon);
+        popupFootEl.appendChild(primaryA);
+
+        const allA = document.createElement('a');
+        allA.href = 'news.html';
+        const allSpan = document.createElement('span');
+        allSpan.textContent = isMl ? '\u0d0e\u0d32\u0d4d\u0d32\u0d3e \u0d35\u0d3e\u0d7c\u0d24\u0d4d\u0d24\u0d15\u0d33\u0d41\u0d02' : 'All News';
+        allA.appendChild(allSpan);
+        const allIcon = document.createElement('i');
+        allIcon.className = 'bi bi-arrow-right-short';
+        allA.appendChild(allIcon);
+        popupFootEl.appendChild(allA);
+      }
+
+      const showPager = popupItems.length > 1;
+      if (popupPrevBtn) popupPrevBtn.hidden = !showPager;
+      if (popupNextBtn) popupNextBtn.hidden = !showPager;
+      if (popupCountEl) {
+        popupCountEl.hidden = !showPager;
+        popupCountEl.textContent = popupIndex + 1 + '/' + popupItems.length;
+      }
+    }
+
+    if (popupEl) {
+      if (sessionStorage.getItem('elamthottam_news_popup_dismissed') !== '1') {
+        setTimeout(() => {
+          if (sessionStorage.getItem('elamthottam_news_popup_dismissed') !== '1') {
+            popupEl.classList.add('visible');
+            popupEl.setAttribute('aria-hidden', 'false');
+          }
+        }, 650);
+      }
+      if (popupCloseBtn) {
+        popupCloseBtn.addEventListener('click', () => {
+          sessionStorage.setItem('elamthottam_news_popup_dismissed', '1');
+          popupEl.classList.remove('visible');
+          popupEl.setAttribute('aria-hidden', 'true');
+        });
+      }
+      if (popupPrevBtn) {
+        popupPrevBtn.addEventListener('click', () => {
+          popupIndex -= 1;
+          renderNewsPopup();
+        });
+      }
+      if (popupNextBtn) {
+        popupNextBtn.addEventListener('click', () => {
+          popupIndex += 1;
+          renderNewsPopup();
+        });
+      }
+    }
 
     function renderNewsCards() {
       const lang = getLang();
@@ -647,7 +774,10 @@
       });
     });
 
-    refreshNewsFeed = renderNewsCards;
+    refreshNewsFeed = () => {
+      renderNewsCards();
+      renderNewsPopup();
+    };
 
     function normalizeCategoryKey(raw) {
       const val = String(raw || '').trim().toLowerCase();
@@ -847,7 +977,9 @@
 
         if (Array.isArray(data.items) && data.items.length) {
           loadedItems = sortAndSlice(data.items, limit);
+          popupItems = sortAndSlice(data.items, 5);
           renderNewsCards();
+          renderNewsPopup();
         }
 
         function parseFormTimestamp(ts) {
@@ -871,7 +1003,10 @@
           }
           if (normalized.length) {
             loadedItems = sortAndSlice(normalized, limit);
+            popupItems = sortAndSlice(normalized, 5);
+            popupIndex = 0;
             renderNewsCards();
+            renderNewsPopup();
             return true;
           }
           return false;

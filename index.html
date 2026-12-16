@@ -1161,6 +1161,45 @@
     </div>
   </footer>
 
+  <!-- Small Latest News Popup -->
+  <aside id="news-popup" class="news-popup" aria-label="Latest parish announcement" aria-hidden="true">
+    <div class="news-popup-head">
+      <span class="news-popup-badge">
+        <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+        <span data-i18n="news.popup.label">Latest Update</span>
+      </span>
+      <div class="news-popup-controls">
+        <button id="news-popup-prev" class="news-popup-icon-btn" type="button" aria-label="Previous update" hidden>
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span id="news-popup-count" class="news-popup-count" hidden></span>
+        <button id="news-popup-next" class="news-popup-icon-btn" type="button" aria-label="Next update" hidden>
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        <button id="news-popup-close" class="news-popup-icon-btn" type="button" aria-label="Close latest news popup">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div id="news-popup-body" class="news-popup-body">
+      <div class="news-popup-text">
+        <div class="news-popup-meta" data-i18n="news.1.date">Every Thursday</div>
+        <h4 class="news-popup-title" data-i18n="news.1.title">Weekly St. Antony Novena &amp; Morning Qurbana</h4>
+        <p class="news-popup-desc" data-i18n="news.1.desc">
+          Devotees gather every Thursday morning for Holy Qurbana at 5:00 AM and 6:15 AM, followed by Sapra at 5:55 AM, the Novena of St. Antony the Abbot at 7:15 AM, and Ramsha at 4:00 PM.
+        </p>
+      </div>
+    </div>
+    <div id="news-popup-foot" class="news-popup-foot">
+      <a href="#news">
+        <span data-i18n="news.popup.jump">View Update</span> <i class="bi bi-arrow-down-short"></i>
+      </a>
+      <a href="news.html">
+        <span data-i18n="news.popup.all">All News</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+    </div>
+  </aside>
+
   <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
     <i class="bi bi-arrow-up"></i>
   </button>
