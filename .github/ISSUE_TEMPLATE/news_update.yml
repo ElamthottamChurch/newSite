@@ -57,6 +57,14 @@ body:
     validations:
       required: false
   - type: input
+    id: image
+    attributes:
+      label: Image URL (optional)
+      description: Paste an https:// image URL or a Google Drive share link ("Anyone with the link can view").
+      placeholder: https://drive.google.com/file/d/.../view?usp=sharing
+    validations:
+      required: false
+  - type: input
     id: link
     attributes:
       label: Related Link (optional)

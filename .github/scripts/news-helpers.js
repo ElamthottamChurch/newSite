@@ -20,6 +20,23 @@ function isSafeUrl(url) {
   );
 }
 
+function normalizeImageUrl(rawUrl) {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+
+  const driveMatch =
+    trimmed.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+    trimmed.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+  if (driveMatch && driveMatch[1]) {
+    return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+  }
+
+  if (/^https?:\/\/\S+$/i.test(trimmed) || /^\/?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:\?\S*)?$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return '';
+}
+
 function slugifyId(text, fallbackPrefix) {
   const slug = String(text || '')
     .toLowerCase()
@@ -64,6 +81,7 @@ function buildNewsItem(input) {
   const { date, dateLabel } = parseDateFields(input.date, input.dateLabelEn, input.dateLabelMl);
   const rawLink = String(input.link || '').trim();
   const safeLink = rawLink && isSafeUrl(rawLink) ? rawLink : '';
+  const safeImage = normalizeImageUrl(input.image || input.imageUrl || input.image_url || input.photo || input.poster || '');
 
   const item = {
     id: String(input.id || '').trim() || slugifyId(titleEn || titleMl, date || 'item'),
@@ -75,6 +93,7 @@ function buildNewsItem(input) {
     pinned: parseBool(input.pinned),
     date,
     dateLabel,
+    image: safeImage || undefined,
     title: {
       en: titleEn || titleMl,
       ml: titleMl || titleEn

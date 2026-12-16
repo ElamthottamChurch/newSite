@@ -33,6 +33,7 @@ async function main() {
         summaryEn: row.summaryEn || row.summary || row.summary_en,
         summaryMl: row.summaryMl || row.summary_ml,
         link: row.link,
+        image: row.image || row.imageUrl || row.image_url || row.photo || row.poster,
         linkLabelEn: row.linkLabelEn || row.linkLabel || row.link_label_en,
         linkLabelMl: row.linkLabelMl || row.link_label_ml
       })
@@ -40,7 +41,8 @@ async function main() {
     .filter(Boolean);
 
   if (!parsedItems.length) {
-    throw new Error('CSV feed returned 0 valid news items; aborting overwrite.');
+    console.log('CSV feed currently has 0 valid news items; keeping existing news.json.');
+    return;
   }
 
   const newsPath = path.resolve(process.cwd(), 'assets/data/news.json');

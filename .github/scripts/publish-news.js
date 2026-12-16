@@ -48,6 +48,7 @@ function main() {
     date: fields['Date or Schedule Label'] || '',
     summaryEn,
     summaryMl: fields['Summary (Malayalam - optional)'] || '',
+    image: fields['Image URL (optional)'] || '',
     link: fields['Related Link (optional)'] || '',
     linkLabelEn: fields['Link Button Label (English - optional)'] || 'Read More',
     linkLabelMl: fields['Link Button Label (Malayalam - optional)'] || 'കൂടുതൽ വായിക്കുക',

@@ -469,11 +469,47 @@
       );
     }
 
+    function normalizeImageUrl(rawUrl) {
+      const trimmed = String(rawUrl || '').trim();
+      if (!trimmed) return '';
+
+      const driveMatch =
+        trimmed.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+        trimmed.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+      if (driveMatch && driveMatch[1]) {
+        return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
+      }
+
+      if (
+        /^https?:\/\/\S+$/i.test(trimmed) ||
+        /^\/?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:\?\S*)?$/i.test(trimmed)
+      ) {
+        return trimmed;
+      }
+      return '';
+    }
+
     function buildNewsCard(item, lang, isMl) {
       const card = document.createElement('article');
       card.className = 'news-card' + (item.pinned ? ' is-pinned' : '');
       if (item.categoryKey) {
         card.setAttribute('data-news-category', item.categoryKey);
+      }
+
+      const imageSrc = normalizeImageUrl(item.image || item.imageUrl || '');
+      if (imageSrc) {
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'news-card-media';
+        const img = document.createElement('img');
+        img.src = imageSrc;
+        img.alt = pickLang(item.title, lang) || 'Parish announcement image';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.addEventListener('error', () => {
+          if (mediaWrap.parentNode) mediaWrap.remove();
+        });
+        mediaWrap.appendChild(img);
+        card.appendChild(mediaWrap);
       }
 
       const meta = document.createElement('div');
@@ -611,8 +647,8 @@
 
     function normalizeCategoryKey(raw) {
       const val = String(raw || '').trim().toLowerCase();
-      if (val.includes('feast') || val === 'events') return 'feasts';
-      if (val.includes('media') || val.includes('bulletin')) return 'media';
+      if (val.includes('feast') || val === 'events' || val.includes('\u0d24\u0d3f\u0d30\u0d41\u0d28\u0d3e\u0d33\u0d41')) return 'feasts';
+      if (val.includes('media') || val.includes('bulletin') || val.includes('\u0d2e\u0d40\u0d21\u0d3f\u0d2f') || val.includes('\u0d2a\u0d4d\u0d30\u0d38\u0d3f\u0d26\u0d4d\u0d27\u0d40\u0d15\u0d30\u0d23\u0d02')) return 'media';
       return 'liturgy';
     }
 
@@ -679,6 +715,7 @@
         pinned,
         date: hasIsoDate ? rawDate : null,
         dateLabel: hasIsoDate ? null : dateLabelObj,
+        image: normalizeImageUrl(row.image || row.imageUrl || row.image_url || row.photo || row.poster || ''),
         title: titleObj,
         summary: summaryObj,
         link: String(row.link || '').trim(),
@@ -749,8 +786,15 @@
         const end = trimmed.lastIndexOf(')');
         if (end > start) {
           const gviz = JSON.parse(trimmed.slice(start, end));
-          const cols = (gviz.table && gviz.table.cols ? gviz.table.cols : []).map((c) => (c.label || c.id || '').trim());
-          const gvizRows = gviz.table && gviz.table.rows ? gviz.table.rows : [];
+          const rawCols = gviz.table && gviz.table.cols ? gviz.table.cols : [];
+          let cols = rawCols.map((c) => String(c.label || '').trim());
+          let gvizRows = gviz.table && gviz.table.rows ? gviz.table.rows : [];
+          if (cols.every((c) => !c) && gvizRows.length >= 2) {
+            cols = (gvizRows[0].c || []).map((cell) => (cell ? String(cell.f || cell.v || '').trim() : ''));
+            gvizRows = gvizRows.slice(1);
+          } else {
+            cols = rawCols.map((c, idx) => String(c.label || c.id || 'col' + idx).trim());
+          }
           return gvizRows.map((r) => {
             const obj = {};
             (r.c || []).forEach((cell, idx) => {
