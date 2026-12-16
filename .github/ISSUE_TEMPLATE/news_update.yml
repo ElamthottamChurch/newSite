@@ -1,0 +1,87 @@
+name: Parish News & Announcement Update
+description: Publish a new parish announcement or update to the News & Announcements feed (no coding needed)
+title: "[News]: "
+labels:
+  - news
+body:
+  - type: markdown
+    attributes:
+      value: >
+        Submit a parish announcement below. Once approved/published by an authorized maintainer,
+        it will automatically update `assets/data/news.json` and appear on the website.
+  - type: input
+    id: title_en
+    attributes:
+      label: Title (English)
+      placeholder: e.g., Feast of St. Antony the Abbot – Schedule & Novena
+    validations:
+      required: true
+  - type: input
+    id: title_ml
+    attributes:
+      label: Title (Malayalam - optional)
+      placeholder: e.g., വി. അന്തോനീസ് ബാവയുടെ തിരുനാൾ – സമയക്രമവും നൊവേനയും
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - liturgy
+        - feasts
+        - media
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: date_value
+    attributes:
+      label: Date or Schedule Label
+      description: Enter YYYY-MM-DD (e.g., 2026-12-25) or a recurring label (e.g., Every Thursday).
+      placeholder: 2026-12-25
+    validations:
+      required: true
+  - type: textarea
+    id: summary_en
+    attributes:
+      label: Summary (English)
+      description: Short 1–3 sentence summary to display on the news card.
+    validations:
+      required: true
+  - type: textarea
+    id: summary_ml
+    attributes:
+      label: Summary (Malayalam - optional)
+      description: Optional Malayalam translation of the summary (defaults to English text if omitted).
+    validations:
+      required: false
+  - type: input
+    id: link
+    attributes:
+      label: Related Link (optional)
+      description: Full https:// URL (e.g., Facebook post / YouTube link) or an in-site page/anchor (e.g., index.html#timings).
+      placeholder: https://www.facebook.com/...
+    validations:
+      required: false
+  - type: input
+    id: link_label_en
+    attributes:
+      label: Link Button Label (English - optional)
+      placeholder: Read More
+    validations:
+      required: false
+  - type: input
+    id: link_label_ml
+    attributes:
+      label: Link Button Label (Malayalam - optional)
+      placeholder: കൂടുതൽ വായിക്കുക
+    validations:
+      required: false
+  - type: checkboxes
+    id: pinned
+    attributes:
+      label: Priority Placement
+      options:
+        - label: Pin this announcement to the top of the feed (shows on homepage preview)
+          required: false

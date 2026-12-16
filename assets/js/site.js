@@ -609,15 +609,202 @@
 
     refreshNewsFeed = renderNewsCards;
 
+    function normalizeCategoryKey(raw) {
+      const val = String(raw || '').trim().toLowerCase();
+      if (val.includes('feast') || val === 'events') return 'feasts';
+      if (val.includes('media') || val.includes('bulletin')) return 'media';
+      return 'liturgy';
+    }
+
+    function normalizeExternalRow(row) {
+      if (!row || typeof row !== 'object') return null;
+      const catDefaults = {
+        liturgy: { en: 'Liturgy & Devotions', ml: '\u0d06\u0d30\u0d3e\u0d27\u0d28\u0d2f\u0d41\u0d02 \u0d28\u0d4a\u0d35\u0d47\u0d28\u0d2f\u0d41\u0d02' },
+        feasts: { en: 'Feasts & Devotions', ml: '\u0d24\u0d3f\u0d30\u0d41\u0d28\u0d3e\u0d33\u0d41\u0d15\u0d33\u0d41\u0d02 \u0d2d\u0d15\u0d4d\u0d24\u0d3f\u0d2f\u0d41\u0d02' },
+        media: { en: 'Parish Media', ml: '\u0d07\u0d1f\u0d35\u0d15 \u0d2e\u0d40\u0d21\u0d3f\u0d2f' }
+      };
+
+      const titleObj =
+        row.title && typeof row.title === 'object'
+          ? row.title
+          : {
+              en: String(row.titleEn || row.title_en || row.title || '').trim(),
+              ml: String(row.titleMl || row.title_ml || '').trim()
+            };
+      if (!titleObj.en && !titleObj.ml) return null;
+
+      const catKey = normalizeCategoryKey(row.categoryKey || row.category || row.categoryEn);
+      const defCat = catDefaults[catKey] || catDefaults.liturgy;
+      const catObj =
+        row.category && typeof row.category === 'object'
+          ? row.category
+          : {
+              en: String(row.categoryEn || row.category_en || defCat.en).trim(),
+              ml: String(row.categoryMl || row.category_ml || defCat.ml).trim()
+            };
+
+      const summaryObj =
+        row.summary && typeof row.summary === 'object'
+          ? row.summary
+          : {
+              en: String(row.summaryEn || row.summary_en || row.summary || '').trim(),
+              ml: String(row.summaryMl || row.summary_ml || '').trim()
+            };
+
+      const rawDate = String(row.date || '').trim();
+      const hasIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate);
+      const dateLabelObj =
+        row.dateLabel && typeof row.dateLabel === 'object'
+          ? row.dateLabel
+          : {
+              en: String(row.dateLabelEn || row.date_label_en || row.dateLabel || (!hasIsoDate ? rawDate : '')).trim(),
+              ml: String(row.dateLabelMl || row.date_label_ml || '').trim()
+            };
+
+      const linkLabelObj =
+        row.linkLabel && typeof row.linkLabel === 'object'
+          ? row.linkLabel
+          : {
+              en: String(row.linkLabelEn || row.link_label_en || row.linkLabel || 'Read More').trim(),
+              ml: String(row.linkLabelMl || row.link_label_ml || '\u0d15\u0d42\u0d1f\u0d41\u0d24\u0d7d \u0d35\u0d3e\u0d2f\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15').trim()
+            };
+
+      const pinStr = String(row.pinned || '').trim().toLowerCase();
+      const pinned = row.pinned === true || pinStr === 'true' || pinStr === 'yes' || pinStr === '1';
+
+      return {
+        id: row.id || '',
+        categoryKey: catKey,
+        category: catObj,
+        pinned,
+        date: hasIsoDate ? rawDate : null,
+        dateLabel: hasIsoDate ? null : dateLabelObj,
+        title: titleObj,
+        summary: summaryObj,
+        link: String(row.link || '').trim(),
+        linkLabel: linkLabelObj
+      };
+    }
+
+    function parseCsvRows(csvText) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i += 1) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            cell += '"';
+            i += 1;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            cell += ch;
+          }
+        } else if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ',') {
+          row.push(cell);
+          cell = '';
+        } else if (ch === '\r' && next === '\n') {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = '';
+          i += 1;
+        } else if (ch === '\n' || ch === '\r') {
+          row.push(cell);
+          rows.push(row);
+          row = [];
+          cell = '';
+        } else {
+          cell += ch;
+        }
+      }
+      if (cell.length > 0 || row.length > 0) {
+        row.push(cell);
+        rows.push(row);
+      }
+      if (rows.length < 2) return [];
+      const headers = rows[0].map((h) => String(h || '').trim());
+      return rows.slice(1).map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          if (h) obj[h] = String(r[idx] || '').trim();
+        });
+        return obj;
+      });
+    }
+
+    function parseExternalResponse(rawText) {
+      const trimmed = String(rawText || '').trim();
+      if (!trimmed) return [];
+
+      // Support Google Visualization API JSONP-wrapped response
+      if (trimmed.includes('google.visualization.Query.setResponse(')) {
+        const start = trimmed.indexOf('(') + 1;
+        const end = trimmed.lastIndexOf(')');
+        if (end > start) {
+          const gviz = JSON.parse(trimmed.slice(start, end));
+          const cols = (gviz.table && gviz.table.cols ? gviz.table.cols : []).map((c) => (c.label || c.id || '').trim());
+          const gvizRows = gviz.table && gviz.table.rows ? gviz.table.rows : [];
+          return gvizRows.map((r) => {
+            const obj = {};
+            (r.c || []).forEach((cell, idx) => {
+              const key = cols[idx];
+              if (key) obj[key] = cell ? String(cell.f || cell.v || '').trim() : '';
+            });
+            return obj;
+          });
+        }
+      }
+
+      if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+        const json = JSON.parse(trimmed);
+        return Array.isArray(json) ? json : Array.isArray(json.items) ? json.items : [];
+      }
+
+      return parseCsvRows(trimmed);
+    }
+
+    function sortAndSlice(items, limit) {
+      const pinned = items.filter((it) => it && it.pinned);
+      const regular = items.filter((it) => it && !it.pinned);
+      return [...pinned, ...regular].slice(0, limit);
+    }
+
     fetch('assets/data/news.json')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!data || !Array.isArray(data.items) || !data.items.length) return;
+        if (!data) return;
         const gridLimit = Number(grid.getAttribute('data-news-limit'));
         const maxItems = Math.min(Math.max(Number(data.maxItems) || 10, 1), 10);
         const limit = gridLimit > 0 ? Math.min(gridLimit, maxItems) : maxItems;
-        loadedItems = data.items.slice(0, limit);
-        renderNewsCards();
+
+        if (Array.isArray(data.items) && data.items.length) {
+          loadedItems = sortAndSlice(data.items, limit);
+          renderNewsCards();
+        }
+
+        const extUrl = typeof data.externalFeedUrl === 'string' ? data.externalFeedUrl.trim() : '';
+        if (/^https:\/\//i.test(extUrl)) {
+          fetch(extUrl)
+            .then((r) => (r.ok ? r.text() : ''))
+            .then((raw) => {
+              const rows = parseExternalResponse(raw);
+              const normalized = rows.map(normalizeExternalRow).filter(Boolean);
+              if (normalized.length) {
+                loadedItems = sortAndSlice(normalized, limit);
+                renderNewsCards();
+              }
+            })
+            .catch(() => {
+              /* Retain local news.json items if external feed is unreachable */
+            });
+        }
       })
       .catch(() => {
         /* Keep static fallback cards when opened offline or via file:// */
