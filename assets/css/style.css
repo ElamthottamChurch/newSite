@@ -2664,8 +2664,33 @@ html[lang="ml"] .news-popup-badge {
     min-height: 300px;
   }
 
+  .nav-inner {
+    gap: 0.65rem;
+  }
+
+  .brand {
+    gap: 0.55rem;
+  }
+
+  .brand-emblem {
+    width: 38px;
+    height: 38px;
+  }
+
+  .brand-name {
+    font-size: clamp(0.95rem, 4.4vw, 1.12rem);
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    line-height: 1.12;
+  }
+
   .brand-sub {
     display: none;
+  }
+
+  .header-controls {
+    gap: 0.45rem;
   }
 
   .priest-contact a,
@@ -2946,7 +2971,8 @@ html[lang="ml"] .news-popup-badge {
 
   .lang-btn {
     min-height: 44px;
-    padding: 0.45rem 0.75rem;
+    padding: 0.4rem 0.65rem;
+    font-size: 0.76rem;
   }
 }
 
