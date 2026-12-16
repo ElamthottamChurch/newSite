@@ -129,6 +129,7 @@
         <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="#news"><span data-i18n="nav.news">News &amp; Announcements</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#ministries"><span data-i18n="nav.ministries">Ministries &amp; Wards</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#gallery"><span data-i18n="nav.gallery">Photo Gallery</span> <i class="bi bi-chevron-right"></i></a></li>
         <li><a href="#visit"><span data-i18n="nav.visit">Visit Parish</span> <i class="bi bi-chevron-right"></i></a></li>
@@ -1041,6 +1042,66 @@
         </div>
       </div>
     </section>
+
+    <!-- Parish News & Announcements -->
+    <section id="news" class="section">
+      <div class="container">
+        <div class="section-header center">
+          <span class="eyebrow" data-i18n="news.eyebrow">Parish Bulletin &amp; Feed</span>
+          <h2 data-i18n="news.title">News &amp; Announcements</h2>
+          <p data-i18n="news.sub">Latest parish notices, liturgical updates, and community highlights</p>
+        </div>
+
+        <div id="news-grid" class="news-grid" data-news-limit="2" aria-live="polite">
+          <article class="news-card is-pinned" data-news-category="liturgy">
+            <div class="news-card-meta">
+              <span class="feast-tag" data-i18n="news.1.cat">Liturgy &amp; Devotions</span>
+              <div class="news-date-group">
+                <span class="news-pin-badge" data-i18n="news.pinned">Pinned</span>
+                <span class="news-date" data-i18n="news.1.date">Every Thursday</span>
+              </div>
+            </div>
+            <h3 data-i18n="news.1.title">Weekly St. Antony Novena &amp; Morning Qurbana</h3>
+            <p data-i18n="news.1.desc">
+              Devotees gather every Thursday morning for Holy Qurbana at 5:00 AM and 6:15 AM, followed by Sapra at 5:55 AM, the Novena of St. Antony the Abbot at 7:15 AM, and Ramsha at 4:00 PM.
+            </p>
+            <div class="news-card-footer">
+              <a href="index.html#timings" class="news-link">
+                <span data-i18n="news.1.cta">View Qurbana Timings</span> <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+          </article>
+
+          <article class="news-card" data-news-category="media">
+            <div class="news-card-meta">
+              <span class="feast-tag" data-i18n="news.2.cat">Parish Media</span>
+              <div class="news-date-group">
+                <span class="news-date" data-i18n="news.2.date">Digital Edition</span>
+              </div>
+            </div>
+            <h3 data-i18n="news.2.title">Bava Spandhanam Parish Bulletin Available Online</h3>
+            <p data-i18n="news.2.desc">
+              Read or download the digital PDF edition of our parish magazine and Jubilee bulletin, chronicling parish life, history, and community memories.
+            </p>
+            <div class="news-card-footer">
+              <a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank" rel="noopener noreferrer" class="news-link">
+                <span data-i18n="news.2.cta">Open Bulletin PDF</span> <i class="bi bi-box-arrow-up-right"></i>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="action-group news-actions">
+          <a href="news.html" class="btn btn-navy">
+            <span data-i18n="news.cta.all">View All News &amp; Announcements</span> <i class="bi bi-arrow-right"></i>
+          </a>
+          <a href="https://www.facebook.com/share/1DaExqZxU9/?mibextid=wwXIfr" target="_blank"
+            rel="noopener noreferrer" class="btn btn-outline-navy">
+            <i class="bi bi-facebook"></i> <span data-i18n="news.cta.fb">View More on Facebook</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- Video Lightbox Modal -->
@@ -1134,6 +1195,7 @@
           <h4 data-i18n="footer.resources">Parish Resources</h4>
           <ul class="footer-links">
             <li><a href="#timings" data-i18n="footer.link.timings">Holy Qurbana Timings</a></li>
+            <li><a href="news.html" data-i18n="footer.link.news">News &amp; Announcements</a></li>
             <li><a href="#ministries" data-i18n="footer.link.ministries">Prayer Wards &amp; Sacraments</a></li>
             <li><a href="#gallery" data-i18n="footer.link.gallery">Photo Gallery</a></li>
             <li><a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" target="_blank"
@@ -1160,6 +1222,45 @@
       </div>
     </div>
   </footer>
+
+  <!-- Small Latest News Popup -->
+  <aside id="news-popup" class="news-popup" aria-label="Latest parish announcement" aria-hidden="true">
+    <div class="news-popup-head">
+      <span class="news-popup-badge">
+        <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+        <span data-i18n="news.popup.label">Latest Update</span>
+      </span>
+      <div class="news-popup-controls">
+        <button id="news-popup-prev" class="news-popup-icon-btn" type="button" aria-label="Previous update" hidden>
+          <i class="bi bi-chevron-left"></i>
+        </button>
+        <span id="news-popup-count" class="news-popup-count" hidden></span>
+        <button id="news-popup-next" class="news-popup-icon-btn" type="button" aria-label="Next update" hidden>
+          <i class="bi bi-chevron-right"></i>
+        </button>
+        <button id="news-popup-close" class="news-popup-icon-btn" type="button" aria-label="Close latest news popup">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+    <div id="news-popup-body" class="news-popup-body">
+      <div class="news-popup-text">
+        <div class="news-popup-meta" data-i18n="news.1.date">Every Thursday</div>
+        <h4 class="news-popup-title" data-i18n="news.1.title">Weekly St. Antony Novena &amp; Morning Qurbana</h4>
+        <p class="news-popup-desc" data-i18n="news.1.desc">
+          Devotees gather every Thursday morning for Holy Qurbana at 5:00 AM and 6:15 AM, followed by Sapra at 5:55 AM, the Novena of St. Antony the Abbot at 7:15 AM, and Ramsha at 4:00 PM.
+        </p>
+      </div>
+    </div>
+    <div id="news-popup-foot" class="news-popup-foot">
+      <a href="#news">
+        <span data-i18n="news.popup.jump">View Update</span> <i class="bi bi-arrow-down-short"></i>
+      </a>
+      <a href="news.html">
+        <span data-i18n="news.popup.all">All News</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+    </div>
+  </aside>
 
   <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
     <i class="bi bi-arrow-up"></i>

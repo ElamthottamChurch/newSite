@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-page-title-key="page.title.newsAdmin">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e223d">
+  <title>Post Parish News | St. Antony the Abbot Church, Elamthottam</title>
+  <meta name="description"
+    content="Compose and format parish news updates for the Elamthottam Church Google Sheet and News Feed.">
+
+  <link rel="icon" href="assets/img/optimized/logo-128.png">
+  <link rel="apple-touch-icon" href="assets/img/optimized/logo-128.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+          <img src="assets/img/optimized/logo-128.png" width="46" height="46"
+            alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        </picture>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">Elamthottam Pally</span>
+          <span class="brand-sub" data-i18n="brand.sub">Eparchy of Pala &bull; Est. 1872</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="news.html" data-i18n="news.bc.curr">News &amp; Announcements</a></li>
+          <li><a href="our_priests.html" data-i18n="nav.priests">Our Priests</a></li>
+          <li><a href="index.html#timings" data-i18n="nav.timings">Qurbana Timings</a></li>
+          <li><a href="index.html#visit" class="nav-cta" data-i18n="nav.visit">Visit Parish</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="lang-btn" data-lang-toggle aria-pressed="false"
+          aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <div class="brand">
+          <picture>
+            <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+            <img src="assets/img/optimized/logo-128.png" width="46" height="46" alt="" class="brand-emblem">
+          </picture>
+          <span class="brand-text">
+            <span class="brand-name" style="color: var(--navy-900);" data-i18n="brand.name">Elamthottam Pally</span>
+            <span class="brand-sub" style="color: var(--ink-500);" data-i18n="brand.est">Est. 1872</span>
+          </span>
+        </div>
+        <button id="mobile-close" class="mobile-close" type="button" aria-label="Close menu">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="news.html"><span data-i18n="nav.news">News &amp; Announcements</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_church.html"><span data-i18n="nav.church">Our Church</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
+      </ul>
+      <button type="button" class="lang-btn mobile-lang-btn" data-lang-toggle aria-pressed="false"
+        aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="page-hero-bg"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span>/</span>
+            <a href="news.html" data-i18n="news.bc.curr">News &amp; Announcements</a>
+            <span>/</span>
+            <span data-i18n="newsAdmin.bc.curr">News Composer</span>
+          </nav>
+          <h1 data-i18n="newsAdmin.hero.title">Parish News Composer</h1>
+          <p data-i18n="newsAdmin.hero.sub">
+            Fill out this form to format an announcement for your Google Sheet (with live card preview, image support, and one-click sheet copy or direct publish).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="news-composer-grid">
+          <form id="news-composer-form" class="composer-card" novalidate>
+            <div class="composer-head">
+              <h2 data-i18n="newsAdmin.form.heading">Announcement Details</h2>
+              <button type="button" id="copy-sheet-headers" class="btn btn-outline-navy composer-sm-btn">
+                <i class="bi bi-table"></i> <span data-i18n="newsAdmin.btn.headers">Copy Row 1 Headers (A1:I1)</span>
+              </button>
+            </div>
+
+            <div class="composer-field">
+              <label for="na-title-en" data-i18n="newsAdmin.label.titleEn">Title (English) *</label>
+              <input id="na-title-en" type="text" required
+                placeholder="e.g., Feast of St. Antony the Abbot – Schedule &amp; Novena"
+                data-i18n-placeholder="newsAdmin.ph.titleEn">
+            </div>
+
+            <div class="composer-field">
+              <label for="na-summary-en" data-i18n="newsAdmin.label.summaryEn">Summary (English) *</label>
+              <textarea id="na-summary-en" rows="3" required
+                placeholder="Short 1–3 sentence summary shown on the card..."
+                data-i18n-placeholder="newsAdmin.ph.summaryEn"></textarea>
+            </div>
+
+            <div class="composer-row-2">
+              <div class="composer-field">
+                <label for="na-category" data-i18n="newsAdmin.label.category">Category</label>
+                <select id="na-category">
+                  <option value="liturgy" data-i18n="news.filter.liturgy">Liturgy &amp; Devotions</option>
+                  <option value="feasts" data-i18n="news.filter.feasts">Feasts &amp; Devotions</option>
+                  <option value="media" data-i18n="news.filter.media">Parish Media</option>
+                </select>
+              </div>
+
+              <div class="composer-field">
+                <label for="na-date" data-i18n="newsAdmin.label.date">Date (YYYY-MM-DD or Label)</label>
+                <input id="na-date" type="text" placeholder="2026-12-25 or Every Thursday"
+                  data-i18n-placeholder="newsAdmin.ph.date">
+              </div>
+            </div>
+
+            <div class="composer-field">
+              <label for="na-image" data-i18n="newsAdmin.label.image">Image / Poster URL (optional)</label>
+              <input id="na-image" type="url"
+                placeholder="https://drive.google.com/file/d/.../view?usp=sharing"
+                data-i18n-placeholder="newsAdmin.ph.image">
+              <small class="composer-hint" data-i18n="newsAdmin.hint.image">
+                Supports direct https:// image URLs or Google Drive share links ("Anyone with the link can view").
+              </small>
+            </div>
+
+            <div class="composer-field">
+              <label for="na-link" data-i18n="newsAdmin.label.link">Related Link (optional)</label>
+              <input id="na-link" type="text"
+                placeholder="https://www.facebook.com/... or index.html#timings"
+                data-i18n-placeholder="newsAdmin.ph.link">
+            </div>
+
+            <label class="composer-check">
+              <input id="na-pinned" type="checkbox">
+              <span data-i18n="newsAdmin.label.pinned">Pin this announcement to the top (featured on Home page)</span>
+            </label>
+
+            <details class="composer-details">
+              <summary data-i18n="newsAdmin.details.ml">Malayalam Translation (optional — defaults to English if blank)</summary>
+              <div class="composer-details-body">
+                <div class="composer-field">
+                  <label for="na-title-ml" data-i18n="newsAdmin.label.titleMl">Title (Malayalam)</label>
+                  <input id="na-title-ml" type="text"
+                    placeholder="പ്രതിവാര വി. അന്തോനീസ് ബാവ നൊവേന"
+                    data-i18n-placeholder="newsAdmin.ph.titleMl">
+                </div>
+                <div class="composer-field">
+                  <label for="na-summary-ml" data-i18n="newsAdmin.label.summaryMl">Summary (Malayalam)</label>
+                  <textarea id="na-summary-ml" rows="3"
+                    placeholder="മലയാളത്തിലുള്ള ചുരുക്കവിവരണം..."
+                    data-i18n-placeholder="newsAdmin.ph.summaryMl"></textarea>
+                </div>
+              </div>
+            </details>
+
+            <details class="composer-details">
+              <summary data-i18n="newsAdmin.details.script">Direct Publish Settings (Google Apps Script — stored only in this browser)</summary>
+              <div class="composer-details-body">
+                <div class="composer-field">
+                  <label for="na-script-url" data-i18n="newsAdmin.label.scriptUrl">Apps Script Web App URL</label>
+                  <input id="na-script-url" type="url"
+                    placeholder="https://script.google.com/macros/s/.../exec">
+                </div>
+                <div class="composer-field">
+                  <label for="na-script-secret" data-i18n="newsAdmin.label.scriptSecret">Admin Passcode (NEWS_ADMIN_SECRET)</label>
+                  <input id="na-script-secret" type="password" autocomplete="off"
+                    placeholder="Passcode configured in Apps Script Properties">
+                </div>
+              </div>
+            </details>
+
+            <div class="action-group composer-actions">
+              <button type="button" id="btn-send-sheet" class="btn btn-primary">
+                <i class="bi bi-cloud-upload"></i> <span data-i18n="newsAdmin.btn.sendSheet">Add Directly to Google Sheet</span>
+              </button>
+              <button type="button" id="btn-copy-row" class="btn btn-navy">
+                <i class="bi bi-clipboard-check"></i> <span data-i18n="newsAdmin.btn.copyRow">Copy Row for Sheet</span>
+              </button>
+              <a id="btn-open-form" class="btn btn-navy"
+                href="https://docs.google.com/forms/d/e/1FAIpQLSdTqVXuev8n5Iu-rR998JOwBPbME2aYYg3abtgEqbryDb9Djg/viewform"
+                target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-ui-checks"></i> <span data-i18n="newsAdmin.btn.openForm">Open Google Form</span>
+              </a>
+              <a id="btn-open-sheet" class="btn btn-outline-navy"
+                href="https://docs.google.com/spreadsheets/d/1QRUFgNWwe_koO21Q-uthZeYoU76_j9cJzh3kjR0LXN0/edit?gid=126507021#gid=126507021"
+                target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-file-earmark-spreadsheet"></i> <span data-i18n="newsAdmin.btn.openSheet">Open Google Sheet</span>
+              </a>
+              <a id="btn-open-issue" class="btn btn-outline-navy"
+                href="https://github.com/ElamthottamChurch/newSite/issues/new?template=news_update.yml"
+                target="_blank" rel="noopener noreferrer">
+                <i class="bi bi-github"></i> <span data-i18n="newsAdmin.btn.githubIssue">Submit via GitHub Issue</span>
+              </a>
+            </div>
+
+            <div id="composer-status" class="composer-status" role="status" aria-live="polite"></div>
+          </form>
+
+          <aside class="composer-preview-col">
+            <div class="composer-preview-head">
+              <span class="eyebrow" data-i18n="newsAdmin.preview.eyebrow">Live Preview</span>
+              <h3 data-i18n="newsAdmin.preview.title">How It Appears on the Website</h3>
+            </div>
+            <div id="composer-preview-slot" class="composer-preview-slot"></div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <picture>
+              <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+              <img src="assets/img/optimized/logo-128.png" width="48" height="48"
+                alt="St. Antony the Abbot Church Logo" loading="lazy" decoding="async">
+            </picture>
+            <div>
+              <strong data-i18n="footer.brandName">St. Antony the Abbot Church</strong>
+              <span data-i18n="footer.brandSub">Elamthottam &bull; Eparchy of Pala</span>
+            </div>
+          </div>
+          <p style="font-size: 0.92rem; max-width: 340px;" data-i18n="footer.desc">
+            Established in 1872, our Syro-Malabar parish is the only church in Kerala dedicated to St. Antony the
+            Great, Father of Christian Monasticism.
+          </p>
+          <div class="social-row">
+            <a class="social-btn" href="https://www.facebook.com/share/1DaExqZxU9/?mibextid=wwXIfr" target="_blank"
+              rel="noopener noreferrer" aria-label="Facebook">
+              <i class="bi bi-facebook"></i>
+            </a>
+            <a class="social-btn" href="https://www.youtube.com/@elamthottampally2721" target="_blank"
+              rel="noopener noreferrer" aria-label="YouTube">
+              <i class="bi bi-youtube"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer.explore">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="footer.link.home">Home</a></li>
+            <li><a href="about_church.html" data-i18n="footer.link.church">About Church</a></li>
+            <li><a href="about_patron.html" data-i18n="footer.link.patron">About Patron</a></li>
+            <li><a href="more_patron.html" data-i18n="footer.link.life">Life of St. Antony</a></li>
+            <li><a href="our_priests.html" data-i18n="footer.link.priests">Our Priests</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer.resources">Parish Resources</h4>
+          <ul class="footer-links">
+            <li><a href="index.html#timings" data-i18n="footer.link.timings">Holy Qurbana Timings</a></li>
+            <li><a href="news.html" data-i18n="footer.link.news">News &amp; Announcements</a></li>
+            <li><a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" target="_blank"
+                rel="noopener noreferrer" data-i18n="footer.link.novena">St. Antony Novena</a></li>
+            <li><a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank"
+                rel="noopener noreferrer" data-i18n="footer.link.bulletin">Bava Spandhanam</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul class="footer-links">
+            <li data-i18n-html="footer.addressHtml">Elamthottam, Palai<br>Kerala, India – 686651</li>
+            <li><a href="tel:+919447135059">+91 94471 35059</a></li>
+            <li><a href="mailto:babbapallyelamthottam@gmail.com">babbapallyelamthottam@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n-html="footer.copyHtml">&copy; <span class="current-year">2026</span> St. Antony the Abbot Church, Elamthottam. All rights
+          reserved.</span>
+        <span data-i18n="footer.credits">Designed with care by Johns Raju</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="assets/js/i18n-ml.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+
+</html>
