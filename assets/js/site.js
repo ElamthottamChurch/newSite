@@ -216,21 +216,23 @@
   }
 
   function normalizeNewsImageUrl(rawUrl) {
-    const trimmed = String(rawUrl || '').trim();
-    if (!trimmed) return '';
+    const firstEntry = String(rawUrl || '')
+      .split(/\s*[\r\n]+\s*|\s*,\s*(?=https?:\/\/|\/)/)[0]
+      .trim();
+    if (!firstEntry) return '';
 
     const driveMatch =
-      trimmed.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
-      trimmed.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+      firstEntry.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+      firstEntry.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
     if (driveMatch && driveMatch[1]) {
       return 'https://lh3.googleusercontent.com/d/' + driveMatch[1];
     }
 
     if (
-      /^https?:\/\/\S+$/i.test(trimmed) ||
-      /^\/?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:\?\S*)?$/i.test(trimmed)
+      /^https?:\/\/\S+$/i.test(firstEntry) ||
+      /^\/?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:\?\S*)?$/i.test(firstEntry)
     ) {
-      return trimmed;
+      return firstEntry;
     }
     return '';
   }
@@ -606,16 +608,18 @@
       popupBodyEl.textContent = '';
       const imgSrc = normalizeNewsImageUrl(item.image || item.imageUrl || '');
       if (imgSrc) {
-        const thumb = document.createElement('img');
-        thumb.className = 'news-popup-thumb';
-        thumb.src = imgSrc;
-        thumb.alt = pickNewsText(item.title, lang) || 'Latest announcement';
-        thumb.loading = 'lazy';
-        thumb.decoding = 'async';
-        thumb.addEventListener('error', () => {
-          if (thumb.parentNode) thumb.remove();
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'news-popup-media';
+        const photo = document.createElement('img');
+        photo.src = imgSrc;
+        photo.alt = pickNewsText(item.title, lang) || 'Latest announcement';
+        photo.loading = 'lazy';
+        photo.decoding = 'async';
+        photo.addEventListener('error', () => {
+          if (mediaWrap.parentNode) mediaWrap.remove();
         });
-        popupBodyEl.appendChild(thumb);
+        mediaWrap.appendChild(photo);
+        popupBodyEl.appendChild(mediaWrap);
       }
 
       const textWrap = document.createElement('div');
@@ -683,15 +687,21 @@
       }
     }
 
+    function revealNewsPopup() {
+      if (!popupEl || !popupItems.length) return;
+      if (sessionStorage.getItem('elamthottam_news_popup_dismissed') === '1') return;
+      setTimeout(() => {
+        if (
+          popupItems.length &&
+          sessionStorage.getItem('elamthottam_news_popup_dismissed') !== '1'
+        ) {
+          popupEl.classList.add('visible');
+          popupEl.setAttribute('aria-hidden', 'false');
+        }
+      }, 450);
+    }
+
     if (popupEl) {
-      if (sessionStorage.getItem('elamthottam_news_popup_dismissed') !== '1') {
-        setTimeout(() => {
-          if (sessionStorage.getItem('elamthottam_news_popup_dismissed') !== '1') {
-            popupEl.classList.add('visible');
-            popupEl.setAttribute('aria-hidden', 'false');
-          }
-        }, 650);
-      }
       if (popupCloseBtn) {
         popupCloseBtn.addEventListener('click', () => {
           sessionStorage.setItem('elamthottam_news_popup_dismissed', '1');
@@ -855,7 +865,17 @@
         date: hasIsoDate ? rawDate : null,
         dateLabel: hasIsoDate ? null : dateLabelObj,
         image: normalizeNewsImageUrl(
-          row.image || row.Image || row.imageUrl || row.image_url || row['Image URL'] || row.photo || row.poster || ''
+          row.image ||
+            row.Image ||
+            row.imageUrl ||
+            row.image_url ||
+            row['Image URL'] ||
+            row['Upload Photo'] ||
+            row['Upload Image'] ||
+            row.Photo ||
+            row.photo ||
+            row.poster ||
+            ''
         ),
         title: titleObj,
         summary: summaryObj,
@@ -975,11 +995,17 @@
         const maxItems = Math.min(Math.max(Number(data.maxItems) || 10, 1), 10);
         const limit = gridLimit > 0 ? Math.min(gridLimit, maxItems) : maxItems;
 
+        const extUrl = typeof data.externalFeedUrl === 'string' ? data.externalFeedUrl.trim() : '';
+        const hasExternalFeed = /^https:\/\//i.test(extUrl);
+
         if (Array.isArray(data.items) && data.items.length) {
           loadedItems = sortAndSlice(data.items, limit);
-          popupItems = sortAndSlice(data.items, 5);
           renderNewsCards();
-          renderNewsPopup();
+          if (!hasExternalFeed) {
+            popupItems = sortAndSlice(data.items, 5);
+            renderNewsPopup();
+            revealNewsPopup();
+          }
         }
 
         function parseFormTimestamp(ts) {
@@ -1007,13 +1033,13 @@
             popupIndex = 0;
             renderNewsCards();
             renderNewsPopup();
+            revealNewsPopup();
             return true;
           }
           return false;
         }
 
-        const extUrl = typeof data.externalFeedUrl === 'string' ? data.externalFeedUrl.trim() : '';
-        if (/^https:\/\//i.test(extUrl)) {
+        if (hasExternalFeed) {
           fetch(extUrl)
             .then((r) => (r.ok ? r.text() : ''))
             .then((raw) => {

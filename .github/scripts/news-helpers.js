@@ -21,18 +21,20 @@ function isSafeUrl(url) {
 }
 
 function normalizeImageUrl(rawUrl) {
-  const trimmed = String(rawUrl || '').trim();
-  if (!trimmed) return '';
+  const firstEntry = String(rawUrl || '')
+    .split(/\s*[\r\n]+\s*|\s*,\s*(?=https?:\/\/|\/)/)[0]
+    .trim();
+  if (!firstEntry) return '';
 
   const driveMatch =
-    trimmed.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
-    trimmed.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
+    firstEntry.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i) ||
+    firstEntry.match(/^https?:\/\/drive\.google\.com\/(?:open|uc)\?(?:[^#]*&)?id=([a-zA-Z0-9_-]+)/i);
   if (driveMatch && driveMatch[1]) {
     return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
   }
 
-  if (/^https?:\/\/\S+$/i.test(trimmed) || /^\/?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:\?\S*)?$/i.test(trimmed)) {
-    return trimmed;
+  if (/^https?:\/\/\S+$/i.test(firstEntry) || /^\/?[a-zA-Z0-9_./-]+\.(?:png|jpe?g|webp|gif|avif|svg)(?:\?\S*)?$/i.test(firstEntry)) {
+    return firstEntry;
   }
   return '';
 }

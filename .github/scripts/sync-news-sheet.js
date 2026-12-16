@@ -38,7 +38,17 @@ async function main() {
         summaryEn: row.summaryEn || row.summary || row.summary_en || row['Summary (English)'] || row.Summary,
         summaryMl: row.summaryMl || row.summary_ml || row['Summary (Malayalam)'],
         link: row.link || row.Link || row['Related Link'],
-        image: row.image || row.Image || row.imageUrl || row.image_url || row['Image URL'] || row.photo || row.poster,
+        image:
+          row.image ||
+          row.Image ||
+          row.imageUrl ||
+          row.image_url ||
+          row['Image URL'] ||
+          row['Upload Photo'] ||
+          row['Upload Image'] ||
+          row.Photo ||
+          row.photo ||
+          row.poster,
         linkLabelEn: row.linkLabelEn || row.linkLabel || row.link_label_en,
         linkLabelMl: row.linkLabelMl || row.link_label_ml
       })
