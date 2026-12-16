@@ -17,23 +17,28 @@ async function main() {
   const csvText = await res.text();
   const rows = parseCsvRows(csvText);
 
-  const parsedItems = rows
+  const orderedRows =
+    rows.some((r) => r.Timestamp || r.timestamp)
+      ? [...rows].sort((a, b) => Date.parse(b.Timestamp || b.timestamp || 0) - Date.parse(a.Timestamp || a.timestamp || 0))
+      : rows;
+
+  const parsedItems = orderedRows
     .map((row) =>
       buildNewsItem({
         id: row.id,
-        categoryKey: row.categoryKey || row.category,
+        categoryKey: row.categoryKey || row.category || row.Category,
         categoryEn: row.categoryEn || row.category_en,
         categoryMl: row.categoryMl || row.category_ml,
-        pinned: row.pinned,
-        date: row.date,
+        pinned: row.pinned || row.Pinned,
+        date: row.date || row.Date || row['Date or Schedule Label'],
         dateLabelEn: row.dateLabelEn || row.dateLabel || row.date_label_en,
         dateLabelMl: row.dateLabelMl || row.date_label_ml,
-        titleEn: row.titleEn || row.title || row.title_en,
-        titleMl: row.titleMl || row.title_ml,
-        summaryEn: row.summaryEn || row.summary || row.summary_en,
-        summaryMl: row.summaryMl || row.summary_ml,
-        link: row.link,
-        image: row.image || row.imageUrl || row.image_url || row.photo || row.poster,
+        titleEn: row.titleEn || row.title || row.title_en || row['Title (English)'] || row.Title,
+        titleMl: row.titleMl || row.title_ml || row['Title (Malayalam)'],
+        summaryEn: row.summaryEn || row.summary || row.summary_en || row['Summary (English)'] || row.Summary,
+        summaryMl: row.summaryMl || row.summary_ml || row['Summary (Malayalam)'],
+        link: row.link || row.Link || row['Related Link'],
+        image: row.image || row.Image || row.imageUrl || row.image_url || row['Image URL'] || row.photo || row.poster,
         linkLabelEn: row.linkLabelEn || row.linkLabel || row.link_label_en,
         linkLabelMl: row.linkLabelMl || row.link_label_ml
       })

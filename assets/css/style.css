@@ -1364,6 +1364,162 @@ p {
 }
 
 /* ==========================================================================
+   Parish News Composer (news-admin.html)
+   ========================================================================== */
+.news-composer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.composer-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.composer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.composer-head h2 {
+  font-size: 1.55rem;
+  margin: 0;
+}
+
+.composer-sm-btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.composer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.composer-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.composer-field input,
+.composer-field textarea,
+.composer-field select {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--ink-800);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.composer-field input:focus,
+.composer-field textarea:focus,
+.composer-field select:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  background: var(--bg-white);
+}
+
+.composer-hint {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.composer-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.composer-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.composer-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold-500);
+}
+
+.composer-details {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  background: var(--bg-ivory);
+}
+
+.composer-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.composer-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.composer-actions {
+  margin-top: 0.35rem;
+}
+
+.composer-status {
+  min-height: 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.composer-status.is-success {
+  color: #166534;
+}
+
+.composer-status.is-error {
+  color: #991b1b;
+}
+
+.composer-preview-col {
+  position: sticky;
+  top: 6rem;
+}
+
+.composer-preview-head {
+  margin-bottom: 0.85rem;
+}
+
+.composer-preview-head h3 {
+  font-size: 1.35rem;
+  margin: 0.2rem 0 0;
+}
+
+/* ==========================================================================
    Institutions & Devotional Media
    ========================================================================== */
 .institutions-grid {
@@ -2238,6 +2394,7 @@ p {
   .schedule-grid,
   .feast-grid,
   .news-grid,
+  .news-composer-grid,
   .institutions-grid,
   .vicar-timeline-grid,
   .vicar-feature,
@@ -2342,8 +2499,17 @@ p {
     min-height: 44px;
   }
 
-  .news-card {
+  .news-card,
+  .composer-card {
     padding: 1.35rem;
+  }
+
+  .composer-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-preview-col {
+    position: static;
   }
 }
 

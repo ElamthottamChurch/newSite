@@ -10,6 +10,7 @@ window.ELAMTHOTTAM_I18N_ML = {
   'page.title.morePatron': 'വി. അന്തോനീസ് ബാവയുടെ ജീവിതവും പൈതൃകവും | ഇളന്തോട്ടം പള്ളി',
   'page.title.priests': 'ഞങ്ങളുടെ വൈദികരും മുൻ വികാരിമാരും | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',
   'page.title.news': 'വാർത്തകളും അറിയിപ്പുകളും | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',
+  'page.title.newsAdmin': 'വാർത്ത ചേർക്കുക | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',
 
   /* Global Header, Navigation & Footer */
   'skip.main': 'പ്രധാന ഉള്ളടക്കത്തിലേക്ക് പോകുക',
@@ -534,5 +535,40 @@ window.ELAMTHOTTAM_I18N_ML = {
   'news.cta.all': 'എല്ലാ വാർത്തകളും അറിയിപ്പുകളും കാണുക',
   'news.cta.home': 'ഹോം പേജിലേക്ക് മടങ്ങുക',
   'news.cta.fb': 'ഫേസ്ബുക്കിൽ കൂടുതൽ കാണുക',
-  'news.cta.yt': 'ഇടവക യൂട്യൂബ് ചാനൽ'
+  'news.cta.yt': 'ഇടവക യൂട്യൂബ് ചാനൽ',
+
+  /* News Composer (news-admin.html) */
+  'newsAdmin.bc.curr': 'വാർത്ത ചേർക്കുക',
+  'newsAdmin.hero.title': 'ഇടവക വാർത്താ ഫോം',
+  'newsAdmin.hero.sub':
+    'ഇടവകയിലെ പുതിയ അറിയിപ്പുകൾ ഗൂഗിൾ ഷീറ്റിലേക്ക് എളുപ്പത്തിൽ ചേർക്കാൻ ഈ ഫോം ഉപയോഗിക്കാം (ചിത്രങ്ങളും ലൈവ് പ്രിവ്യൂവും ഉൾപ്പെടെ).',
+  'newsAdmin.form.heading': 'അറിയിപ്പ് വിവരങ്ങൾ',
+  'newsAdmin.btn.headers': 'ഹെഡർ കോപ്പി (A1:I1)',
+  'newsAdmin.label.titleEn': 'തലക്കെട്ട് (ഇംഗ്ലീഷ്) *',
+  'newsAdmin.ph.titleEn': 'ഉദാ: Feast of St. Antony the Abbot – Schedule & Novena',
+  'newsAdmin.label.summaryEn': 'വിവരണം (ഇംഗ്ലീഷ്) *',
+  'newsAdmin.ph.summaryEn': 'കാർഡിൽ കാണിക്കേണ്ട 1–3 വാചകങ്ങൾ...',
+  'newsAdmin.label.category': 'വിഭാഗം',
+  'newsAdmin.label.date': 'തീയതി (YYYY-MM-DD അല്ലെങ്കിൽ ലേബൽ)',
+  'newsAdmin.ph.date': '2026-12-25 അല്ലെങ്കിൽ Every Thursday',
+  'newsAdmin.label.image': 'ചിത്രം / പോസ്റ്റർ ലിങ്ക് (ഐച്ഛികം)',
+  'newsAdmin.ph.image': 'https://drive.google.com/file/d/.../view?usp=sharing',
+  'newsAdmin.hint.image': 'നേരിട്ടുള്ള https:// ചിത്രം അല്ലെങ്കിൽ Google Drive (Anyone with link) ലിങ്ക് ചേർക്കാം.',
+  'newsAdmin.label.link': 'ബന്ധപ്പെട്ട ലിങ്ക് (ഐച്ഛികം)',
+  'newsAdmin.ph.link': 'https://www.facebook.com/... അല്ലെങ്കിൽ index.html#timings',
+  'newsAdmin.label.pinned': 'പ്രധാന അറിയിപ്പായി മുകളിൽ പിൻ ചെയ്യുക (ഹോം പേജിലും കാണിക്കും)',
+  'newsAdmin.details.ml': 'മലയാളം വിവർത്തനം (ഐച്ഛികം — ഒഴിച്ചിട്ടാൽ ഇംഗ്ലീഷ് കാണിക്കും)',
+  'newsAdmin.label.titleMl': 'തലക്കെട്ട് (മലയാളം)',
+  'newsAdmin.ph.titleMl': 'പ്രതിവാര വി. അന്തോനീസ് ബാവ നൊവേന',
+  'newsAdmin.label.summaryMl': 'വിവരണം (മലയാളം)',
+  'newsAdmin.ph.summaryMl': 'മലയാളത്തിലുള്ള ചുരുക്കവിവരണം...',
+  'newsAdmin.details.script': 'ഡയറക്ട് പബ്ലിഷ് ക്രമീകരണം (Google Apps Script — ഈ ബ്രൗസറിൽ മാത്രം)',
+  'newsAdmin.label.scriptUrl': 'Apps Script വെബ് ആപ്പ് URL',
+  'newsAdmin.label.scriptSecret': 'അഡ്മിൻ പാസ്കോഡ് (NEWS_ADMIN_SECRET)',
+  'newsAdmin.btn.sendSheet': 'ഗൂഗിൾ ഷീറ്റിലേക്ക് നേരിട്ട് ചേർക്കുക',
+  'newsAdmin.btn.copyRow': 'ഷീറ്റിലേക്ക് റോ കോപ്പി ചെയ്യുക',
+  'newsAdmin.btn.openSheet': 'ഗൂഗിൾ ഷീറ്റ് തുറക്കുക',
+  'newsAdmin.btn.githubIssue': 'GitHub Issue വഴി അയയ്ക്കുക',
+  'newsAdmin.preview.eyebrow': 'ലൈവ് പ്രിവ്യൂ',
+  'newsAdmin.preview.title': 'വെബ്സൈറ്റിൽ കാണുന്ന രീതി'
 };
