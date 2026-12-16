@@ -691,7 +691,11 @@
               ml: String(row.summaryMl || row.summary_ml || row['Summary (Malayalam)'] || '').trim()
             };
 
-      const rawDate = String(row.date || row.Date || row['Date or Schedule Label'] || '').trim();
+      let rawDate = String(row.date || row.Date || row['Date or Schedule Label'] || '').trim();
+      const gvizDateMatch = rawDate.match(/^Date\((\d{4}),(\d+),(\d+)/);
+      if (gvizDateMatch) {
+        rawDate = gvizDateMatch[1] + '-' + padDay(Number(gvizDateMatch[2]) + 1) + '-' + padDay(Number(gvizDateMatch[3]));
+      }
       const hasIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(rawDate);
       const dateLabelObj =
         row.dateLabel && typeof row.dateLabel === 'object'
@@ -796,8 +800,14 @@
           const rawCols = gviz.table && gviz.table.cols ? gviz.table.cols : [];
           let cols = rawCols.map((c) => String(c.label || '').trim());
           let gvizRows = gviz.table && gviz.table.rows ? gviz.table.rows : [];
+          function cellText(cell) {
+            if (!cell) return '';
+            if (cell.f != null) return String(cell.f).trim();
+            if (cell.v != null) return String(cell.v).trim();
+            return '';
+          }
           if (cols.every((c) => !c) && gvizRows.length >= 2) {
-            cols = (gvizRows[0].c || []).map((cell) => (cell ? String(cell.f || cell.v || '').trim() : ''));
+            cols = (gvizRows[0].c || []).map(cellText);
             gvizRows = gvizRows.slice(1);
           } else {
             cols = rawCols.map((c, idx) => String(c.label || c.id || 'col' + idx).trim());
@@ -806,7 +816,7 @@
             const obj = {};
             (r.c || []).forEach((cell, idx) => {
               const key = cols[idx];
-              if (key) obj[key] = cell ? String(cell.f || cell.v || '').trim() : '';
+              if (key) obj[key] = cellText(cell);
             });
             return obj;
           });
@@ -840,12 +850,23 @@
           renderNewsCards();
         }
 
+        function parseFormTimestamp(ts) {
+          const s = String(ts || '').trim();
+          if (!s) return 0;
+          const us = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
+          if (us) {
+            return Date.UTC(Number(us[3]), Number(us[1]) - 1, Number(us[2]), Number(us[4] || 0), Number(us[5] || 0), Number(us[6] || 0));
+          }
+          const parsed = Date.parse(s);
+          return Number.isNaN(parsed) ? 0 : parsed;
+        }
+
         function applyExternalText(raw) {
           const rows = parseExternalResponse(raw);
           let normalized = rows.map(normalizeExternalRow).filter(Boolean);
           if (normalized.some((it) => it.timestamp)) {
             normalized = [...normalized].sort(
-              (a, b) => Date.parse(b.timestamp || 0) - Date.parse(a.timestamp || 0)
+              (a, b) => parseFormTimestamp(b.timestamp) - parseFormTimestamp(a.timestamp)
             );
           }
           if (normalized.length) {
@@ -862,7 +883,7 @@
             .then((r) => (r.ok ? r.text() : ''))
             .then((raw) => {
               if (applyExternalText(raw)) return;
-              if (/\/gviz\/tq/i.test(extUrl) && !/[?&]sheet=/i.test(extUrl)) {
+              if (/\/gviz\/tq/i.test(extUrl) && !/[?&](?:sheet|gid)=/i.test(extUrl)) {
                 const sep = extUrl.includes('?') ? '&' : '?';
                 return fetch(extUrl + sep + 'sheet=' + encodeURIComponent('Form Responses 1'))
                   .then((r2) => (r2.ok ? r2.text() : ''))

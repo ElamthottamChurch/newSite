@@ -567,6 +567,7 @@ window.ELAMTHOTTAM_I18N_ML = {
   'newsAdmin.label.scriptSecret': 'അഡ്മിൻ പാസ്കോഡ് (NEWS_ADMIN_SECRET)',
   'newsAdmin.btn.sendSheet': 'ഗൂഗിൾ ഷീറ്റിലേക്ക് നേരിട്ട് ചേർക്കുക',
   'newsAdmin.btn.copyRow': 'ഷീറ്റിലേക്ക് റോ കോപ്പി ചെയ്യുക',
+  'newsAdmin.btn.openForm': 'ഗൂഗിൾ ഫോം തുറക്കുക',
   'newsAdmin.btn.openSheet': 'ഗൂഗിൾ ഷീറ്റ് തുറക്കുക',
   'newsAdmin.btn.githubIssue': 'GitHub Issue വഴി അയയ്ക്കുക',
   'newsAdmin.preview.eyebrow': 'ലൈവ് പ്രിവ്യൂ',
