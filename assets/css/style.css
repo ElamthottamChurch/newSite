@@ -25,8 +25,8 @@
   --border-gold: rgba(184, 138, 46, 0.28);
 
   /* Typography */
-  --font-serif: 'Cormorant Garamond', 'Noto Sans Malayalam', Georgia, 'Times New Roman', serif;
-  --font-sans: 'Plus Jakarta Sans', 'Noto Sans Malayalam', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Cormorant Garamond', 'Noto Serif Malayalam', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Anek Malayalam', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Spacing & Radii */
   --radius-sm: 8px;
@@ -2579,8 +2579,9 @@ p {
 }
 
 html[lang="ml"] .news-popup-title {
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  line-height: 1.38;
 }
 
 html[lang="ml"] .news-popup-badge {
@@ -2872,6 +2873,267 @@ html[lang="ml"] .news-popup-badge {
   }
 }
 
+/* ==========================================================================
+   Animations & Sacred Motion System
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2.5px;
+  background: linear-gradient(90deg, var(--gold-500), var(--gold-400), #f2dc9b);
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  z-index: 1200;
+  pointer-events: none;
+  box-shadow: 0 0 10px rgba(212, 175, 90, 0.45);
+  transition: transform 0.08s linear;
+}
+
+@keyframes heroKenBurns {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(0, -1.2%, 0);
+  }
+}
+
+@keyframes pageHeroKenBurns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(0, -1%, 0);
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroCardRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 26px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes gentlePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(184, 138, 46, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgba(184, 138, 46, 0);
+  }
+}
+
+@keyframes cardPopIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.hero-bg {
+  animation: heroKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.page-hero-bg {
+  animation: pageHeroKenBurns 20s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.hero-badge {
+  animation: heroFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.hero h1 {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+}
+
+.hero-lead {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.25s both;
+}
+
+.hero-actions {
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.hero-card {
+  animation: heroCardRise 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both;
+}
+
+.page-hero .breadcrumbs {
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+.page-hero h1 {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+
+.page-hero p {
+  animation: heroFadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+/* Scroll-triggered reveal system (progressive enhancement via html.js-anim) */
+html.js-anim .reveal-item {
+  transition:
+    opacity 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.68s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+html.js-anim .reveal-item.reveal-done {
+  transition:
+    opacity var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition),
+    border-color var(--transition),
+    background-color var(--transition);
+}
+
+html.js-anim .reveal-item:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+}
+
+html.js-anim .reveal-item[data-reveal="left"]:not(.is-revealed) {
+  transform: translate3d(-24px, 0, 0);
+}
+
+html.js-anim .reveal-item[data-reveal="right"]:not(.is-revealed) {
+  transform: translate3d(24px, 0, 0);
+}
+
+html.js-anim .reveal-item[data-reveal="scale"]:not(.is-revealed) {
+  transform: translate3d(0, 14px, 0) scale(0.96);
+}
+
+.is-filter-entering {
+  animation: cardPopIn 0.44s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger-delay, 0ms) both;
+}
+
+/* Micro-interactions & ambient accents */
+.btn-primary,
+.nav-cta {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::after,
+.nav-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(110deg, transparent 0%, rgba(255, 255, 255, 0.28) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.btn-primary:hover::after,
+.nav-cta:hover::after {
+  left: 145%;
+}
+
+.btn i,
+.hero-card-footer a i,
+.news-link i,
+.news-popup-foot a i {
+  transition: transform var(--transition);
+}
+
+.btn:hover i,
+.hero-card-footer a:hover i,
+.news-link:hover i,
+.news-popup-foot a:hover i {
+  transform: translateX(3px);
+}
+
+.brand-emblem {
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.brand:hover .brand-emblem {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 4px rgba(212, 175, 90, 0.24);
+}
+
+.today-badge {
+  animation: gentlePulse 2.4s ease-in-out infinite;
+}
+
+.card-icon,
+.feast-date-box {
+  transition: transform var(--transition), background-color var(--transition), color var(--transition);
+}
+
+.card:hover .card-icon,
+.pillar-card:hover .card-icon,
+.ministry-card:hover .card-icon,
+.resource-link-card:hover .card-icon {
+  transform: translateY(-2px) scale(1.06);
+}
+
+.feast-card:hover .feast-date-box {
+  transform: scale(1.04);
+}
+
+.photo-frame img,
+.patron-portrait img,
+.vicar-photo img,
+.priest-photo img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.photo-frame:hover img,
+.patron-portrait:hover img,
+.vicar-feature:hover .vicar-photo img,
+.priest-card:hover .priest-photo img {
+  transform: scale(1.04);
+}
+
+.modal-box {
+  transform: scale(0.95) translateY(10px);
+  transition: transform var(--transition);
+}
+
+.modal-backdrop.open .modal-box {
+  transform: scale(1) translateY(0);
+}
+
+.back-to-top {
+  transition: opacity var(--transition), transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.back-to-top:hover {
+  transform: translateY(-3px);
+  background: var(--navy-800);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -2880,6 +3142,20 @@ html[lang="ml"] .news-popup-badge {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .hero-bg,
+  .page-hero-bg {
+    animation: none !important;
+  }
+
+  .scroll-progress {
+    display: none !important;
+  }
+
+  html.js-anim .reveal-item:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 
@@ -3133,9 +3409,14 @@ html[lang="ml"] .news-popup-badge {
   }
 }
 
+html[lang="ml"] {
+  --font-serif: 'Noto Serif Malayalam', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Anek Malayalam', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 html[lang="ml"] body {
-  font-size: 15px;
-  line-height: 1.66;
+  font-size: 15.5px;
+  line-height: 1.72;
 }
 
 html[lang="ml"] h1,
@@ -3152,8 +3433,8 @@ html[lang="ml"] .footer-brand strong,
 html[lang="ml"] .patron-portrait-caption strong,
 html[lang="ml"] .quote-box p,
 html[lang="ml"] .gallery-caption strong {
-  font-family: var(--font-sans);
-  line-height: 1.32;
+  font-family: var(--font-serif);
+  line-height: 1.38;
 }
 
 html[lang="ml"] .stat-value {
@@ -3208,6 +3489,7 @@ html[lang="ml"] .vicar-feature .action-group .btn {
   .schedule-controls,
   .map-frame,
   .modal-backdrop,
+  .scroll-progress,
   .site-footer {
     display: none !important;
   }
@@ -3219,5 +3501,10 @@ html[lang="ml"] .vicar-feature .action-group .btn {
 
   .section {
     padding: 1.5rem 0;
+  }
+
+  .reveal-item {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
