@@ -12,6 +12,7 @@
   --navy-900: #0e223d;
   --navy-800: #173357;
   --navy-700: #224673;
+  --gold-btn: #8f6312;
   --gold-600: #825b10;
   --gold-500: #b88a2e;
   --gold-400: #d4af5a;
@@ -214,15 +215,16 @@ p {
 }
 
 .btn-primary {
-  background: var(--gold-500);
-  color: #fff;
+  background: var(--gold-400);
+  color: var(--navy-950);
   box-shadow: 0 8px 22px rgba(184, 138, 46, 0.28);
 }
 
 .btn-primary:hover {
-  background: var(--gold-600);
+  background: #e0bf72;
+  color: var(--navy-950);
   transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(184, 138, 46, 0.36);
+  box-shadow: 0 12px 26px rgba(212, 175, 90, 0.38);
 }
 
 .btn-navy {
@@ -389,13 +391,14 @@ p {
 .nav-cta {
   margin-left: 0.45rem;
   padding: 0.55rem 1.15rem !important;
-  background: var(--gold-500) !important;
-  color: #fff !important;
-  font-weight: 600 !important;
+  background: var(--gold-400) !important;
+  color: var(--navy-950) !important;
+  font-weight: 700 !important;
 }
 
 .nav-cta:hover {
-  background: var(--gold-600) !important;
+  background: #e0bf72 !important;
+  color: var(--navy-950) !important;
 }
 
 .menu-toggle {
@@ -507,10 +510,10 @@ p {
    ========================================================================== */
 .hero {
   position: relative;
-  min-height: min(92vh, 860px);
+  min-height: min(86vh, 770px);
   display: flex;
   align-items: flex-end;
-  padding: 8.5rem 0 4rem;
+  padding: 8rem 0 3.75rem;
   color: #fff;
   overflow: hidden;
   background-color: var(--navy-950);
@@ -1137,7 +1140,7 @@ p {
   gap: 0.35rem;
   padding: 0.25rem 0.65rem;
   border-radius: 999px;
-  background: var(--gold-500);
+  background: var(--gold-btn);
   color: #fff;
   font-size: 0.72rem;
   font-weight: 700;
@@ -1523,8 +1526,12 @@ p {
   background: var(--bg-ivory);
   font-family: var(--font-sans);
   font-size: 0.94rem;
-  color: var(--ink-800);
+  color: var(--ink-900);
   transition: border-color var(--transition), background var(--transition);
+}
+
+.composer-field select {
+  padding-right: 2.25rem;
 }
 
 .composer-field input:focus,
@@ -2183,6 +2190,13 @@ p {
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.vicar-timeline-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-gold);
 }
 
 .vicar-timeline-item.hidden {
@@ -2273,6 +2287,12 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.modal-close:hover {
+  background: rgba(212, 175, 90, 0.25);
+  color: var(--gold-400);
 }
 
 .modal-video-wrap {
@@ -2702,6 +2722,22 @@ html[lang="ml"] .news-popup-badge {
     gap: 2.5rem;
   }
 
+  .hero-timing-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem 1.75rem;
+  }
+
+  .hero-timing-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .hero-timing-list span {
+    text-align: left;
+  }
+
   .toc-box {
     position: static;
     padding: 1.15rem;
@@ -2952,8 +2988,20 @@ html[lang="ml"] .news-popup-badge {
     min-height: 46px;
   }
 
+  .hero-badge {
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 0.4rem 0.85rem;
+    line-height: 1.35;
+  }
+
   .hero-card {
     padding: 1.25rem;
+  }
+
+  .hero-timing-list {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
   .hero-timing-list li {
@@ -2978,7 +3026,7 @@ html[lang="ml"] .news-popup-badge {
   background: linear-gradient(90deg, var(--gold-500), var(--gold-400), #f2dc9b);
   transform-origin: left center;
   transform: scaleX(var(--scroll-progress, 0));
-  z-index: 1200;
+  z-index: 1100;
   pointer-events: none;
   box-shadow: 0 0 10px rgba(212, 175, 90, 0.45);
   transition: transform 0.08s linear;

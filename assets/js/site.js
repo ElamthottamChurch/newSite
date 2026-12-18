@@ -1529,17 +1529,18 @@
     const staggerContainers = [
       '.stats-grid',
       '.mission-grid',
-      '.cards-grid',
       '.schedule-grid',
       '.feast-grid',
       '.patron-pillars',
       '.ministries-grid',
+      '.institutions-grid',
+      '.resources-grid',
       '.gallery-grid',
       '.priests-grid',
       '.vicar-timeline-grid',
       '.vicar-stack',
-      '.milestone-grid',
-      '.resource-grid'
+      '.milestones-grid',
+      '.news-grid'
     ];
 
     staggerContainers.forEach((selector) => {
