@@ -49,6 +49,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  overflow-x: clip;
 }
 
 body {
@@ -87,6 +88,30 @@ p {
 .container {
   width: min(1220px, calc(100% - 2.5rem));
   margin-inline: auto;
+}
+
+/* Prevent long emails & Malayalam compound words from overflowing narrow viewports */
+.ministry-card,
+.feast-card,
+.news-card,
+.schedule-card,
+.vicar-feature,
+.priest-card,
+.card,
+.section-header,
+.editorial-article,
+.composer-card {
+  min-width: 0;
+}
+
+.ministry-list li,
+.ministry-list a,
+.feast-card,
+.section-header h2,
+.hero h1,
+.page-hero h1 {
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 /* Accessibility */
@@ -441,12 +466,15 @@ p {
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(320px, 85vw);
+  width: min(320px, 86vw);
   background: var(--bg-ivory);
-  padding: 1.5rem;
+  padding: max(1.15rem, env(safe-area-inset-top)) max(1.15rem, env(safe-area-inset-right)) max(1.35rem, env(safe-area-inset-bottom)) 1.15rem;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 1rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   transform: translateX(100%);
   transition: transform var(--transition);
   box-shadow: var(--shadow-lg);
@@ -457,11 +485,19 @@ p {
 }
 
 .mobile-drawer-header {
+  position: sticky;
+  top: calc(-1 * max(1.15rem, env(safe-area-inset-top)));
+  z-index: 2;
+  background: var(--bg-ivory);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 1rem;
+  gap: 0.75rem;
+  margin-top: calc(-1 * max(1.15rem, env(safe-area-inset-top)));
+  padding-top: max(1.15rem, env(safe-area-inset-top));
+  padding-bottom: 0.85rem;
   border-bottom: 1px solid var(--border-light);
+  flex-shrink: 0;
 }
 
 .mobile-close {
@@ -476,6 +512,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .mobile-nav-list {
@@ -484,16 +521,19 @@ p {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.3rem;
 }
 
 .mobile-nav-list a {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1rem;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 0.9rem;
   border-radius: var(--radius-sm);
   font-weight: 600;
+  font-size: 0.95rem;
   color: var(--navy-900);
 }
 
@@ -2873,6 +2913,59 @@ html[lang="ml"] .news-popup-badge {
   }
 }
 
+@media (max-width: 390px) {
+  .container {
+    width: calc(100% - 1.1rem);
+  }
+
+  .nav-inner {
+    gap: 0.4rem;
+  }
+
+  .brand {
+    gap: 0.42rem;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+  }
+
+  .brand-name {
+    font-size: clamp(0.84rem, 4.1vw, 0.98rem);
+    line-height: 1.14;
+  }
+
+  .header-controls {
+    gap: 0.35rem;
+  }
+
+  .lang-btn {
+    min-height: 40px;
+    padding: 0.32rem 0.58rem;
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+    font-size: 1.25rem;
+  }
+
+  .mobile-drawer-panel {
+    width: min(300px, 90vw);
+    padding-inline: 0.95rem;
+  }
+
+  .mobile-lang-btn {
+    margin-top: auto;
+    flex-shrink: 0;
+  }
+}
+
 /* ==========================================================================
    Animations & Sacred Motion System
    ========================================================================== */
@@ -3253,6 +3346,12 @@ html.js-anim .reveal-item[data-reveal="scale"]:not(.is-revealed) {
   display: flex;
   align-items: baseline;
   gap: 0.5rem;
+  min-width: 0;
+}
+
+.ministry-list li span,
+.ministry-list li a {
+  min-width: 0;
 }
 
 .ministry-list li i {
@@ -3458,11 +3557,15 @@ html[lang="ml"] .values-list {
 }
 
 html[lang="ml"] .hero h1 {
-  font-size: clamp(2rem, 4.3vw, 3.45rem);
+  font-size: clamp(1.78rem, 4.3vw, 3.45rem);
 }
 
 html[lang="ml"] .page-hero h1 {
-  font-size: clamp(1.9rem, 3.9vw, 3rem);
+  font-size: clamp(1.72rem, 3.9vw, 3rem);
+}
+
+html[lang="ml"] .section-header h2 {
+  font-size: clamp(1.55rem, 3.8vw, 2.75rem);
 }
 
 html[lang="ml"] .eyebrow {
