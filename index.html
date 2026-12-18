@@ -1223,7 +1223,14 @@
     </div>
   </footer>
 
-  <!-- Small Latest News Popup -->
+  <!-- Non-intrusive Latest News Launcher Pill & Expandable Popup -->
+  <button id="news-popup-launcher" class="news-popup-launcher" type="button"
+    aria-expanded="false" aria-controls="news-popup" hidden>
+    <span class="news-launcher-dot" aria-hidden="true"></span>
+    <i class="bi bi-megaphone-fill" aria-hidden="true"></i>
+    <span data-i18n="news.popup.label">Latest Update</span>
+    <span id="news-popup-launcher-count" class="news-launcher-count" hidden></span>
+  </button>
   <aside id="news-popup" class="news-popup" aria-label="Latest parish announcement" aria-hidden="true">
     <div class="news-popup-head">
       <span class="news-popup-badge">

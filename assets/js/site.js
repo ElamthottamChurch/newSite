@@ -763,6 +763,8 @@
     let popupIndex = 0;
 
     const popupEl = document.getElementById('news-popup');
+    const popupLauncher = document.getElementById('news-popup-launcher');
+    const popupLauncherCount = document.getElementById('news-popup-launcher-count');
     const popupBodyEl = document.getElementById('news-popup-body');
     const popupFootEl = document.getElementById('news-popup-foot');
     const popupPrevBtn = document.getElementById('news-popup-prev');
@@ -852,26 +854,49 @@
       }
     }
 
+    function setNewsPopupExpanded(expanded, restoreFocus) {
+      if (!popupEl) return;
+      popupEl.classList.toggle('visible', expanded);
+      popupEl.setAttribute('aria-hidden', String(!expanded));
+      if (popupLauncher) {
+        popupLauncher.setAttribute('aria-expanded', String(expanded));
+        popupLauncher.classList.toggle('visible', !expanded && popupItems.length > 0);
+      }
+      if (expanded && popupCloseBtn) {
+        popupCloseBtn.focus();
+      } else if (!expanded && restoreFocus && popupLauncher && !popupLauncher.hidden) {
+        popupLauncher.focus();
+      }
+    }
+
     function revealNewsPopup() {
       if (!popupEl || !popupItems.length) return;
-      if (sessionStorage.getItem('elamthottam_news_popup_dismissed') === '1') return;
-      setTimeout(() => {
-        if (
-          popupItems.length &&
-          sessionStorage.getItem('elamthottam_news_popup_dismissed') !== '1'
-        ) {
-          popupEl.classList.add('visible');
-          popupEl.setAttribute('aria-hidden', 'false');
+      if (popupLauncherCount) {
+        popupLauncherCount.textContent = String(popupItems.length);
+        popupLauncherCount.hidden = popupItems.length < 1;
+      }
+      if (popupLauncher) {
+        popupLauncher.hidden = false;
+        if (!popupEl.classList.contains('visible')) {
+          setTimeout(() => {
+            if (!popupEl.classList.contains('visible')) {
+              popupLauncher.classList.add('visible');
+            }
+          }, 350);
         }
-      }, 450);
+      }
     }
 
     if (popupEl) {
+      if (popupLauncher) {
+        popupLauncher.addEventListener('click', () => {
+          renderNewsPopup();
+          setNewsPopupExpanded(true, false);
+        });
+      }
       if (popupCloseBtn) {
         popupCloseBtn.addEventListener('click', () => {
-          sessionStorage.setItem('elamthottam_news_popup_dismissed', '1');
-          popupEl.classList.remove('visible');
-          popupEl.setAttribute('aria-hidden', 'true');
+          setNewsPopupExpanded(false, true);
         });
       }
       if (popupPrevBtn) {
@@ -886,6 +911,11 @@
           renderNewsPopup();
         });
       }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && popupEl.classList.contains('visible')) {
+          setNewsPopupExpanded(false, true);
+        }
+      });
     }
 
     function renderNewsCards() {
