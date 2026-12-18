@@ -2180,6 +2180,32 @@ p {
   display: none;
 }
 
+.vicar-empty-state {
+  margin-top: 1.5rem;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  background: var(--bg-white);
+  border: 1px dashed var(--border-gold);
+  border-radius: var(--radius-lg);
+  color: var(--ink-500);
+}
+
+.vicar-empty-state[hidden] {
+  display: none !important;
+}
+
+.vicar-empty-state i {
+  font-size: 1.65rem;
+  color: var(--gold-600);
+  margin-bottom: 0.65rem;
+  display: inline-block;
+}
+
+.vicar-empty-state p {
+  margin-bottom: 1.15rem;
+  font-size: 0.96rem;
+}
+
 .vicar-num {
   width: 34px;
   height: 34px;
