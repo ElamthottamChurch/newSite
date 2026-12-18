@@ -24,13 +24,24 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Stage runtime site files (exclude raw source originals & unused media)
+        run: |
+          mkdir -p _site/assets/vendor/bootstrap-icons
+          cp *.html robots.txt sitemap.xml site.webmanifest _site/
+          cp -r assets/css assets/data assets/js _site/assets/
+          mkdir -p _site/assets/img
+          cp -r assets/img/optimized _site/assets/img/
+          cp assets/vendor/bootstrap-icons/bootstrap-icons.min.css _site/assets/vendor/bootstrap-icons/
+          cp -r assets/vendor/bootstrap-icons/fonts _site/assets/vendor/bootstrap-icons/
+          du -sh _site
+
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: '.'
+          path: '_site'
 
       - name: Deploy to GitHub Pages
         id: deployment
