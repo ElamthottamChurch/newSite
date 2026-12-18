@@ -24,6 +24,7 @@ window.ELAMTHOTTAM_I18N_ML = {
   'nav.priests': 'വൈദികർ',
   'nav.timings': 'കുർബാന സമയം',
   'nav.news': 'വാർത്തകളും അറിയിപ്പുകളും',
+  'nav.newsShort': 'വാർത്തകൾ',
   'nav.ministries': 'ഭക്തസംഘടനകളും വാർഡുകളും',
   'nav.gallery': 'ഫോട്ടോ ഗ്യാലറി',
   'nav.visit': 'സന്ദർശിക്കുക',

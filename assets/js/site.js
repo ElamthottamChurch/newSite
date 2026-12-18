@@ -90,14 +90,14 @@
 
     if (!toggleBtn || !drawer) return;
 
-    function setOpen(open) {
+    function setOpen(open, restoreFocus = true) {
       drawer.classList.toggle('open', open);
       drawer.setAttribute('aria-hidden', String(!open));
       toggleBtn.setAttribute('aria-expanded', String(open));
       document.body.style.overflow = open ? 'hidden' : '';
       if (open && closeBtn) {
         closeBtn.focus();
-      } else if (!open) {
+      } else if (!open && restoreFocus) {
         toggleBtn.focus();
       }
     }
@@ -110,7 +110,7 @@
     });
 
     drawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
+      link.addEventListener('click', () => setOpen(false, false));
     });
 
     document.addEventListener('keydown', (e) => {

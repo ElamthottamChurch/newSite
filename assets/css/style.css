@@ -2602,8 +2602,8 @@ html[lang="ml"] .news-popup-badge {
   }
 
   .nav-links a {
-    padding: 0.45rem 0.68rem;
-    font-size: 0.84rem;
+    padding: 0.42rem 0.56rem;
+    font-size: 0.82rem;
   }
 
   .nav-cta {
@@ -2648,6 +2648,16 @@ html[lang="ml"] .news-popup-badge {
 
   .footer-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 1120px) {
+  html[lang="ml"] .nav-links {
+    display: none;
+  }
+
+  html[lang="ml"] .menu-toggle {
+    display: inline-flex;
   }
 }
 
