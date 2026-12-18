@@ -16,6 +16,22 @@
     return document.documentElement.getAttribute('lang') === 'ml' ? 'ml' : 'en';
   }
 
+  function safeStorageGet(storeName, key) {
+    try {
+      return window[storeName].getItem(key);
+    } catch {
+      return null;
+    }
+  }
+
+  function safeStorageSet(storeName, key, val) {
+    try {
+      window[storeName].setItem(key, val);
+    } catch {
+      /* Ignore storage quota or privacy-mode errors */
+    }
+  }
+
   function padDay(n) {
     return String(n).padStart(2, '0');
   }
@@ -204,7 +220,6 @@
 
   let refreshVicarCount = null;
   let refreshNewsFeed = null;
-  let refreshNewsComposer = null;
 
   function pickNewsText(val, lang) {
     if (!val) return '';
@@ -624,18 +639,15 @@
       if (typeof refreshNewsFeed === 'function') {
         refreshNewsFeed();
       }
-      if (typeof refreshNewsComposer === 'function') {
-        refreshNewsComposer();
-      }
     }
 
-    const saved = localStorage.getItem('elamthottam_lang') || 'en';
+    const saved = safeStorageGet('localStorage', 'elamthottam_lang') || 'en';
     applyLang(saved);
 
     buttons.forEach((btn) => {
       btn.addEventListener('click', () => {
         const next = getLang() === 'ml' ? 'en' : 'ml';
-        localStorage.setItem('elamthottam_lang', next);
+        safeStorageSet('localStorage', 'elamthottam_lang', next);
         applyLang(next);
       });
     });
@@ -1273,211 +1285,6 @@
       });
   }
 
-  function initNewsComposer() {
-    const form = document.getElementById('news-composer-form');
-    const previewSlot = document.getElementById('composer-preview-slot');
-    if (!form || !previewSlot) return;
-
-    const titleEnEl = document.getElementById('na-title-en');
-    const summaryEnEl = document.getElementById('na-summary-en');
-    const categoryEl = document.getElementById('na-category');
-    const dateEl = document.getElementById('na-date');
-    const imageEl = document.getElementById('na-image');
-    const linkEl = document.getElementById('na-link');
-    const pinnedEl = document.getElementById('na-pinned');
-    const titleMlEl = document.getElementById('na-title-ml');
-    const summaryMlEl = document.getElementById('na-summary-ml');
-    const scriptUrlEl = document.getElementById('na-script-url');
-    const scriptSecretEl = document.getElementById('na-script-secret');
-    const copyHeadersBtn = document.getElementById('copy-sheet-headers');
-    const copyRowBtn = document.getElementById('btn-copy-row');
-    const sendSheetBtn = document.getElementById('btn-send-sheet');
-    const openIssueBtn = document.getElementById('btn-open-issue');
-    const statusEl = document.getElementById('composer-status');
-
-    const HEADER_COLS = ['titleEn', 'summaryEn', 'category', 'date', 'image', 'link', 'pinned', 'titleMl', 'summaryMl'];
-    const CAT_LABELS = {
-      liturgy: { en: 'Liturgy & Devotions', ml: '\u0d06\u0d30\u0d3e\u0d27\u0d28\u0d2f\u0d41\u0d02 \u0d28\u0d4a\u0d35\u0d47\u0d28\u0d2f\u0d41\u0d02' },
-      feasts: { en: 'Feasts & Devotions', ml: '\u0d24\u0d3f\u0d30\u0d41\u0d28\u0d3e\u0d33\u0d41\u0d15\u0d33\u0d41\u0d02 \u0d2d\u0d15\u0d4d\u0d24\u0d3f\u0d2f\u0d41\u0d02' },
-      media: { en: 'Parish Media', ml: '\u0d07\u0d1f\u0d35\u0d15 \u0d2e\u0d40\u0d21\u0d3f\u0d2f' }
-    };
-
-    if (dateEl && !dateEl.value) {
-      dateEl.value = new Date().toISOString().slice(0, 10);
-    }
-    if (scriptUrlEl) {
-      scriptUrlEl.value = localStorage.getItem('elamthottam_news_script_url') || '';
-      scriptUrlEl.addEventListener('input', () => {
-        localStorage.setItem('elamthottam_news_script_url', scriptUrlEl.value.trim());
-      });
-    }
-    if (scriptSecretEl) {
-      scriptSecretEl.value = localStorage.getItem('elamthottam_news_script_secret') || '';
-      scriptSecretEl.addEventListener('input', () => {
-        localStorage.setItem('elamthottam_news_script_secret', scriptSecretEl.value);
-      });
-    }
-
-    function showStatus(msg, type) {
-      if (!statusEl) return;
-      statusEl.textContent = msg;
-      statusEl.classList.remove('is-success', 'is-error');
-      if (type) statusEl.classList.add(type === 'error' ? 'is-error' : 'is-success');
-    }
-
-    function readDraft() {
-      const cat = (categoryEl && categoryEl.value) || 'liturgy';
-      const rawDate = String((dateEl && dateEl.value) || '').trim();
-      const rawImage = String((imageEl && imageEl.value) || '').trim();
-      return {
-        titleEn: String((titleEnEl && titleEnEl.value) || '').trim(),
-        summaryEn: String((summaryEnEl && summaryEnEl.value) || '').trim(),
-        category: cat,
-        date: rawDate,
-        image: normalizeNewsImageUrl(rawImage) || rawImage,
-        link: String((linkEl && linkEl.value) || '').trim(),
-        pinned: Boolean(pinnedEl && pinnedEl.checked),
-        titleMl: String((titleMlEl && titleMlEl.value) || '').trim(),
-        summaryMl: String((summaryMlEl && summaryMlEl.value) || '').trim()
-      };
-    }
-
-    function renderComposerPreview() {
-      const lang = getLang();
-      const isMl = lang === 'ml';
-      const d = readDraft();
-      const hasIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(d.date);
-      const previewItem = {
-        categoryKey: d.category,
-        category: CAT_LABELS[d.category] || CAT_LABELS.liturgy,
-        pinned: d.pinned,
-        date: hasIsoDate ? d.date : null,
-        dateLabel: hasIsoDate ? null : { en: d.date || 'Today', ml: d.date || 'ഇന്ന്' },
-        image: d.image,
-        title: {
-          en: d.titleEn || 'Sample Announcement Title',
-          ml: d.titleMl || d.titleEn || 'അറിയിപ്പിന്റെ തലക്കെട്ട് ഇവിടെ കാണാം'
-        },
-        summary: {
-          en: d.summaryEn || 'As you type your announcement on the left, this live preview shows how it will look on the parish website.',
-          ml: d.summaryMl || d.summaryEn || 'ഇടതുവശത്ത് വിവരങ്ങൾ ടൈപ്പ് ചെയ്യുമ്പോൾ വെബ്സൈറ്റിൽ കാർഡ് കാണുന്ന രീതി ഇവിടെ തത്സമയം കാണാം.'
-        },
-        link: d.link,
-        linkLabel: { en: 'Read More', ml: '\u0d15\u0d42\u0d1f\u0d41\u0d24\u0d7d \u0d35\u0d3e\u0d2f\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15' }
-      };
-
-      previewSlot.textContent = '';
-      previewSlot.appendChild(buildNewsCardElement(previewItem, lang, isMl));
-
-      if (openIssueBtn) {
-        const params = new URLSearchParams({
-          template: 'news_update.yml',
-          title: '[News]: ' + (d.titleEn || ''),
-          title_en: d.titleEn,
-          title_ml: d.titleMl,
-          category: d.category,
-          date_value: d.date,
-          summary_en: d.summaryEn,
-          summary_ml: d.summaryMl,
-          image: d.image,
-          link: d.link
-        });
-        openIssueBtn.href = 'https://github.com/ElamthottamChurch/newSite/issues/new?' + params.toString();
-      }
-    }
-
-    function cleanCell(v) {
-      return String(v || '').replace(/[\t\r\n]+/g, ' ').trim();
-    }
-
-    form.querySelectorAll('input, textarea, select').forEach((el) => {
-      el.addEventListener('input', renderComposerPreview);
-      el.addEventListener('change', renderComposerPreview);
-    });
-
-    if (copyHeadersBtn) {
-      copyHeadersBtn.addEventListener('click', () => {
-        const tsv = HEADER_COLS.join('\t');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(tsv).then(
-            () => showStatus('Copied Row 1 headers (A1:I1). Paste into cell A1 of your Google Sheet.', 'success'),
-            () => showStatus('Clipboard copy blocked — headers: ' + HEADER_COLS.join(', '), 'error')
-          );
-        } else {
-          showStatus('Headers: ' + HEADER_COLS.join(', '), 'success');
-        }
-      });
-    }
-
-    if (copyRowBtn) {
-      copyRowBtn.addEventListener('click', () => {
-        const d = readDraft();
-        if (!d.titleEn || !d.summaryEn) {
-          showStatus('Please enter Title (English) and Summary (English) first.', 'error');
-          return;
-        }
-        const rowTsv = [
-          cleanCell(d.titleEn),
-          cleanCell(d.summaryEn),
-          cleanCell(d.category),
-          cleanCell(d.date),
-          cleanCell(d.image),
-          cleanCell(d.link),
-          d.pinned ? 'true' : 'false',
-          cleanCell(d.titleMl),
-          cleanCell(d.summaryMl)
-        ].join('\t');
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(rowTsv).then(
-            () => showStatus('Copied row! Open Google Sheet and paste into the first empty cell in Column A.', 'success'),
-            () => showStatus('Could not copy automatically; allow clipboard access.', 'error')
-          );
-        }
-      });
-    }
-
-    if (sendSheetBtn) {
-      sendSheetBtn.addEventListener('click', () => {
-        const d = readDraft();
-        if (!d.titleEn || !d.summaryEn) {
-          showStatus('Please enter Title (English) and Summary (English) first.', 'error');
-          return;
-        }
-        const scriptUrl = String((scriptUrlEl && scriptUrlEl.value) || '').trim();
-        if (!/^https:\/\/script\.google\.com\//i.test(scriptUrl)) {
-          showStatus('Paste your Google Apps Script Web App URL under "Direct Publish Settings" first (or use "Copy Row for Sheet").', 'error');
-          return;
-        }
-        const secret = String((scriptSecretEl && scriptSecretEl.value) || '');
-        sendSheetBtn.disabled = true;
-        showStatus('Sending update to Google Sheet...', '');
-
-        fetch(scriptUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ ...d, secret })
-        })
-          .then((res) => res.json())
-          .then((resp) => {
-            if (resp && resp.ok) {
-              showStatus('Added directly to Google Sheet Row 2! Reload the News page to see it live.', 'success');
-            } else {
-              showStatus('Google Sheet rejected update: ' + ((resp && resp.error) || 'Unknown error'), 'error');
-            }
-          })
-          .catch((err) => {
-            showStatus('Could not reach Apps Script Web App: ' + String(err), 'error');
-          })
-          .finally(() => {
-            sendSheetBtn.disabled = false;
-          });
-      });
-    }
-
-    refreshNewsComposer = renderComposerPreview;
-    renderComposerPreview();
-  }
-
   function initTocScrollSpy() {
     const tocLinks = document.querySelectorAll('.toc-list a[href^="#"]');
     if (!tocLinks.length) return;
@@ -1529,7 +1336,7 @@
     }
 
     document
-      .querySelectorAll('.section-header, .quote-box, .visit-card, .composer-card, .map-frame, .vicar-feature')
+      .querySelectorAll('.section-header, .quote-box, .visit-card, .map-frame, .vicar-feature')
       .forEach((el) => register(el, 0));
 
     document.querySelectorAll('.split-grid, .patron-grid').forEach((grid) => {
@@ -1684,7 +1491,6 @@
     initScheduleFilters();
     initTodayScheduleHighlight();
     initNewsFeed();
-    initNewsComposer();
     initVicarSearch();
     initLanguageToggle();
     initVideoModal();
