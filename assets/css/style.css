@@ -299,6 +299,7 @@ p {
   align-items: center;
   gap: 0.85rem;
   min-width: 0;
+  min-height: 44px;
 }
 
 .brand-emblem {
@@ -2633,10 +2634,13 @@ html[lang="ml"] .news-popup-badge {
   }
 
   .toc-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     background: var(--bg-ivory);
     border: 1px solid var(--border-light);
-    padding: 0.45rem 0.85rem;
-    font-size: 0.85rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.86rem;
   }
 
   .mission-grid,
@@ -2698,6 +2702,56 @@ html[lang="ml"] .news-popup-badge {
   .vicar-photo {
     width: min(260px, 100%);
     margin-inline: auto;
+  }
+
+  /* Comfortable mobile touch targets & prevent iOS Safari auto-zoom on input focus */
+  .composer-field input,
+  .composer-field textarea,
+  .composer-field select,
+  .search-input-box input {
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  .composer-sm-btn {
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+  }
+
+  .composer-check {
+    min-height: 44px;
+  }
+
+  .composer-check input {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+  }
+
+  .footer-links {
+    gap: 0.15rem;
+  }
+
+  .footer-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.25rem 0;
+  }
+
+  .social-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .hero-card-footer a,
+  .breadcrumbs a,
+  .meta-item a,
+  .contact-item a,
+  .ministry-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 38px;
   }
 }
 
