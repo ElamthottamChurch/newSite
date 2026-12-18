@@ -506,6 +506,8 @@
     const input = document.getElementById('vicar-search');
     const items = document.querySelectorAll('.vicar-timeline-item');
     const countEl = document.getElementById('vicar-count');
+    const emptyEl = document.getElementById('vicar-empty-state');
+    const clearBtn = document.getElementById('vicar-clear-search');
     if (!input || !items.length) return;
 
     items.forEach((item) => {
@@ -526,12 +528,24 @@
         if (match) shown += 1;
       });
 
+      if (emptyEl) {
+        emptyEl.hidden = shown > 0;
+      }
+
       if (countEl) {
         countEl.textContent =
           getLang() === 'ml'
             ? `${items.length} \u0d2e\u0d41\u0d7b \u0d35\u0d3f\u0d15\u0d3e\u0d30\u0d3f\u0d2e\u0d3e\u0d30\u0d3f\u0d7d ${shown} \u0d2a\u0d47\u0d7c`
             : `${shown} of ${items.length} former vicars`;
       }
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        updateFilter();
+        input.focus();
+      });
     }
 
     refreshVicarCount = updateFilter;
@@ -1604,6 +1618,7 @@
     if (!statValues.length) return;
 
     let started = false;
+    let animating = false;
 
     function animateValue(el) {
       const firstNode = el.firstChild;
@@ -1630,6 +1645,7 @@
           requestAnimationFrame(tick);
         } else {
           firstNode.nodeValue = original;
+          animating = false;
         }
       }
 
@@ -1638,6 +1654,7 @@
 
     document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (!animating) return;
         statValues.forEach((el) => {
           el.dataset.langChanged = '1';
         });
@@ -1649,6 +1666,7 @@
         if (started) return;
         if (entries.some((e) => e.isIntersecting)) {
           started = true;
+          animating = true;
           statValues.forEach(animateValue);
           observer.disconnect();
         }

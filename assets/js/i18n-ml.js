@@ -450,6 +450,8 @@ window.ELAMTHOTTAM_I18N_ML = {
   'priests.former.title': 'മുൻ വികാരിമാരും സഹവികാരിമാരും',
   'priests.former.sub': 'തലമുറകളായി ഇളന്തോട്ടം ഇടവകയെ നയിച്ച ആത്മീയ ഇടയന്മാർ',
   'priests.search.ph': 'പേരോ വർഷമോ ഉപയോഗിച്ച് തിരയുക (ഉദാ: 1998, തോമസ്)...',
+  'priests.search.empty': 'നിങ്ങളുടെ തിരയലിന് അനുയോജ്യമായ മുൻ വികാരിമാരെ കണ്ടെത്തിയില്ല.',
+  'priests.search.clear': 'തിരയൽ മായ്ക്കുക',
 
   /* Former Vicars (26 entries) */
   'vicar.01.name': 'ഫാ. കിഴക്കേപ്പറമ്പിൽ മൈക്കിൾ',
