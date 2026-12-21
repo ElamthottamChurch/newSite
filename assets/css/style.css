@@ -1560,6 +1560,236 @@ p {
   object-fit: cover;
 }
 
+.resource-link-card--bulletin {
+  cursor: default;
+}
+
+.resource-thumb.has-contain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  isolation: isolate;
+  background: #ede6d6;
+}
+
+.resource-thumb-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(18px) brightness(0.92) saturate(1.1);
+  transform: scale(1.16);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.resource-thumb-picture {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0;
+}
+
+.resource-thumb.has-contain img.resource-thumb-fg {
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(9, 21, 38, 0.22);
+  transition: transform var(--transition);
+}
+
+.resource-link-card--bulletin:hover .resource-thumb.has-contain img.resource-thumb-fg {
+  transform: scale(1.035);
+}
+
+.resource-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.resource-meta {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.resource-file-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--navy-900);
+  color: #fff;
+  white-space: nowrap;
+}
+
+.resource-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.resource-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.38rem;
+  min-height: 38px;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-ivory);
+  color: var(--navy-900);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.resource-action-btn:hover {
+  border-color: var(--navy-900);
+  background: var(--navy-900);
+  color: #fff;
+}
+
+.resource-action-btn.primary {
+  background: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #fff;
+}
+
+.resource-action-btn.primary:hover {
+  background: var(--navy-800);
+  border-color: var(--navy-800);
+}
+
+/* Bulletin Download Details Modal */
+.modal-box--bulletin {
+  width: min(760px, 100%);
+}
+
+.bulletin-modal-body {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.75rem;
+  padding: 1.65rem;
+  background: linear-gradient(155deg, var(--navy-900) 0%, var(--navy-950) 100%);
+  color: rgba(255, 255, 255, 0.88);
+  align-items: center;
+}
+
+.bulletin-modal-cover {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+  border: 1px solid rgba(212, 175, 90, 0.35);
+  background: #f3ede0;
+}
+
+.bulletin-modal-cover img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bulletin-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.bulletin-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  background: rgba(212, 175, 90, 0.14);
+  border: 1px solid rgba(212, 175, 90, 0.32);
+}
+
+.bulletin-note {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.82);
+  margin-bottom: 1.35rem;
+}
+
+.bulletin-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.bulletin-modal-actions .btn {
+  padding: 0.68rem 1.2rem;
+  font-size: 0.86rem;
+}
+
+.bulletin-copy-status {
+  margin-top: 0.75rem;
+  min-height: 1.25rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gold-400);
+}
+
+@media (max-width: 640px) {
+  .bulletin-modal-body {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    padding: 1.25rem;
+  }
+
+  .bulletin-modal-cover {
+    max-width: 165px;
+    margin-inline: auto;
+  }
+
+  .bulletin-chips,
+  .bulletin-note,
+  .bulletin-copy-status {
+    text-align: center;
+    justify-content: center;
+  }
+
+  .bulletin-modal-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .bulletin-modal-actions .btn {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
 .play-pill {
   position: absolute;
   bottom: 0.85rem;
