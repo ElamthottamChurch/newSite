@@ -1505,6 +1505,359 @@ p {
 }
 
 /* ==========================================================================
+   Parish News Composer & File Upload (news-admin.html)
+   ========================================================================== */
+.news-composer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.composer-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.composer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.composer-head h2 {
+  font-size: 1.55rem;
+  margin: 0;
+}
+
+.composer-sm-btn {
+  padding: 0.5rem 0.95rem;
+  font-size: 0.82rem;
+}
+
+.composer-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.composer-field label {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.composer-field input:not([type="file"]),
+.composer-field textarea,
+.composer-field select {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  background: var(--bg-ivory);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  color: var(--ink-800);
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.composer-field input:not([type="file"]):focus,
+.composer-field textarea:focus,
+.composer-field select:focus {
+  outline: none;
+  border-color: var(--gold-500);
+  background: var(--bg-white);
+}
+
+.composer-hint {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+  line-height: 1.45;
+}
+
+.composer-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.composer-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  cursor: pointer;
+}
+
+.composer-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--gold-500);
+}
+
+/* File Upload Dropzones */
+.upload-dropzone {
+  position: relative;
+  border: 2px dashed rgba(14, 34, 61, 0.24);
+  border-radius: var(--radius-md);
+  background: var(--bg-ivory);
+  padding: 1.35rem 1rem;
+  text-align: center;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+}
+
+.upload-dropzone--compact {
+  padding: 1.05rem 1rem;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone.is-dragover {
+  border-color: var(--gold-500);
+  background: rgba(212, 175, 90, 0.08);
+  box-shadow: 0 0 0 3px rgba(212, 175, 90, 0.16);
+}
+
+.upload-dropzone:focus-within {
+  border-color: var(--gold-500);
+  box-shadow: 0 0 0 3px rgba(212, 175, 90, 0.22);
+}
+
+.upload-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.upload-dropzone.has-file .upload-input {
+  display: none;
+}
+
+.upload-prompt {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  pointer-events: none;
+  color: var(--ink-700);
+}
+
+.upload-prompt[hidden] {
+  display: none;
+}
+
+.upload-prompt i {
+  font-size: 1.85rem;
+  color: var(--navy-900);
+}
+
+.upload-dropzone--compact .upload-prompt i {
+  font-size: 1.55rem;
+  color: #b45309;
+}
+
+.upload-prompt strong {
+  font-size: 0.92rem;
+  color: var(--navy-900);
+}
+
+.upload-prompt span {
+  font-size: 0.78rem;
+  color: var(--ink-500);
+}
+
+.upload-selected {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  text-align: left;
+  position: relative;
+  z-index: 2;
+}
+
+.upload-selected[hidden] {
+  display: none;
+}
+
+.upload-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  border: 1px solid var(--border-light);
+  background: var(--bg-white);
+  flex-shrink: 0;
+}
+
+.upload-doc-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-sm);
+  background: rgba(185, 28, 28, 0.1);
+  color: #b91c1c;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.45rem;
+  flex-shrink: 0;
+}
+
+.upload-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.upload-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy-900);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-size {
+  font-size: 0.76rem;
+  color: var(--ink-600);
+}
+
+.upload-remove {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(153, 27, 27, 0.25);
+  background: var(--bg-white);
+  color: #991b1b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all var(--transition);
+}
+
+.upload-remove:hover {
+  background: #991b1b;
+  border-color: #991b1b;
+  color: #fff;
+}
+
+.composer-details {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  background: var(--bg-ivory);
+}
+
+.composer-details summary {
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.composer-details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+}
+
+.composer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+.composer-status {
+  min-height: 1.4rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy-900);
+  line-height: 1.5;
+}
+
+.composer-status.is-success {
+  color: #166534;
+}
+
+.composer-status.is-error {
+  color: #991b1b;
+}
+
+.composer-preview-col {
+  position: sticky;
+  top: 6rem;
+}
+
+.composer-preview-head {
+  margin-bottom: 0.85rem;
+}
+
+.composer-preview-head h3 {
+  font-size: 1.35rem;
+  margin: 0.2rem 0 0;
+}
+
+.composer-preview-note {
+  margin-top: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .news-composer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-preview-col {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .composer-card {
+    padding: 1.35rem;
+  }
+
+  .composer-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .composer-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .composer-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .upload-remove {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ==========================================================================
    Institutions & Devotional Media
    ========================================================================== */
 .institutions-grid {
