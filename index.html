@@ -62,6 +62,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="dns-prefetch" href="https://drive.google.com">
+  <link rel="dns-prefetch" href="https://drive.usercontent.google.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet">
@@ -836,21 +838,34 @@
             </div>
           </a>
 
-          <a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank"
-            rel="noopener noreferrer" class="resource-link-card">
-            <div class="resource-thumb">
-              <picture>
+          <article class="resource-link-card resource-link-card--bulletin">
+            <button type="button" class="resource-thumb has-contain"
+              data-pdf-modal-open
+              aria-label="View Bava Spandhanam bulletin details and download options">
+              <img class="resource-thumb-bg" src="assets/img/optimized/spandhanam-640.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
+              <picture class="resource-thumb-picture">
                 <source srcset="assets/img/optimized/spandhanam-640.webp" type="image/webp">
-                <img src="assets/img/optimized/spandhanam-640.jpg" width="522" height="678"
-                  alt="Bava Spandhanam parish bulletin cover" loading="lazy" decoding="async">
+                <img class="resource-thumb-fg" src="assets/img/optimized/spandhanam-640.jpg" width="522" height="678"
+                  alt="Bava Spandhanam — Vol. 01 May 2025 Jubilee Bulletin cover" loading="lazy" decoding="async">
               </picture>
-              <span class="play-pill"><i class="bi bi-file-earmark-pdf"></i> <span data-i18n="res.2.pill">Open Bulletin</span></span>
-            </div>
+            </button>
             <div class="resource-body">
+              <div class="resource-meta-row">
+                <span class="resource-meta" data-i18n="res.2.meta">Vol. 01 &bull; May 2025</span>
+                <span class="resource-file-pill"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> <span data-i18n="res.2.pill">PDF &bull; 127 MB</span></span>
+              </div>
               <h3 data-i18n="res.2.title">Bava Spandhanam</h3>
-              <p data-i18n="res.2.desc">Read or download our parish magazine &amp; Jubilee bulletin PDF.</p>
+              <p data-i18n="res.2.desc">Jubilee parish magazine stored on Google Drive (127 MB). Download once to read offline — Wi-Fi recommended.</p>
+              <div class="resource-actions">
+                <a href="https://drive.usercontent.google.com/download?id=14UWaIhaO_zEywO86utezky40IxQ1mhi5&amp;export=download&amp;confirm=t" target="_blank" rel="noopener noreferrer" class="resource-action-btn primary">
+                  <i class="bi bi-download" aria-hidden="true"></i> <span data-i18n="res.2.download">Download (127 MB)</span>
+                </a>
+                <button type="button" class="resource-action-btn" data-pdf-modal-open>
+                  <i class="bi bi-info-circle" aria-hidden="true"></i> <span data-i18n="res.2.details">Details</span>
+                </button>
+              </div>
             </div>
-          </a>
+          </article>
 
           <a href="https://www.youtube.com/@elamthottampally2721" target="_blank" rel="noopener noreferrer"
             class="resource-link-card">
@@ -1091,11 +1106,11 @@
             </div>
             <h3 data-i18n="news.2.title">Bava Spandhanam Parish Bulletin Available Online</h3>
             <p data-i18n="news.2.desc">
-              Read or download the digital PDF edition of our parish magazine and Jubilee bulletin, chronicling parish life, history, and community memories.
+              Download the digital PDF edition (~127 MB on Google Drive) of our parish magazine and Jubilee bulletin, chronicling parish life, history, and community memories. Wi-Fi recommended on mobile.
             </p>
             <div class="news-card-footer">
-              <a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank" rel="noopener noreferrer" class="news-link">
-                <span data-i18n="news.2.cta">Open Bulletin PDF</span> <i class="bi bi-box-arrow-up-right"></i>
+              <a href="https://drive.usercontent.google.com/download?id=14UWaIhaO_zEywO86utezky40IxQ1mhi5&amp;export=download&amp;confirm=t" target="_blank" rel="noopener noreferrer" class="news-link">
+                <span data-i18n="news.2.cta">Download PDF (127 MB)</span> <i class="bi bi-box-arrow-up-right"></i>
               </a>
             </div>
           </article>
@@ -1158,6 +1173,51 @@
     </div>
   </div>
 
+  <!-- Bava Spandhanam Large-PDF Download Modal -->
+  <div id="pdf-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-labelledby="pdf-modal-title">
+    <div class="modal-box modal-box--bulletin">
+      <div class="modal-head">
+        <h3 id="pdf-modal-title" data-i18n="res.2.modalTitle">Bava Spandhanam — Vol. 01 (May 2025)</h3>
+        <button id="pdf-modal-close" class="modal-close" type="button" aria-label="Close bulletin details">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="bulletin-modal-body">
+        <div class="bulletin-modal-cover">
+          <picture>
+            <source srcset="assets/img/optimized/spandhanam-640.webp" type="image/webp">
+            <img src="assets/img/optimized/spandhanam-640.jpg" width="522" height="678"
+              alt="Bava Spandhanam Vol. 01 May 2025 cover" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <div class="bulletin-modal-info">
+          <div class="bulletin-chips">
+            <span class="bulletin-chip"><i class="bi bi-file-earmark-pdf"></i> PDF</span>
+            <span class="bulletin-chip"><i class="bi bi-hdd"></i> ~127 MB</span>
+            <span class="bulletin-chip"><i class="bi bi-cloud"></i> Google Drive</span>
+          </div>
+          <p class="bulletin-note" data-i18n="res.2.modalNote">
+            Because this high-resolution Jubilee edition is 127 MB, Google Drive cannot render an inline browser preview (limit is 100 MB). Use the direct download below to skip the warning screen and read offline — Wi-Fi is recommended on mobile data.
+          </p>
+          <div class="bulletin-modal-actions">
+            <a href="https://drive.usercontent.google.com/download?id=14UWaIhaO_zEywO86utezky40IxQ1mhi5&amp;export=download&amp;confirm=t" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <i class="bi bi-download" aria-hidden="true"></i> <span data-i18n="res.2.download">Download (127 MB)</span>
+            </a>
+            <button type="button" id="pdf-copy-link" class="btn btn-outline-light"
+              data-share-url="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/view">
+              <i class="bi bi-link-45deg" aria-hidden="true"></i> <span data-i18n="res.2.copyLink">Copy Share Link</span>
+            </button>
+            <a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/view" target="_blank" rel="noopener noreferrer" class="btn btn-outline-light">
+              <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> <span data-i18n="res.2.openDrive">Open in Drive</span>
+            </a>
+          </div>
+          <div id="pdf-copy-status" class="bulletin-copy-status" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container">
@@ -1210,7 +1270,7 @@
             <li><a href="#gallery" data-i18n="footer.link.gallery">Photo Gallery</a></li>
             <li><a href="https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72" target="_blank"
                 rel="noopener noreferrer" data-i18n="footer.link.novena">St. Antony Novena</a></li>
-            <li><a href="https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/preview" target="_blank"
+            <li><a href="https://drive.usercontent.google.com/download?id=14UWaIhaO_zEywO86utezky40IxQ1mhi5&amp;export=download&amp;confirm=t" target="_blank"
                 rel="noopener noreferrer" data-i18n="footer.link.bulletin">Bava Spandhanam</a></li>
           </ul>
         </div>

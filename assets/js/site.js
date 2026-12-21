@@ -709,6 +709,66 @@
     });
   }
 
+  function initBulletinModal() {
+    const modal = document.getElementById('pdf-modal');
+    const closeBtn = document.getElementById('pdf-modal-close');
+    const copyBtn = document.getElementById('pdf-copy-link');
+    const copyStatus = document.getElementById('pdf-copy-status');
+    const triggers = document.querySelectorAll('[data-pdf-modal-open]');
+    if (!modal || !triggers.length) return;
+
+    let lastTrigger = null;
+
+    function openModal(triggerEl) {
+      lastTrigger = triggerEl || null;
+      if (copyStatus) copyStatus.textContent = '';
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+    }
+
+    triggers.forEach((btn) => {
+      btn.addEventListener('click', () => openModal(btn));
+    });
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const shareUrl = copyBtn.getAttribute('data-share-url') || '';
+        const isMl = getLang() === 'ml';
+        const okMsg = isMl ? 'ഷെയർ ലിങ്ക് കോപ്പി ചെയ്തു!' : 'Share link copied! Ready to paste on WhatsApp.';
+        const failMsg = isMl ? 'ലിങ്ക് കോപ്പി ചെയ്യാനായില്ല: ' + shareUrl : 'Copy blocked — link: ' + shareUrl;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(shareUrl).then(
+            () => { if (copyStatus) copyStatus.textContent = okMsg; },
+            () => { if (copyStatus) copyStatus.textContent = failMsg; }
+          );
+        } else if (copyStatus) {
+          copyStatus.textContent = failMsg;
+        }
+      });
+    }
+
+    if (closeBtn) closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!modal.classList.contains('open')) return;
+      if (e.key === 'Escape') closeModal();
+      else trapTabKey(e, modal);
+    });
+  }
+
   function initGalleryModal() {
     const modal = document.getElementById('gallery-modal');
     const imgEl = document.getElementById('gallery-modal-img');
@@ -1494,6 +1554,7 @@
     initVicarSearch();
     initLanguageToggle();
     initVideoModal();
+    initBulletinModal();
     initGalleryModal();
     initTocScrollSpy();
     initScrollAnimations();
