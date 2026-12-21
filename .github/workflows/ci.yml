@@ -13,23 +13,63 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Validate HTML links, srcset, SEO files, IDs, CSS, and Malayalam i18n keys
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check JavaScript syntax
+        run: |
+          for f in assets/js/*.js .github/scripts/*.js; do
+            node --check "$f"
+          done
+          echo "JavaScript syntax OK."
+
+      - name: Validate HTML links, srcset, anchors, SEO/JSON/XML files, IDs, CSS, and Malayalam i18n keys
         shell: pwsh
         run: |
           $htmlFiles = Get-ChildItem -Path "*.html"
           $errors = @()
 
-          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/i18n-ml.js", "assets/js/site.js")) {
+          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/i18n-ml.js", "assets/js/site.js", "assets/data/news.json")) {
             if (-not (Test-Path $required)) {
               $errors += "Missing required site file: $required"
             }
           }
 
+          # Validate JSON & XML config/data files
+          foreach ($jf in @("assets/data/news.json", "site.webmanifest")) {
+            try {
+              Get-Content $jf -Raw | ConvertFrom-Json | Out-Null
+            } catch {
+              $errors += "Invalid JSON in $jf`: $($_.Exception.Message)"
+            }
+          }
+          try {
+            [xml](Get-Content "sitemap.xml" -Raw) | Out-Null
+          } catch {
+            $errors += "Invalid XML in sitemap.xml: $($_.Exception.Message)"
+          }
+
           $mlContent = Get-Content "assets/js/i18n-ml.js" -Raw
           $mlKeys = [regex]::Matches($mlContent, "'([^']+)':") | ForEach-Object { $_.Groups[1].Value }
 
+          # Pre-index element IDs across all HTML pages for #anchor verification
+          $pageIds = @{}
+          $htmlContents = @{}
           foreach ($f in $htmlFiles) {
-            $content = Get-Content $f.FullName -Raw
+            $raw = Get-Content $f.FullName -Raw
+            $htmlContents[$f.Name] = $raw
+            $ids = [regex]::Matches($raw, 'id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
+            $pageIds[$f.Name] = $ids
+            $dups = $ids | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name }
+            if ($dups) {
+              $errors += "$($f.Name): Duplicate IDs found: $($dups -join ', ')"
+            }
+          }
+
+          foreach ($f in $htmlFiles) {
+            $content = $htmlContents[$f.Name]
 
             $keyMatches = [regex]::Matches($content, 'data-(?:i18n|i18n-html|i18n-placeholder|page-title-key|i18n-gallery-title|i18n-gallery-caption|i18n-video-title)="([^"]+)"')
             foreach ($km in $keyMatches) {
@@ -39,21 +79,44 @@ jobs:
               }
             }
 
-            $matches = [regex]::Matches($content, '(?:href|src|srcset|data-gallery-src)="([^"]+)"')
+            # Verify href, src, data-gallery-src, and #anchor fragments
+            $matches = [regex]::Matches($content, '(?:href|src|data-gallery-src)="([^"]+)"')
             foreach ($m in $matches) {
               $val = $m.Groups[1].Value
-              if ($val -match '^(http|https|mailto|tel|#)') { continue }
-              $clean = $val.Split('#')[0].Split('?')[0]
-              if (-not $clean) { continue }
-              if (-not (Test-Path $clean)) {
+              if ($val -match '^(http|https|mailto|tel)') { continue }
+              if ($val.StartsWith('#')) {
+                $frag = $val.Substring(1)
+                if ($frag -and ($pageIds[$f.Name] -notcontains $frag)) {
+                  $errors += "$($f.Name): Broken same-page anchor '$val'"
+                }
+                continue
+              }
+              $parts = $val.Split('#')
+              $clean = $parts[0].Split('?')[0]
+              $frag = if ($parts.Length -gt 1) { $parts[1] } else { "" }
+              if ($clean -and (-not (Test-Path $clean))) {
                 $errors += "$($f.Name): Missing local target '$val'"
+                continue
+              }
+              if ($frag -and $clean -and $pageIds.ContainsKey($clean)) {
+                if ($pageIds[$clean] -notcontains $frag) {
+                  $errors += "$($f.Name): Broken cross-page anchor '$val'"
+                }
               }
             }
 
-            $ids = [regex]::Matches($content, 'id="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
-            $dups = $ids | Group-Object | Where-Object { $_.Count -gt 1 } | ForEach-Object { $_.Name }
-            if ($dups) {
-              $errors += "$($f.Name): Duplicate IDs found: $($dups -join ', ')"
+            # Properly parse comma-separated srcset descriptors
+            $srcsetMatches = [regex]::Matches($content, 'srcset="([^"]+)"')
+            foreach ($sm in $srcsetMatches) {
+              $candidates = $sm.Groups[1].Value.Split(',')
+              foreach ($cand in $candidates) {
+                $url = ($cand.Trim() -split '\s+')[0]
+                if (-not $url -or $url -match '^(http|https|data:)') { continue }
+                $clean = $url.Split('#')[0].Split('?')[0]
+                if ($clean -and (-not (Test-Path $clean))) {
+                  $errors += "$($f.Name): Missing srcset asset '$url'"
+                }
+              }
             }
 
             if ($content -notmatch 'viewport-fit=cover') {
@@ -73,4 +136,4 @@ jobs:
             exit 1
           }
 
-          Write-Output "Verified $($htmlFiles.Count) HTML files, $($mlKeys.Count) ML keys, and CSS ($open/$close braces) with zero errors."
+          Write-Output "Verified $($htmlFiles.Count) HTML files, $($mlKeys.Count) ML keys, JSON/XML, anchors, srcset, and CSS ($open/$close braces) with zero errors."
