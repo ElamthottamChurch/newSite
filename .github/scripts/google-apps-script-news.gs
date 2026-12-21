@@ -11,14 +11,19 @@
  * 2. Paste this file into Code.gs and save.
  * 3. (REQUIRED) Project Settings -> Script properties -> Add property:
  *      NEWS_ADMIN_SECRET = <strong random secret passcode>
- *    (OPTIONAL) Add property to pin uploads to a specific Drive folder:
+ *    (OPTIONAL) Pin uploads to a specific Drive folder:
  *      NEWS_UPLOAD_FOLDER_ID = <Google Drive folder ID>
- *    If omitted, a folder named "Elamthottam News Uploads" is created automatically.
- *    NOTE: All requests are rejected (fail-closed) until NEWS_ADMIN_SECRET is set.
- * 4. Click Deploy -> New deployment -> Web app:
+ *    (OPTIONAL) Target a specific sheet tab name (defaults to the first tab):
+ *      NEWS_SHEET_NAME = <tab name>
+ *    (OPTIONAL) Only needed if this script is standalone (not opened from the Sheet):
+ *      NEWS_SHEET_ID = <Google Sheet ID>
+ *    NOTE: All POST requests are rejected (fail-closed) until NEWS_ADMIN_SECRET is set.
+ * 4. Click "Run" with setupAndVerify selected to authorize Drive & Sheet permissions
+ *    and verify your setup in the Execution Log.
+ * 5. Click Deploy -> New deployment -> Web app:
  *      Execute as: Me
  *      Who has access: Anyone
- * 5. Copy the Web App URL (https://script.google.com/macros/s/.../exec)
+ * 6. Copy the Web App URL (https://script.google.com/macros/s/.../exec)
  *    and paste it into news-admin.html -> "Direct Publish Settings".
  */
 
@@ -55,16 +60,68 @@ var MAX_IMAGE_BYTES = 5 * 1024 * 1024;   // 5 MB decoded
 var MAX_DOC_BYTES = 10 * 1024 * 1024;    // 10 MB decoded
 var DEFAULT_UPLOAD_FOLDER_NAME = 'Elamthottam News Uploads';
 
-function ensureHeaders(sheet) {
-  var lastCol = sheet.getLastColumn();
-  var firstRow = lastCol > 0 ? sheet.getRange(1, 1, 1, HEADERS.length).getValues()[0] : [];
-  if (!firstRow[0]) {
-    sheet.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    sheet.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+/**
+ * Run this ONCE from the Apps Script Editor toolbar ("Run" button) to:
+ *   - Authorize Google Sheets & Google Drive access
+ *   - Ensure headers exist on Row 1
+ *   - Create/verify the "Elamthottam News Uploads" Drive folder
+ *   - Check whether NEWS_ADMIN_SECRET is configured
+ */
+function setupAndVerify() {
+  var sheet = getTargetSheet_();
+  ensureHeaders_(sheet);
+  var folder = getUploadFolder_();
+  var secretSet = Boolean(PropertiesService.getScriptProperties().getProperty('NEWS_ADMIN_SECRET'));
+
+  Logger.log('OK: Connected to sheet tab "' + sheet.getName() + '" (' + sheet.getParent().getName() + ').');
+  Logger.log('OK: Upload folder ready: "' + folder.getName() + '" — ' + folder.getUrl());
+  if (secretSet) {
+    Logger.log('OK: NEWS_ADMIN_SECRET is configured. Ready to deploy as Web App!');
+  } else {
+    Logger.log('ACTION NEEDED: Add NEWS_ADMIN_SECRET in Project Settings -> Script properties before publishing.');
   }
 }
 
-function jsonResponse(obj) {
+/**
+ * Simple health check when visiting the deployed Web App URL in a browser.
+ */
+function doGet() {
+  var secretSet = Boolean(PropertiesService.getScriptProperties().getProperty('NEWS_ADMIN_SECRET'));
+  return jsonResponse_({
+    ok: true,
+    service: 'Elamthottam News Web App',
+    secretConfigured: secretSet
+  });
+}
+
+function getTargetSheet_() {
+  var props = PropertiesService.getScriptProperties();
+  var sheetId = props.getProperty('NEWS_SHEET_ID');
+  var ss = sheetId ? SpreadsheetApp.openById(sheetId) : SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss) {
+    throw new Error(
+      'No Google Sheet attached. Open Apps Script from your Google Sheet (Extensions -> Apps Script), or set NEWS_SHEET_ID in Script properties.'
+    );
+  }
+  var sheetName = props.getProperty('NEWS_SHEET_NAME');
+  var sheet = sheetName ? ss.getSheetByName(sheetName) : ss.getSheets()[0];
+  if (!sheet) {
+    throw new Error('Sheet tab "' + sheetName + '" not found. Check NEWS_SHEET_NAME in Script properties.');
+  }
+  return sheet;
+}
+
+function ensureHeaders_(sheet) {
+  var target = sheet || getTargetSheet_();
+  var lastCol = target.getLastColumn();
+  var firstRow = lastCol > 0 ? target.getRange(1, 1, 1, HEADERS.length).getValues()[0] : [];
+  if (!firstRow[0]) {
+    target.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+    target.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  }
+}
+
+function jsonResponse_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(
     ContentService.MimeType.JSON
   );
@@ -73,7 +130,7 @@ function jsonResponse(obj) {
 /**
  * Constant-time string comparison to avoid timing leaks on passcode checks.
  */
-function secretsMatch(a, b) {
+function secretsMatch_(a, b) {
   var sa = String(a || '');
   var sb = String(b || '');
   if (!sa || !sb || sa.length !== sb.length) return false;
@@ -87,20 +144,20 @@ function secretsMatch(a, b) {
 /**
  * Trim, cap length, and neutralize Google Sheets formula injection (=, +, -, @).
  */
-function safeSheetCell(val, maxLen) {
+function safeSheetCell_(val, maxLen) {
   var s = String(val || '').replace(/[\r\n\t]+/g, ' ').trim();
   if (maxLen && s.length > maxLen) s = s.slice(0, maxLen);
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
 }
 
-function isSafeHttpOrPageUrl(val) {
+function isSafeHttpOrPageUrl_(val) {
   var s = String(val || '').trim();
   if (!s) return true;
   return /^(https?:\/\/\S+|mailto:\S+|tel:[+0-9\s-]+|#[a-zA-Z0-9_-]+|\/?[a-zA-Z0-9_./-]+\.html(?:[?#]\S*)?)$/i.test(s);
 }
 
-function isSafeImageUrl(val) {
+function isSafeImageUrl_(val) {
   var s = String(val || '').trim();
   if (!s) return true;
   return /^https?:\/\/\S+$/i.test(s);
@@ -143,7 +200,6 @@ function saveUploadedFile_(fileObj, allowedMimes, maxBytes, fallbackBase) {
   }
 
   var rawBase64 = String(fileObj.dataBase64 || '').trim();
-  // Strip optional data:...;base64, prefix
   var commaIdx = rawBase64.indexOf(',');
   if (commaIdx !== -1 && rawBase64.slice(0, commaIdx).indexOf('base64') !== -1) {
     rawBase64 = rawBase64.slice(commaIdx + 1);
@@ -152,7 +208,6 @@ function saveUploadedFile_(fileObj, allowedMimes, maxBytes, fallbackBase) {
     throw new Error('Uploaded file data is empty.');
   }
 
-  // Quick size estimate before decoding to avoid exhausting Apps Script memory
   var estBytes = Math.floor((rawBase64.length * 3) / 4);
   if (estBytes > maxBytes + 1024) {
     throw new Error('File exceeds the ' + Math.round(maxBytes / (1024 * 1024)) + ' MB upload limit.');
@@ -187,19 +242,19 @@ function doPost(e) {
 
     // Fail-closed: require NEWS_ADMIN_SECRET to be configured server-side
     if (!expectedSecret) {
-      return jsonResponse({
+      return jsonResponse_({
         ok: false,
         error: 'Server misconfigured: set NEWS_ADMIN_SECRET in Apps Script Project Settings -> Script properties.'
       });
     }
-    if (!secretsMatch(payload.secret, expectedSecret)) {
-      return jsonResponse({ ok: false, error: 'Unauthorized: invalid passcode.' });
+    if (!secretsMatch_(payload.secret, expectedSecret)) {
+      return jsonResponse_({ ok: false, error: 'Unauthorized: invalid passcode.' });
     }
 
-    var titleEn = safeSheetCell(payload.titleEn, 200);
-    var summaryEn = safeSheetCell(payload.summaryEn, 1200);
+    var titleEn = safeSheetCell_(payload.titleEn, 200);
+    var summaryEn = safeSheetCell_(payload.summaryEn, 1200);
     if (!titleEn || !summaryEn) {
-      return jsonResponse({ ok: false, error: 'titleEn and summaryEn are required.' });
+      return jsonResponse_({ ok: false, error: 'titleEn and summaryEn are required.' });
     }
 
     var rawCat = String(payload.category || 'liturgy').trim().toLowerCase();
@@ -208,14 +263,13 @@ function doPost(e) {
     var rawImage = String(payload.image || '').trim();
     var rawLink = String(payload.link || '').trim();
 
-    if (!isSafeImageUrl(rawImage)) {
-      return jsonResponse({ ok: false, error: 'Image URL must start with https:// or http://.' });
+    if (!isSafeImageUrl_(rawImage)) {
+      return jsonResponse_({ ok: false, error: 'Image URL must start with https:// or http://.' });
     }
-    if (!isSafeHttpOrPageUrl(rawLink)) {
-      return jsonResponse({ ok: false, error: 'Related link must be a valid https://, http://, mailto:, tel:, or .html URL.' });
+    if (!isSafeHttpOrPageUrl_(rawLink)) {
+      return jsonResponse_({ ok: false, error: 'Related link must be a valid https://, http://, mailto:, tel:, or .html URL.' });
     }
 
-    // Handle direct Drive file uploads (takes precedence over fallback URLs)
     var uploadedImage = null;
     if (payload.imageFile && payload.imageFile.dataBase64) {
       uploadedImage = saveUploadedFile_(payload.imageFile, ALLOWED_IMAGE_MIMES, MAX_IMAGE_BYTES, 'news-photo');
@@ -228,25 +282,25 @@ function doPost(e) {
       rawLink = uploadedAttachment.viewUrl;
     }
 
-    var sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-    ensureHeaders(sheet);
+    var sheet = getTargetSheet_();
+    ensureHeaders_(sheet);
 
     var rowValues = [
       titleEn,
       summaryEn,
       category,
-      safeSheetCell(payload.date, 80),
-      safeSheetCell(rawImage, 500),
-      safeSheetCell(rawLink, 500),
+      safeSheetCell_(payload.date, 80),
+      safeSheetCell_(rawImage, 500),
+      safeSheetCell_(rawLink, 500),
       payload.pinned === true || String(payload.pinned).toLowerCase() === 'true' ? 'true' : 'false',
-      safeSheetCell(payload.titleMl, 240),
-      safeSheetCell(payload.summaryMl, 1500)
+      safeSheetCell_(payload.titleMl, 240),
+      safeSheetCell_(payload.summaryMl, 1500)
     ];
 
     sheet.insertRowAfter(1);
     sheet.getRange(2, 1, 1, HEADERS.length).setValues([rowValues]);
 
-    return jsonResponse({
+    return jsonResponse_({
       ok: true,
       insertedAtRow: 2,
       headers: HEADERS,
@@ -256,6 +310,6 @@ function doPost(e) {
       uploadedAttachment: uploadedAttachment ? { name: uploadedAttachment.name, size: uploadedAttachment.size, viewUrl: uploadedAttachment.viewUrl } : null
     });
   } catch (err) {
-    return jsonResponse({ ok: false, error: String(err && err.message ? err.message : err) });
+    return jsonResponse_({ ok: false, error: String(err && err.message ? err.message : err) });
   }
 }
