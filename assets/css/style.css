@@ -3858,6 +3858,10 @@ html.js-anim .reveal-item[data-reveal="scale"]:not(.is-revealed) {
   gap: 0.85rem;
 }
 
+.vicar-feature .action-group {
+  justify-content: center;
+}
+
 @media (max-width: 960px) {
   .vicar-feature .action-group {
     flex-direction: column;
