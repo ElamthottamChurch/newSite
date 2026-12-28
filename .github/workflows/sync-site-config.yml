@@ -1,0 +1,51 @@
+name: Sync Site Config from External Source
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 2 * * *"
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: site-config-update
+  cancel-in-progress: false
+
+jobs:
+  sync-config:
+    if: ${{ vars.SITE_CONFIG_URL != '' || vars.SITE_CONFIG_SHEET_CSV_URL != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Fetch, validate, and merge external site config
+        env:
+          SITE_CONFIG_URL: ${{ vars.SITE_CONFIG_URL }}
+          SITE_CONFIG_SHEET_CSV_URL: ${{ vars.SITE_CONFIG_SHEET_CSV_URL }}
+        run: node .github/scripts/sync-site-config.js
+
+      - name: Commit & redeploy if config changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/site-config.json
+          if git diff --cached --quiet; then
+            echo "No site-config updates from external source."
+            exit 0
+          fi
+          git commit -m "Sync site configuration from external source"
+          git pull --rebase origin main
+          git push origin main
+          gh workflow run deploy.yml --ref main

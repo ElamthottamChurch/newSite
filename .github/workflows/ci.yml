@@ -24,6 +24,7 @@ jobs:
             node --check "$f"
           done
           echo "JavaScript syntax OK."
+          node .github/scripts/validate-site-config.js
 
       - name: Validate HTML links, srcset, anchors, SEO/JSON/XML files, IDs, CSS, and Malayalam i18n keys
         shell: pwsh
