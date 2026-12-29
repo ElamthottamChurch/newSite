@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "externalConfigUrl": "",
+  "externalConfigSheetUrl": "",
+  "cacheMinutes": 5,
+  "theme": {
+    "bgIvory": "#faf7f0",
+    "bgCream": "#f3ede0",
+    "bgWhite": "#ffffff",
+    "navy950": "#091526",
+    "navy900": "#0e223d",
+    "navy800": "#173357",
+    "navy700": "#224673",
+    "goldBtn": "#8f6312",
+    "gold600": "#825b10",
+    "gold500": "#b88a2e",
+    "gold400": "#d4af5a",
+    "gold100": "#f6ecd4",
+    "terracotta": "#a84a3a",
+    "ink900": "#182230",
+    "ink700": "#3c4757",
+    "ink500": "#535f70"
+  },
+  "banner": {
+    "enabled": false,
+    "style": "gold",
+    "dismissible": true,
+    "text": {
+      "en": "",
+      "ml": ""
+    },
+    "linkUrl": "",
+    "linkLabel": {
+      "en": "",
+      "ml": ""
+    }
+  },
+  "sections": {
+    "stats": true,
+    "timings": true,
+    "feasts": true,
+    "clergy": true,
+    "ministries": true,
+    "resources": true,
+    "gallery": true,
+    "visit": true,
+    "news": true
+  },
+  "contact": {
+    "phone": "+91 94471 35059",
+    "email": "babbapallyelamthottam@gmail.com",
+    "facebookUrl": "https://www.facebook.com/share/1DaExqZxU9/?mibextid=wwXIfr",
+    "youtubeUrl": "https://www.youtube.com/@elamthottampally2721"
+  },
+  "resources": {
+    "novenaVideoUrl": "https://youtu.be/dCQ-IJFHaPE?si=Vu0UeMtzvaSwKn72",
+    "bulletinDownloadUrl": "https://drive.usercontent.google.com/download?id=14UWaIhaO_zEywO86utezky40IxQ1mhi5&export=download&confirm=t",
+    "bulletinShareUrl": "https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/view",
+    "youtubeChannelUrl": "https://www.youtube.com/@elamthottampally2721"
+  },
+  "stats": {
+    "year": "1872",
+    "families": "350+",
+    "wards": "17",
+    "eparchyRank": ""
+  },
+  "textOverrides": {
+    "en": {},
+    "ml": {}
+  }
+}

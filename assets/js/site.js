@@ -596,9 +596,12 @@
       const isMl = lang === 'ml';
       document.documentElement.setAttribute('lang', lang);
 
+      const enDict = window.ELAMTHOTTAM_CONTENT_EN || {};
       const titleKey = document.documentElement.getAttribute('data-page-title-key');
       if (isMl && titleKey && ML_DICT[titleKey]) {
         document.title = ML_DICT[titleKey];
+      } else if (!isMl && titleKey && enDict[titleKey]) {
+        document.title = enDict[titleKey];
       } else {
         document.title = origPageTitle;
       }
@@ -607,6 +610,8 @@
         const key = el.getAttribute('data-i18n');
         if (isMl && ML_DICT[key]) {
           el.textContent = ML_DICT[key];
+        } else if (!isMl && enDict[key]) {
+          el.textContent = enDict[key];
         } else if (ORIG_TEXT.has(el)) {
           el.textContent = ORIG_TEXT.get(el);
         }
@@ -616,6 +621,8 @@
         const key = el.getAttribute('data-i18n-html');
         if (isMl && ML_DICT[key]) {
           el.innerHTML = ML_DICT[key];
+        } else if (!isMl && enDict[key]) {
+          el.innerHTML = enDict[key];
         } else if (ORIG_HTML.has(el)) {
           el.innerHTML = ORIG_HTML.get(el);
         }
@@ -625,6 +632,8 @@
         const key = el.getAttribute('data-i18n-placeholder');
         if (isMl && ML_DICT[key]) {
           el.setAttribute('placeholder', ML_DICT[key]);
+        } else if (!isMl && enDict[key]) {
+          el.setAttribute('placeholder', enDict[key]);
         } else if (ORIG_PLACEHOLDER.has(el)) {
           el.setAttribute('placeholder', ORIG_PLACEHOLDER.get(el));
         }

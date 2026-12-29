@@ -4346,3 +4346,115 @@ html[lang="ml"] .vicar-feature .action-group .btn {
     transform: none !important;
   }
 }
+
+/* ==========================================================================
+   External Site Announcement Banner (controlled by site-config.json / Sheet)
+   ========================================================================== */
+.site-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1050;
+  padding: 0.55rem 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.45;
+  border-bottom: 1px solid rgba(9, 21, 38, 0.08);
+}
+
+.site-banner--gold {
+  background: var(--gold-100);
+  color: var(--navy-950);
+  border-bottom-color: var(--border-gold);
+}
+
+.site-banner--navy {
+  background: var(--navy-900);
+  color: #fff;
+  border-bottom-color: rgba(212, 175, 90, 0.35);
+}
+
+.site-banner--terracotta {
+  background: var(--terracotta);
+  color: #fff;
+}
+
+.site-banner-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.9rem;
+  text-align: center;
+  position: relative;
+  padding-right: 2.5rem;
+}
+
+.site-banner-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.72rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--navy-900);
+  color: #fff;
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+.site-banner--navy .site-banner-link,
+.site-banner--terracotta .site-banner-link {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+
+.site-banner-link:hover {
+  opacity: 0.88;
+}
+
+.site-banner-close {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.site-banner-close:hover {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.08);
+}
+
+@media (max-width: 640px) {
+  .site-banner-inner {
+    justify-content: flex-start;
+    text-align: left;
+    padding-right: 2.75rem;
+  }
+
+  .site-banner-close {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+body.has-site-banner .site-header {
+  top: var(--banner-offset, 0px);
+}
+
+body.has-site-banner main {
+  margin-top: var(--banner-offset, 0px);
+}
