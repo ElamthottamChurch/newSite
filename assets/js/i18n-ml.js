@@ -602,4 +602,19 @@ window.ELAMTHOTTAM_I18N_ML = {
   'newsAdmin.preview.note': 'അപ്‌ലോഡ് ചെയ്യുന്ന ഫയലുകൾ Google Drive-ലെ “Elamthottam News Uploads” ഫോൾഡറിൽ സുരക്ഷിതമായി സൂക്ഷിച്ച് സന്ദർശകർക്ക് വായിക്കാൻ മാത്രം ലഭ്യമാക്കും.',
 
   'pwa.install': 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക',
+
+  /* Members Portal (members.html) */
+  'page.title.members': 'അംഗങ്ങളുടെ പോർട്ടൽ | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',
+  'members.bc': 'അംഗങ്ങളുടെ പോർട്ടൽ',
+  'members.hero.title': 'ഇടവക അംഗങ്ങളുടെ പോർട്ടൽ',
+  'members.hero.sub': 'അനുമതിയുള്ള ഇടവക അംഗങ്ങൾക്കും കമ്മിറ്റി അഡ്മിൻമാർക്കും മാത്രമുള്ള സുരക്ഷിത പ്രവേശനം.',
+  'members.signin.title': 'അംഗ സൈൻ ഇൻ',
+  'members.signin.sub': 'മുൻകൂട്ടി അനുമതിയുള്ള അക്കൗണ്ടുകൾക്ക് മാത്രമേ സ്വകാര്യ അറിയിപ്പുകളും രേഖകളും കാണാൻ സാധിക്കൂ.',
+  'members.btn.google': 'Google വഴി തുടരുക',
+  'members.or': 'അല്ലെങ്കിൽ ഇമെയിൽ വഴി സൈൻ ഇൻ ചെയ്യുക',
+  'members.label.email': 'ഇമെയിൽ വിലാസം',
+  'members.label.password': 'പാസ്‌വേഡ്',
+  'members.btn.signin': 'സൈൻ ഇൻ',
+  'members.btn.forgot': 'പാസ്‌വേഡ് മറന്നോ?',
+  'members.btn.signout': 'സൈൻ ഔട്ട്',
 };

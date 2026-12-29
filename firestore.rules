@@ -1,0 +1,277 @@
+rules_version = '2';
+
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// This security rules file assumes the following data structures
+// for the Elamthottam Pally invite-only Parish Members Portal
+// (Firebase Auth with Google Sign-In and Email/Password):
+//
+// Collection: allowedMembers
+// Document ID: {emailLower} (strictly lowercase email address, e.g. john@example.com)
+// Fields:
+//   - email: string (required, immutable via doc ID, lowercase valid email, 3..254 chars, must equal emailLower)
+//   - role: string (required, enum: 'admin' | 'member')
+//   - active: bool (required) - whether the member currently has portal access
+//   - displayName: string (optional, 0..100 chars)
+//   - addedAt: timestamp OR string (optional, string <= 40 chars)
+// Access:
+//   - get: verified signed-in user for their own doc only, or active admin for any doc
+//   - list: active admin only (prevents member email enumeration)
+//   - create, update: active admin only, validated schema
+//   - delete: active admin only, cannot delete own document (self-lockout guard)
+//   - Bootstrap note: create the very first admin doc via Firebase Console or Admin SDK.
+//
+// Collection: memberNotices
+// Document ID: {noticeId} (auto-generated ID or unique notice identifier)
+// Fields:
+//   - title: string (required, 1..200 chars)
+//   - body: string (required, 1..3000 chars)
+//   - category: string (required, enum: 'general' | 'committee' | 'finance' | 'liturgy')
+//   - authorUid: string (required, 1..128 chars, equals request.auth.uid on create, immutable on update)
+//   - authorEmail: string (required, 3..254 chars, valid email, equals request.auth.token.email on create, immutable on update)
+//   - createdAt: timestamp (required, immutable on update)
+// Access:
+//   - read (get, list): active member only
+//   - create, update: active admin only, validated schema
+//   - delete: active admin only
+//
+// Collection: memberDocuments
+// Document ID: {docId} (auto-generated ID or unique document identifier)
+// Fields:
+//   - title: string (required, 1..200 chars)
+//   - description: string (optional, 0..500 chars)
+//   - url: string (required, 1..800 chars, HTTPS only, no whitespace)
+//   - authorUid: string (required, 1..128 chars, equals request.auth.uid on create, immutable on update)
+//   - createdAt: timestamp (required, immutable on update)
+// Access:
+//   - read (get, list): active member only
+//   - create, update: active admin only, validated schema
+//   - delete: active admin only
+//
+// All other collections, documents, and subcollections are denied by default.
+//
+// ===============================================================
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    // Check if the request comes from an authenticated user
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Check if the user is authenticated with a non-empty, verified email address
+    function isSignedIn() {
+      return isAuthenticated() &&
+             request.auth.token.email is string &&
+             request.auth.token.email.size() > 0 &&
+             request.auth.token.email_verified == true;
+    }
+
+    // Check if the authenticated user owns a resource by UID
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // Fetch the signed-in user's allowlist document by lowercase email
+    function myMemberDoc() {
+      return get(/databases/$(database)/documents/allowedMembers/$(request.auth.token.email.lower()));
+    }
+
+    // Check if the signed-in verified user is on the allowlist and marked active
+    function isActiveMember() {
+      return isSignedIn() &&
+             exists(/databases/$(database)/documents/allowedMembers/$(request.auth.token.email.lower())) &&
+             myMemberDoc().data.active == true;
+    }
+
+    // Check if the signed-in user is an active admin
+    function isAdmin() {
+      return isActiveMember() &&
+             myMemberDoc().data.role == 'admin';
+    }
+
+    // Validate required fields exist on the document
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    // Validate document contains only allowed fields (prevents schema pollution)
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    // Ensure specified fields have not changed during an update
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    // Ensure authorUid matches the caller on create
+    function authorUidUnchanged(data) {
+      return data.authorUid is string &&
+             data.authorUid.size() > 0 &&
+             data.authorUid.size() <= 128 &&
+             data.authorUid == request.auth.uid;
+    }
+
+    // Ensure authorUid is a valid string length (used in shared validator)
+    function isValidAuthorUid(value) {
+      return value is string && value.size() > 0 && value.size() <= 128;
+    }
+
+    // Validate email format (case-insensitive)
+    function isValidEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches('^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$');
+    }
+
+    // Validate strictly lowercase email format
+    function isValidLowerEmail(email) {
+      return email is string &&
+             email.size() >= 3 &&
+             email.size() <= 254 &&
+             email.matches('^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$');
+    }
+
+    // Validate string field length bounds
+    function isValidString(value, minLen, maxLen) {
+      return value is string &&
+             value.size() >= minLen &&
+             value.size() <= maxLen;
+    }
+
+    // Validate optional string field (if present, must be string within max length)
+    function isValidOptionalString(data, field, maxLen) {
+      return !(field in data) ||
+             (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    // Validate optional addedAt field (timestamp or string <= 40 chars)
+    function isValidOptionalAddedAt(data) {
+      return !('addedAt' in data) ||
+             data.addedAt is timestamp ||
+             (data.addedAt is string && data.addedAt.size() <= 40);
+    }
+
+    // Validate HTTPS URL format (must start with https://, contain no whitespace, <= 800 chars)
+    function isValidHttpsUrl(url) {
+      return url is string &&
+             url.size() <= 800 &&
+             url.matches('^https://.+') &&
+             url.matches('^https://[^\\s]+$');
+    }
+
+    // ===============================================================
+    // Domain Validators (Used in BOTH create and update)
+    // ===============================================================
+
+    function isValidAllowedMember(data, emailLower) {
+      let allowedKeys = ['email', 'role', 'active', 'displayName', 'addedAt'];
+      let requiredKeys = ['email', 'role', 'active'];
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+             hasRequiredFields(data, requiredKeys) &&
+             emailLower == emailLower.lower() &&
+             isValidLowerEmail(data.email) &&
+             data.email == emailLower &&
+             data.role is string &&
+             data.role in ['admin', 'member'] &&
+             data.active is bool &&
+             isValidOptionalString(data, 'displayName', 100) &&
+             isValidOptionalAddedAt(data);
+    }
+
+    function isValidMemberNotice(data) {
+      let allowedKeys = ['title', 'body', 'category', 'authorUid', 'authorEmail', 'createdAt'];
+      let requiredKeys = ['title', 'body', 'category', 'authorUid', 'authorEmail', 'createdAt'];
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+             hasRequiredFields(data, requiredKeys) &&
+             isValidString(data.title, 1, 200) &&
+             isValidString(data.body, 1, 3000) &&
+             data.category is string &&
+             data.category in ['general', 'committee', 'finance', 'liturgy'] &&
+             isValidAuthorUid(data.authorUid) &&
+             isValidEmail(data.authorEmail) &&
+             data.createdAt is timestamp;
+    }
+
+    function isValidMemberDocument(data) {
+      let allowedKeys = ['title', 'description', 'url', 'authorUid', 'createdAt'];
+      let requiredKeys = ['title', 'url', 'authorUid', 'createdAt'];
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+             hasRequiredFields(data, requiredKeys) &&
+             isValidString(data.title, 1, 200) &&
+             isValidOptionalString(data, 'description', 500) &&
+             isValidHttpsUrl(data.url) &&
+             isValidAuthorUid(data.authorUid) &&
+             data.createdAt is timestamp;
+    }
+
+    // ===============================================================
+    // Collection Rules
+    // ===============================================================
+
+    // Invite-only member allowlist keyed by lowercase email address
+    match /allowedMembers/{emailLower} {
+      // Verified users may check only their own allowlist record (short-circuited
+      // before isAdmin() to avoid extra reads); active admins may get any record.
+      allow get: if isSignedIn() && (
+        request.auth.token.email.lower() == emailLower ||
+        isAdmin()
+      );
+
+      // Only active admins may list/enumerate the member directory
+      allow list: if isAdmin();
+
+      // Only active admins may invite or modify members with strict schema validation
+      allow create: if isAdmin() && isValidAllowedMember(request.resource.data, emailLower);
+      allow update: if isAdmin() && isValidAllowedMember(request.resource.data, emailLower);
+
+      // Only active admins may delete members, and cannot delete their own doc
+      allow delete: if isAdmin() && request.auth.token.email.lower() != emailLower;
+    }
+
+    // Internal parish notices (readable by active members, managed by active admins)
+    match /memberNotices/{noticeId} {
+      allow read: if isActiveMember();
+
+      allow create: if isAdmin() &&
+                       isValidMemberNotice(request.resource.data) &&
+                       authorUidUnchanged(request.resource.data) &&
+                       request.resource.data.authorEmail == request.auth.token.email;
+
+      allow update: if isAdmin() &&
+                       isValidMemberNotice(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['authorUid', 'authorEmail', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // Internal parish document links (readable by active members, managed by active admins)
+    match /memberDocuments/{docId} {
+      allow read: if isActiveMember();
+
+      allow create: if isAdmin() &&
+                       isValidMemberDocument(request.resource.data) &&
+                       authorUidUnchanged(request.resource.data);
+
+      allow update: if isAdmin() &&
+                       isValidMemberDocument(request.resource.data) &&
+                       areImmutableFieldsUnchanged(['authorUid', 'createdAt']);
+
+      allow delete: if isAdmin();
+    }
+
+    // Default deny everything else (including any unlisted collections and subcollections)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
