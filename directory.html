@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-page-title-key="page.title.directory">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e223d">
+  <title>Parish Directory | St. Antony the Abbot Church, Elamthottam</title>
+  <meta name="description"
+    content="Private, OTP-authenticated parish directory for members of St. Antony the Abbot Church, Elamthottam.">
+
+  <link rel="icon" href="assets/img/optimized/logo-128.png">
+  <link rel="apple-touch-icon" href="assets/img/optimized/logo-128.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Anek+Malayalam:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Noto+Serif+Malayalam:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip.main">Skip to main content</a>
+
+  <header id="site-header" class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <picture>
+          <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+          <img src="assets/img/optimized/logo-128.png" width="46" height="46"
+            alt="St. Antony the Abbot Church Emblem" class="brand-emblem">
+        </picture>
+        <span class="brand-text">
+          <span class="brand-name" data-i18n="brand.name">Elamthottam Pally</span>
+          <span class="brand-sub" data-i18n="brand.sub">Eparchy of Pala &bull; Est. 1872</span>
+        </span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+          <li><a href="about_church.html" data-i18n="nav.church">Our Church</a></li>
+          <li><a href="about_patron.html" data-i18n="nav.patron">Our Patron</a></li>
+          <li><a href="our_priests.html" data-i18n="nav.priests">Our Priests</a></li>
+          <li><a href="news.html" data-i18n="nav.newsShort">News</a></li>
+          <li><a href="directory.html" class="active" aria-current="page" data-i18n="nav.directory">Directory</a></li>
+          <li><a href="index.html#timings" data-i18n="nav.timings">Qurbana Timings</a></li>
+          <li><a href="index.html#visit" class="nav-cta" data-i18n="nav.visit">Visit Parish</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="lang-btn" data-lang-toggle aria-pressed="false"
+          aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false"
+          aria-controls="mobile-drawer">
+          <i class="bi bi-list"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-hidden="true">
+    <div class="mobile-drawer-panel" role="dialog" aria-modal="true" aria-label="Mobile Navigation">
+      <div class="mobile-drawer-header">
+        <div class="brand">
+          <picture>
+            <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+            <img src="assets/img/optimized/logo-128.png" width="46" height="46" alt="" class="brand-emblem">
+          </picture>
+          <span class="brand-text">
+            <span class="brand-name" style="color: var(--navy-900);" data-i18n="brand.name">Elamthottam Pally</span>
+            <span class="brand-sub" style="color: var(--ink-500);" data-i18n="brand.est">Est. 1872</span>
+          </span>
+        </div>
+        <button id="mobile-close" class="mobile-close" type="button" aria-label="Close menu">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html"><span data-i18n="nav.home">Home</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_church.html"><span data-i18n="nav.church">Our Church</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="about_patron.html"><span data-i18n="nav.patron">Our Patron</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="more_patron.html"><span data-i18n="nav.life">Life of St. Antony</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="our_priests.html"><span data-i18n="nav.priests">Our Priests</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="news.html"><span data-i18n="nav.news">News &amp; Announcements</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="directory.html" class="active" aria-current="page"><span data-i18n="nav.directory">Directory</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html#timings"><span data-i18n="nav.timings">Qurbana Timings</span> <i class="bi bi-chevron-right"></i></a></li>
+        <li><a href="index.html#visit"><span data-i18n="nav.visit">Visit Parish</span> <i class="bi bi-chevron-right"></i></a></li>
+      </ul>
+      <button type="button" class="lang-btn mobile-lang-btn" data-lang-toggle aria-pressed="false"
+        aria-label="Switch language to Malayalam">&#x0D2E;&#x0D32;&#x0D2F;&#x0D3E;&#x0D33;&#x0D02;</button>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="page-hero-bg"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="container">
+        <div class="page-hero-inner">
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html" data-i18n="nav.home">Home</a>
+            <span>/</span>
+            <span data-i18n="nav.directory">Directory</span>
+          </nav>
+          <h1 data-i18n="dir.hero.title">Parish Directory</h1>
+          <p data-i18n="dir.hero.sub">
+            Private directory of parish families (Wards 1–17) and consecrated religious — accessible only via OTP verification for registered mobile numbers.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Phone + OTP Mock Login Card -->
+        <article id="dir-auth-card" class="members-card members-card--centered">
+          <i class="bi bi-phone members-icon" aria-hidden="true"></i>
+          <h2 data-i18n="dir.login.title">Sign In with Mobile OTP</h2>
+          <p class="members-muted" data-i18n="dir.login.sub">
+            Enter a mobile number already registered in the parish directory to receive a 6-digit verification code.
+          </p>
+
+          <form id="dir-phone-form" class="members-form" novalidate>
+            <div class="composer-field">
+              <label for="dir-phone-cc" data-i18n="dir.label.phone">Registered Mobile Number</label>
+              <div class="dir-phone-row">
+                <select id="dir-phone-cc" aria-label="Country code">
+                  <option value="+91" selected>+91 (IN)</option>
+                  <option value="+1">+1 (US/CA)</option>
+                  <option value="+44">+44 (UK)</option>
+                  <option value="+49">+49 (DE)</option>
+                  <option value="+39">+39 (IT)</option>
+                  <option value="+971">+971 (UAE)</option>
+                  <option value="+61">+61 (AU)</option>
+                </select>
+                <input id="dir-phone-input" type="tel" inputmode="tel" autocomplete="tel-national"
+                  placeholder="7034863808" required>
+              </div>
+              <span class="composer-hint">Preview / mock mode &mdash; admin number: <code>7034863808</code> (demo OTP: <code>123456</code>).</span>
+            </div>
+            <button type="submit" id="dir-send-otp" class="btn btn-primary members-full-btn">
+              <i class="bi bi-chat-dots" aria-hidden="true"></i>
+              <span data-i18n="dir.btn.sendOtp">Send OTP</span>
+            </button>
+          </form>
+
+          <form id="dir-otp-form" class="members-form" hidden novalidate>
+            <p class="members-muted">
+              Enter the 6-digit code sent to <strong id="dir-otp-phone"></strong>
+            </p>
+            <div class="composer-field">
+              <label for="dir-otp-input" data-i18n="dir.label.otp">6-Digit OTP Code</label>
+              <input id="dir-otp-input" type="text" inputmode="numeric" autocomplete="one-time-code"
+                maxlength="6" placeholder="123456" class="dir-otp-input" required>
+            </div>
+            <button type="submit" id="dir-verify-otp" class="btn btn-primary members-full-btn" data-i18n="dir.btn.verifyOtp">
+              Verify &amp; Open Directory
+            </button>
+            <button type="button" id="dir-change-phone" class="members-link-btn">Change mobile number</button>
+          </form>
+
+          <div id="dir-auth-status" class="members-status" role="status" aria-live="polite"></div>
+        </article>
+
+        <!-- Not Registered Card -->
+        <article id="dir-denied-card" class="members-card members-card--centered" hidden>
+          <i class="bi bi-shield-x members-icon members-icon--warn" aria-hidden="true"></i>
+          <h2>Number Not Registered</h2>
+          <p class="members-muted">
+            The verified mobile number <strong id="dir-denied-phone"></strong> is not yet registered in the parish directory. Please contact the parish administrator to add your number.
+          </p>
+          <button type="button" class="btn btn-outline-navy" data-dir-signout>Sign Out</button>
+        </article>
+
+        <!-- Authenticated Directory Dashboard -->
+        <div id="dir-dashboard" class="members-dashboard" hidden>
+          <header class="members-bar">
+            <div>
+              <span id="dir-role-badge" class="day-badge">Member</span>
+              <h2 id="dir-welcome">Parish Directory</h2>
+              <p id="dir-phone-display" class="members-muted"></p>
+            </div>
+            <div class="dir-header-actions">
+              <button type="button" id="dir-admin-toggle" class="btn btn-navy" hidden>
+                <i class="bi bi-person-plus" aria-hidden="true"></i> Admin Panel
+              </button>
+              <button type="button" class="btn btn-outline-navy" data-dir-signout>
+                <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                <span data-i18n="dir.btn.signout">Sign Out</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Search & Ward Filter Controls -->
+          <div class="dir-toolbar">
+            <div class="search-input-box">
+              <i class="bi bi-search" aria-hidden="true"></i>
+              <input id="dir-search" type="search" placeholder="Search by name, house, phone, ward, or congregation…">
+            </div>
+            <span id="dir-count" class="dir-count"></span>
+          </div>
+
+          <div id="dir-filters" class="filter-bar dir-filters" role="group" aria-label="Filter directory">
+            <button type="button" class="filter-btn active" data-dir-filter="all">All</button>
+            <button type="button" class="filter-btn" data-dir-filter="religious">Consecrated &amp; Priests</button>
+            <button type="button" class="filter-btn" data-dir-filter="cooperating">Outside / Cooperating</button>
+            <select id="dir-ward-select" class="dir-ward-select" aria-label="Filter by Ward">
+              <option value="">All Wards (1–17)</option>
+            </select>
+          </div>
+
+          <!-- Directory Grid -->
+          <div id="dir-grid" class="dir-grid"></div>
+          <p id="dir-empty" class="members-muted" style="text-align:center; padding:2rem 0;" hidden>
+            No matching directory entries found.
+          </p>
+
+          <!-- Admin-Only Panel -->
+          <section id="dir-admin-panel" class="members-admin-panel" hidden>
+            <div class="members-admin-head">
+              <span class="eyebrow">Admin Only</span>
+              <h3>Manage Directory Members &amp; Login Access</h3>
+            </div>
+
+            <div class="members-admin-grid">
+              <!-- Add / Edit Directory Entry -->
+              <form id="dir-entry-form" class="members-card members-form">
+                <h4 id="dir-entry-form-title">Add Directory Entry</h4>
+                <input id="dir-entry-id" type="hidden">
+                <div class="composer-field">
+                  <label for="dir-entry-type">Group *</label>
+                  <select id="dir-entry-type" required>
+                    <option value="family">Ward Family</option>
+                    <option value="cooperating">Outside / Cooperating Family</option>
+                    <option value="religious">Priest / Sister / Religious</option>
+                  </select>
+                </div>
+                <div class="composer-row-2">
+                  <div class="composer-field">
+                    <label for="dir-entry-ward">Ward (1–17)</label>
+                    <input id="dir-entry-ward" type="text" maxlength="10" placeholder="e.g., 1">
+                  </div>
+                  <div class="composer-field">
+                    <label for="dir-entry-serial">Serial #</label>
+                    <input id="dir-entry-serial" type="text" maxlength="10" placeholder="e.g., 25">
+                  </div>
+                </div>
+                <div class="composer-field">
+                  <label for="dir-entry-name">Full Name *</label>
+                  <input id="dir-entry-name" type="text" required maxlength="200">
+                </div>
+                <div class="composer-field">
+                  <label for="dir-entry-house">House Name / Congregation</label>
+                  <input id="dir-entry-house" type="text" maxlength="300">
+                </div>
+                <div class="composer-field">
+                  <label for="dir-entry-phone">Mobile Number(s)</label>
+                  <input id="dir-entry-phone" type="text" maxlength="60" placeholder="e.g., 9847012345">
+                  <span class="composer-hint">Automatically enabled for OTP login when saved!</span>
+                </div>
+                <div class="composer-field">
+                  <label for="dir-entry-address">Address / Location</label>
+                  <textarea id="dir-entry-address" rows="2" maxlength="500"></textarea>
+                </div>
+                <div class="composer-field">
+                  <label for="dir-entry-email">Email (optional)</label>
+                  <input id="dir-entry-email" type="email" maxlength="150">
+                </div>
+                <div class="composer-btn-row">
+                  <button type="submit" class="btn btn-primary">Save Entry</button>
+                  <button type="button" id="dir-entry-reset" class="btn btn-outline-navy">Cancel</button>
+                </div>
+              </form>
+
+              <!-- Manage Admin & OTP Access -->
+              <form id="dir-auth-manage-form" class="members-card members-form">
+                <h4>Grant / Revoke OTP Login or Admin Role</h4>
+                <div class="composer-field">
+                  <label for="dir-auth-phone">Phone (E.164 format) *</label>
+                  <input id="dir-auth-phone" type="tel" required placeholder="+917034863808">
+                </div>
+                <div class="composer-field">
+                  <label for="dir-auth-name">Name</label>
+                  <input id="dir-auth-name" type="text" maxlength="120">
+                </div>
+                <div class="composer-field">
+                  <label for="dir-auth-role">Role</label>
+                  <select id="dir-auth-role">
+                    <option value="member">Member (View Directory)</option>
+                    <option value="admin">Admin (Add/Edit/Import)</option>
+                  </select>
+                </div>
+                <label class="composer-check" for="dir-auth-active">
+                  <input id="dir-auth-active" type="checkbox" checked>
+                  <span>Active (allow OTP login)</span>
+                </label>
+                <button type="submit" class="btn btn-navy">Save Access</button>
+                <div id="dir-auth-list" class="members-mini-list"></div>
+              </form>
+
+              <!-- Bulk Import / Backup JSON -->
+              <div class="members-card members-form">
+                <h4>Bulk Import &amp; Backup</h4>
+                <p class="members-muted">
+                  Import your private local <code>directory-seed.local.json</code> (generated from <em>Bava Spandhanam</em> pp. 66–77) into this browser&rsquo;s local storage &mdash; zero personal numbers are uploaded or pushed to public GitHub.
+                </p>
+                <label class="btn btn-primary members-full-btn" style="cursor:pointer;">
+                  <i class="bi bi-upload" aria-hidden="true"></i> Import Seed JSON
+                  <input id="dir-import-file" type="file" accept="application/json,.json" hidden>
+                </label>
+                <button type="button" id="dir-export-btn" class="btn btn-outline-navy members-full-btn">
+                  <i class="bi bi-download" aria-hidden="true"></i> Download Backup JSON
+                </button>
+                <button type="button" id="dir-reset-btn" class="members-link-btn">
+                  Reset to sample demo data
+                </button>
+                <div id="dir-admin-status" class="members-status" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <picture>
+              <source srcset="assets/img/optimized/logo-128.webp" type="image/webp">
+              <img src="assets/img/optimized/logo-128.png" width="48" height="48"
+                alt="St. Antony the Abbot Church Logo" loading="lazy" decoding="async">
+            </picture>
+            <div>
+              <strong data-i18n="footer.brandName">St. Antony the Abbot Church</strong>
+              <span data-i18n="footer.brandSub">Elamthottam &bull; Eparchy of Pala</span>
+            </div>
+          </div>
+          <p style="font-size: 0.92rem; max-width: 340px;" data-i18n="footer.desc">
+            Established in 1872, our Syro-Malabar parish is the only church in Kerala dedicated to St. Antony the
+            Great, Father of Christian Monasticism.
+          </p>
+        </div>
+        <div>
+          <h4 data-i18n="footer.explore">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html" data-i18n="footer.link.home">Home</a></li>
+            <li><a href="about_church.html" data-i18n="footer.link.church">About Church</a></li>
+            <li><a href="our_priests.html" data-i18n="footer.link.priests">Our Priests</a></li>
+            <li><a href="news.html" data-i18n="footer.link.news">News &amp; Announcements</a></li>
+            <li><a href="directory.html" data-i18n="nav.directory">Directory</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 data-i18n="footer.contact">Contact</h4>
+          <ul class="footer-links">
+            <li data-i18n-html="footer.addressHtml">Elamthottam, Palai<br>Kerala, India – 686651</li>
+            <li><a href="tel:+919447135059">+91 94471 35059</a></li>
+            <li><a href="mailto:babbapallyelamthottam@gmail.com">babbapallyelamthottam@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span data-i18n-html="footer.copyHtml">&copy; <span class="current-year">2026</span> St. Antony the Abbot Church, Elamthottam. All rights reserved.</span>
+        <span data-i18n="footer.credits">Designed with care by Johns Raju</span>
+      </div>
+    </div>
+  </footer>
+
+  <button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <script src="assets/js/i18n-ml.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/directory.js"></script>
+</body>
+
+</html>

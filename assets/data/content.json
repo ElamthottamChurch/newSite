@@ -503,7 +503,18 @@
     "visit.sub": "Whether you are joining us for Sunday Qurbana, Thursday Novena, or exploring our historic parish, we warmly welcome you.",
     "visit.title": "Find Us in Elamthottam",
     "visit.yt": "YouTube",
-    "pwa.install": "Install App"
+    "pwa.install": "Install App",
+    "nav.directory": "Directory",
+    "page.title.directory": "Parish Directory | St. Antony the Abbot Church, Elamthottam",
+    "dir.hero.title": "Parish Directory",
+    "dir.hero.sub": "Private directory of parish families (Wards 1–17) and consecrated religious — accessible only via OTP verification for registered mobile numbers.",
+    "dir.login.title": "Sign In with Mobile OTP",
+    "dir.login.sub": "Enter a mobile number already registered in the parish directory to receive a 6-digit verification code.",
+    "dir.label.phone": "Registered Mobile Number",
+    "dir.btn.sendOtp": "Send OTP",
+    "dir.label.otp": "6-Digit OTP Code",
+    "dir.btn.verifyOtp": "Verify & Open Directory",
+    "dir.btn.signout": "Sign Out"
   },
   "ml": {
     "asst.badge": "സഹവികാരി",
@@ -974,6 +985,17 @@
     "visit.sub": "ഞായറാഴ്ച വിശുദ്ധ കുർബാനയ്ക്കോ വ്യാഴാഴ്ച നൊവേനയ്ക്കോ ചരിത്രപ്രസിദ്ധമായ ദേവാലയം സന്ദർശിക്കാനോ എത്തുന്ന ഏവരെയും സ്നേഹപൂർവ്വം സ്വാഗതം ചെയ്യുന്നു.",
     "visit.title": "ഇളന്തോട്ടത്തേക്കുള്ള വഴി",
     "visit.yt": "യൂട്യൂബ്",
-    "pwa.install": "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക"
+    "pwa.install": "ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക",
+    "nav.directory": "ഡയറക്ടറി",
+    "page.title.directory": "ഇടവക ഡയറക്ടറി | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം",
+    "dir.hero.title": "ഇടവക ഡയറക്ടറി",
+    "dir.hero.sub": "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പറിലൂടെ OTP പരിശോധനയ്ക്ക് ശേഷം മാത്രം കാണാൻ കഴിയുന്ന ഇടവക കുടുംബങ്ങളുടെയും (വാർഡ് 1–17) സമർപ്പിതരുടെയും ഡയറക്ടറി.",
+    "dir.login.title": "മൊബൈൽ OTP വഴി സൈൻ ഇൻ ചെയ്യുക",
+    "dir.login.sub": "6-അക്ക സ്ഥിരീകരണ കോഡ് ലഭിക്കാൻ ഡയറക്ടറിയിൽ രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ നൽകുക.",
+    "dir.label.phone": "രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ",
+    "dir.btn.sendOtp": "OTP അയയ്ക്കുക",
+    "dir.label.otp": "6-അക്ക OTP കോഡ്",
+    "dir.btn.verifyOtp": "സ്ഥിരീകരിച്ച് ഡയറക്ടറി തുറക്കുക",
+    "dir.btn.signout": "സൈൻ ഔട്ട്"
   }
 }

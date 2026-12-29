@@ -602,4 +602,17 @@ window.ELAMTHOTTAM_I18N_ML = {
   'newsAdmin.preview.note': 'അപ്‌ലോഡ് ചെയ്യുന്ന ഫയലുകൾ Google Drive-ലെ “Elamthottam News Uploads” ഫോൾഡറിൽ സുരക്ഷിതമായി സൂക്ഷിച്ച് സന്ദർശകർക്ക് വായിക്കാൻ മാത്രം ലഭ്യമാക്കും.',
 
   'pwa.install': 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക',
+
+  /* Parish Directory (directory.html) */
+  'nav.directory': 'ഡയറക്ടറി',
+  'page.title.directory': 'ഇടവക ഡയറക്ടറി | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',
+  'dir.hero.title': 'ഇടവക ഡയറക്ടറി',
+  'dir.hero.sub': 'രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പറിലൂടെ OTP പരിശോധനയ്ക്ക് ശേഷം മാത്രം കാണാൻ കഴിയുന്ന ഇടവക കുടുംബങ്ങളുടെയും (വാർഡ് 1–17) സമർപ്പിതരുടെയും ഡയറക്ടറി.',
+  'dir.login.title': 'മൊബൈൽ OTP വഴി സൈൻ ഇൻ ചെയ്യുക',
+  'dir.login.sub': '6-അക്ക സ്ഥിരീകരണ കോഡ് ലഭിക്കാൻ ഡയറക്ടറിയിൽ രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ നൽകുക.',
+  'dir.label.phone': 'രജിസ്റ്റർ ചെയ്ത മൊബൈൽ നമ്പർ',
+  'dir.btn.sendOtp': 'OTP അയയ്ക്കുക',
+  'dir.label.otp': '6-അക്ക OTP കോഡ്',
+  'dir.btn.verifyOtp': 'സ്ഥിരീകരിച്ച് ഡയറക്ടറി തുറക്കുക',
+  'dir.btn.signout': 'സൈൻ ഔട്ട്',
 };

@@ -4523,3 +4523,433 @@ body.has-site-banner main {
 .pwa-toast--warn {
   border-color: rgba(251, 191, 36, 0.7);
 }
+
+/* ==========================================================================
+   Parish Directory & Access Cards (directory.html)
+   ========================================================================== */
+.members-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 1.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.members-card[hidden],
+.members-form[hidden],
+.members-dashboard[hidden],
+.members-admin-panel[hidden] {
+  display: none;
+}
+
+.members-card--centered {
+  max-width: 460px;
+  margin-inline: auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  align-items: center;
+}
+
+.members-icon {
+  font-size: 2.2rem;
+  color: var(--navy-900);
+}
+
+.members-icon--warn {
+  color: #b45309;
+}
+
+.members-muted {
+  color: var(--ink-500);
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+.members-full-btn {
+  width: 100%;
+  min-height: 46px;
+}
+
+.members-divider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-500);
+}
+
+.members-divider::before,
+.members-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-light);
+}
+
+.members-form {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.members-link-btn {
+  background: none;
+  border: 0;
+  color: var(--navy-900);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+  align-self: center;
+  padding: 0.25rem;
+}
+
+.members-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  justify-content: center;
+}
+
+.members-status {
+  min-height: 1.3rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--navy-900);
+}
+
+.members-status.is-success {
+  color: #166534;
+}
+
+.members-status.is-error {
+  color: #991b1b;
+}
+
+.members-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.4rem 1.75rem;
+  margin-bottom: 1.75rem;
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.members-bar h2 {
+  margin: 0.4rem 0 0.15rem;
+  font-size: 1.6rem;
+}
+
+.members-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.members-item {
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-md);
+  background: var(--bg-ivory);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.members-item h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--navy-900);
+}
+
+.members-item p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-700);
+  white-space: pre-wrap;
+}
+
+.members-item-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.members-del-btn {
+  align-self: flex-start;
+  border: 1px solid rgba(153, 27, 27, 0.28);
+  background: #fff;
+  color: #991b1b;
+  border-radius: 999px;
+  padding: 0.22rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.members-admin-panel {
+  margin-top: 2.25rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-light);
+}
+
+.members-admin-head {
+  margin-bottom: 1.25rem;
+}
+
+.members-admin-head h3 {
+  margin: 0.2rem 0 0;
+  font-size: 1.5rem;
+}
+
+.members-admin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.members-mini-list {
+  margin-top: 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+}
+
+.members-mini-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.4rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-ivory);
+}
+
+@media (max-width: 960px) {
+  .members-grid,
+  .members-admin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .members-card {
+    padding: 1.35rem;
+  }
+
+  .members-bar {
+    padding: 1.2rem;
+  }
+}
+
+/* ==========================================================================
+   OTP-Authenticated Parish Directory (directory.html)
+   ========================================================================== */
+.dir-phone-row {
+  display: grid;
+  grid-template-columns: 122px 1fr;
+  gap: 0.5rem;
+}
+
+.dir-recaptcha {
+  display: flex;
+  justify-content: center;
+  min-height: 20px;
+}
+
+.dir-otp-input {
+  text-align: center;
+  font-size: 1.4rem !important;
+  letter-spacing: 0.45em;
+  font-weight: 700;
+}
+
+.dir-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.dir-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.dir-toolbar .search-input-box {
+  flex: 1 1 280px;
+  max-width: 560px;
+}
+
+.dir-count {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--ink-500);
+}
+
+.dir-filters {
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.dir-ward-select {
+  padding: 0.56rem 0.9rem;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-white);
+  color: var(--navy-900);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.dir-card {
+  background: var(--bg-white);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.dir-card h3 {
+  margin: 0.15rem 0 0;
+  font-size: 1.08rem;
+  color: var(--navy-900);
+  line-height: 1.35;
+}
+
+.dir-house {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.dir-addr {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-500);
+  line-height: 1.45;
+}
+
+.dir-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #92400e;
+  background: #fef3c7;
+  padding: 0.25rem 0.55rem;
+  border-radius: var(--radius-sm);
+}
+
+.dir-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: auto;
+  padding-top: 0.55rem;
+}
+
+.dir-action-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.34rem 0.7rem;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+  background: var(--bg-ivory);
+  color: var(--navy-900);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.dir-action-pill--wa {
+  color: #166534;
+  border-color: rgba(22, 101, 52, 0.28);
+  background: rgba(22, 101, 52, 0.08);
+}
+
+.dir-admin-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--border-light);
+}
+
+.dir-edit-btn {
+  border: 1px solid rgba(14, 34, 61, 0.25);
+  background: #fff;
+  color: var(--navy-900);
+  border-radius: 999px;
+  padding: 0.22rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.composer-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+@media (max-width: 1024px) {
+  .dir-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .dir-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dir-phone-row {
+    grid-template-columns: 108px 1fr;
+  }
+
+  .dir-action-pill {
+    min-height: 42px;
+  }
+}
