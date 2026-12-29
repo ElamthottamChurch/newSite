@@ -50,6 +50,47 @@ rules_version = '2';
 //   - create, update: active admin only, validated schema
 //   - delete: active admin only
 //
+// ---------------------------------------------------------------
+// Phone-OTP Parish Directory (Firebase Phone Auth, E.164 numbers)
+// ---------------------------------------------------------------
+//
+// Collection: directoryAuth
+// Document ID: {e164Phone} (strict E.164 phone number, e.g. +917034863808)
+// Fields:
+//   - phone: string (required, E.164 regex ^\+[1-9][0-9]{6,14}$, must equal e164Phone, immutable via doc ID)
+//   - role: string (required, enum: 'admin' | 'member')
+//   - active: bool (required) - whether the phone number currently has directory access
+//   - name: string (optional, 0..120 chars)
+//   - ward: string (optional, 0..40 chars)
+//   - updatedAt: timestamp (optional)
+// Access:
+//   - get: verified phone user for their own doc only (short-circuited), or active directory admin for any doc
+//   - list: active directory admin only (prevents phone number enumeration)
+//   - create: active directory admin only, validated schema
+//   - update: active directory admin only, validated schema, cannot demote/deactivate own doc
+//   - delete: active directory admin only, cannot delete own doc (self-lockout guard)
+//   - Bootstrap note: create the initial admin (+917034863808) in Firebase Console under /directoryAuth/+917034863808.
+//
+// Collection: directoryEntries
+// Document ID: {entryId} (auto-generated ID or unique directory entry identifier)
+// Fields:
+//   - type: string (required, enum: 'family' | 'cooperating' | 'religious')
+//   - ward: string (optional, 0..20 chars, e.g. '1'..'17' or '')
+//   - serial: int (0..999999) OR string (0..10 chars) (optional)
+//   - name: string (required, 1..200 chars)
+//   - houseOrOrg: string (optional, 0..300 chars)
+//   - phone: string (optional, 0..60 chars, raw display or E.164)
+//   - phones: list of strings (optional, max 5 items, each string 0..60 chars)
+//   - email: string (optional, empty string or valid email, 0..150 chars)
+//   - address: string (optional, 0..500 chars)
+//   - notes: string (optional, 0..300 chars)
+//   - updatedAt: timestamp (optional)
+//   - updatedBy: string (optional, 0..40 chars)
+// Access:
+//   - read (get, list): active directory member only
+//   - create, update: active directory admin only, validated schema
+//   - delete: active directory admin only
+//
 // All other collections, documents, and subcollections are denied by default.
 //
 // ===============================================================
@@ -169,6 +210,74 @@ service cloud.firestore {
              url.matches('^https://[^\\s]+$');
     }
 
+    // Validate strict E.164 phone number format (e.g. +917034863808)
+    function isValidE164Phone(phone) {
+      return phone is string &&
+             phone.matches('^\\+[1-9][0-9]{6,14}$');
+    }
+
+    // Check if the caller is authenticated with a valid E.164 Phone Auth token
+    function hasVerifiedPhone() {
+      return request.auth != null &&
+             'phone_number' in request.auth.token &&
+             isValidE164Phone(request.auth.token.phone_number);
+    }
+
+    // Fetch the caller's directoryAuth document by verified E.164 phone number
+    function myDirectoryAuthDoc() {
+      return get(/databases/$(database)/documents/directoryAuth/$(request.auth.token.phone_number));
+    }
+
+    // Check if the caller has a verified phone number on directoryAuth marked active
+    function isActiveDirectoryMember() {
+      return hasVerifiedPhone() &&
+             exists(/databases/$(database)/documents/directoryAuth/$(request.auth.token.phone_number)) &&
+             myDirectoryAuthDoc().data.active == true;
+    }
+
+    // Check if the caller is an active directory admin
+    function isDirectoryAdmin() {
+      return isActiveDirectoryMember() &&
+             myDirectoryAuthDoc().data.role == 'admin';
+    }
+
+    // Validate optional timestamp field
+    function isValidOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    // Validate optional email field (allows omitted, empty string, or valid email <= maxLen)
+    function isValidOptionalEmail(data, field, maxLen) {
+      return !(field in data) ||
+             data[field] == '' ||
+             (isValidEmail(data[field]) && data[field].size() <= maxLen);
+    }
+
+    // Validate optional serial field (non-negative int up to 999999, or string <= 10 chars)
+    function isValidOptionalSerial(data) {
+      return !('serial' in data) ||
+             (data.serial is int && data.serial >= 0 && data.serial <= 999999) ||
+             (data.serial is string && data.serial.size() <= 10);
+    }
+
+    // Validate a single item in directoryEntries.phones
+    function isValidPhoneListItem(value) {
+      return value is string && value.size() <= 60;
+    }
+
+    // Validate optional phones list (max 5 string items, each <= 60 chars)
+    function isValidOptionalPhonesList(data) {
+      return !('phones' in data) || (
+        data.phones is list &&
+        data.phones.size() <= 5 &&
+        (data.phones.size() < 1 || isValidPhoneListItem(data.phones[0])) &&
+        (data.phones.size() < 2 || isValidPhoneListItem(data.phones[1])) &&
+        (data.phones.size() < 3 || isValidPhoneListItem(data.phones[2])) &&
+        (data.phones.size() < 4 || isValidPhoneListItem(data.phones[3])) &&
+        (data.phones.size() < 5 || isValidPhoneListItem(data.phones[4]))
+      );
+    }
+
     // ===============================================================
     // Domain Validators (Used in BOTH create and update)
     // ===============================================================
@@ -212,6 +321,46 @@ service cloud.firestore {
              isValidHttpsUrl(data.url) &&
              isValidAuthorUid(data.authorUid) &&
              data.createdAt is timestamp;
+    }
+
+    function isValidDirectoryAuth(data, e164Phone) {
+      let allowedKeys = ['phone', 'role', 'active', 'name', 'ward', 'updatedAt'];
+      let requiredKeys = ['phone', 'role', 'active'];
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+             hasRequiredFields(data, requiredKeys) &&
+             isValidE164Phone(e164Phone) &&
+             isValidE164Phone(data.phone) &&
+             data.phone == e164Phone &&
+             data.role is string &&
+             data.role in ['admin', 'member'] &&
+             data.active is bool &&
+             isValidOptionalString(data, 'name', 120) &&
+             isValidOptionalString(data, 'ward', 40) &&
+             isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidDirectoryEntry(data) {
+      let allowedKeys = [
+        'type', 'ward', 'serial', 'name', 'houseOrOrg',
+        'phone', 'phones', 'email', 'address', 'notes',
+        'updatedAt', 'updatedBy'
+      ];
+      let requiredKeys = ['type', 'name'];
+      return hasOnlyAllowedFields(data, allowedKeys) &&
+             hasRequiredFields(data, requiredKeys) &&
+             data.type is string &&
+             data.type in ['family', 'cooperating', 'religious'] &&
+             isValidOptionalString(data, 'ward', 20) &&
+             isValidOptionalSerial(data) &&
+             isValidString(data.name, 1, 200) &&
+             isValidOptionalString(data, 'houseOrOrg', 300) &&
+             isValidOptionalString(data, 'phone', 60) &&
+             isValidOptionalPhonesList(data) &&
+             isValidOptionalEmail(data, 'email', 150) &&
+             isValidOptionalString(data, 'address', 500) &&
+             isValidOptionalString(data, 'notes', 300) &&
+             isValidOptionalTimestamp(data, 'updatedAt') &&
+             isValidOptionalString(data, 'updatedBy', 40);
     }
 
     // ===============================================================
@@ -267,6 +416,54 @@ service cloud.firestore {
                        areImmutableFieldsUnchanged(['authorUid', 'createdAt']);
 
       allow delete: if isAdmin();
+    }
+
+    // ---------------------------------------------------------------
+    // Phone-OTP Parish Directory Collections
+    // ---------------------------------------------------------------
+
+    // Phone-OTP allowlist keyed by E.164 phone number (e.g. +917034863808)
+    // Initial admin (+917034863808) must be bootstrapped in Firebase Console.
+    match /directoryAuth/{e164Phone} {
+      // Verified phone owners may read only their own record (short-circuited
+      // before isDirectoryAdmin() to avoid extra document reads); active
+      // directory admins may fetch any record.
+      allow get: if hasVerifiedPhone() && (
+        request.auth.token.phone_number == e164Phone ||
+        isDirectoryAdmin()
+      );
+
+      // Only active directory admins may list/enumerate authorized phone numbers
+      allow list: if isDirectoryAdmin();
+
+      // Only active directory admins may create or update authorized phone records
+      allow create: if isDirectoryAdmin() &&
+                       isValidDirectoryAuth(request.resource.data, e164Phone);
+
+      // Prevent an admin from demoting or deactivating their own record
+      allow update: if isDirectoryAdmin() &&
+                       isValidDirectoryAuth(request.resource.data, e164Phone) &&
+                       (request.auth.token.phone_number != e164Phone ||
+                        (request.resource.data.role == 'admin' &&
+                         request.resource.data.active == true));
+
+      // Only active directory admins may delete records, and cannot delete their own doc
+      allow delete: if isDirectoryAdmin() &&
+                       request.auth.token.phone_number != e164Phone;
+    }
+
+    // Parish directory entries (Wards 1-17 families, cooperating families, consecrated religious)
+    // Readable only by active verified Phone-OTP directory members; managed by directory admins.
+    match /directoryEntries/{entryId} {
+      allow read: if isActiveDirectoryMember();
+
+      allow create: if isDirectoryAdmin() &&
+                       isValidDirectoryEntry(request.resource.data);
+
+      allow update: if isDirectoryAdmin() &&
+                       isValidDirectoryEntry(request.resource.data);
+
+      allow delete: if isDirectoryAdmin();
     }
 
     // Default deny everything else (including any unlisted collections and subcollections)

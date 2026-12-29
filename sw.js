@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'elamthottam-pwa-v3';
+var CACHE_VERSION = 'elamthottam-pwa-v4';
 var CORE_ASSETS = [
   './',
   './index.html',
@@ -81,7 +81,7 @@ self.addEventListener('fetch', function (event) {
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return;
 
   // Never intercept admin composer or Apps Script backend
-  if (/\/(news-admin|members)\.html$/i.test(url.pathname) || /\/(firebase-config|members)\.js$/i.test(url.pathname) || /script\.google\.com|firebase|googleapis\.com/i.test(url.hostname)) {
+  if (/\/(news-admin|members|directory)\.html$/i.test(url.pathname) || /\/(firebase-config|members|directory)\.js$/i.test(url.pathname) || /script\.google\.com|firebase|googleapis\.com/i.test(url.hostname)) {
     return;
   }
 

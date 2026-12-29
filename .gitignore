@@ -1,0 +1,6 @@
+# Local private data & seed files (NEVER commit real member phone numbers/addresses!)
+*.local.json
+*-seed*.json
+directory-seed*.json
+.env
+.env.*
