@@ -1,21 +1,26 @@
 /**
- * External Site Configuration Engine — St. Antony the Abbot Church, Elamthottam
+ * External Site Configuration & Content Engine — St. Antony the Abbot Church, Elamthottam
  *
- * Loads assets/data/site-config.json and optionally merges live overrides from:
- *   1. externalConfigUrl      (HTTPS JSON file, e.g., GitHub Gist / raw URL)
- *   2. externalConfigSheetUrl (Google Sheet gviz JSON with columns: key | en | ml)
+ * Reads:
+ *   1. assets/data/content.json      — ALL site writings (English & Malayalam)
+ *      (+ optional externalContentUrl for hosting all writings remotely as JSON)
+ *   2. assets/data/site-config.json  — Theme colors, banner, sections, contact, resources, stats, overrides
+ *      (+ optional externalConfigUrl or externalConfigSheetUrl for live Google Sheet edits)
  *
  * Safe by design:
  *   - Strictly validates CSS hex colors and URL schemes (blocks javascript:/data:).
- *   - Uses textContent / safe DOM nodes (never injects untrusted innerHTML).
- *   - Fails gracefully to static HTML + local site-config.json if offline.
+ *   - Uses textContent for all plain-text updates.
+ *   - Sanitizes any remote HTML override to an explicit tag allowlist with zero attributes.
+ *   - Falls back gracefully to static HTML + local i18n-ml.js when offline or via file://.
  */
 (function () {
   'use strict';
 
-  var CACHE_KEY = 'elamthottam_site_config_cache_v1';
+  var CACHE_KEY = 'elamthottam_site_config_cache_v2';
+  var CONTENT_CACHE_KEY = 'elamthottam_site_content_cache_v1';
   var BANNER_DISMISS_PREFIX = 'elamthottam_banner_dismissed_';
   var LOCAL_CONFIG_PATH = 'assets/data/site-config.json';
+  var LOCAL_CONTENT_PATH = 'assets/data/content.json';
 
   var THEME_VAR_MAP = {
     bgIvory: '--bg-ivory',
@@ -58,6 +63,8 @@
     bulletinShareUrl: 'https://drive.google.com/file/d/14UWaIhaO_zEywO86utezky40IxQ1mhi5/view'
   };
 
+  var SAFE_HTML_TAGS = { STRONG: true, EM: true, B: true, I: true, BR: true, SUP: true, SUB: true, SPAN: true };
+
   function isSafeColor(val) {
     return typeof val === 'string' && /^#[0-9a-f]{3,8}$/i.test(val.trim());
   }
@@ -89,9 +96,9 @@
     return document.documentElement.getAttribute('lang') === 'ml' ? 'ml' : 'en';
   }
 
-  function readCache(ttlMs) {
+  function readCache(key, ttlMs) {
     try {
-      var raw = window.sessionStorage.getItem(CACHE_KEY);
+      var raw = window.sessionStorage.getItem(key);
       if (!raw) return null;
       var parsed = JSON.parse(raw);
       if (!parsed || !parsed.ts || !parsed.data) return null;
@@ -102,9 +109,9 @@
     }
   }
 
-  function writeCache(data) {
+  function writeCache(key, data) {
     try {
-      window.sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+      window.sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data: data }));
     } catch {
       /* Ignore privacy-mode or quota errors */
     }
@@ -127,6 +134,40 @@
       }
     });
     return out;
+  }
+
+  /**
+   * Sanitize an HTML fragment to a tiny allowlist of inline formatting tags
+   * with all attributes stripped (prevents XSS from remote JSON/Sheet strings).
+   */
+  function sanitizeInlineHtml(raw) {
+    var template = document.createElement('template');
+    template.innerHTML = String(raw || '');
+
+    function cleanNode(node) {
+      var children = Array.prototype.slice.call(node.childNodes);
+      children.forEach(function (child) {
+        if (child.nodeType === 1) {
+          var tag = child.tagName;
+          if (!SAFE_HTML_TAGS[tag]) {
+            // Unwrap disallowed elements as plain text
+            var textNode = document.createTextNode(child.textContent || '');
+            node.replaceChild(textNode, child);
+            return;
+          }
+          // Strip every attribute
+          Array.prototype.slice.call(child.attributes).forEach(function (attr) {
+            child.removeAttribute(attr.name);
+          });
+          cleanNode(child);
+        } else if (child.nodeType === 8) {
+          node.removeChild(child);
+        }
+      });
+    }
+
+    cleanNode(template.content);
+    return template.innerHTML;
   }
 
   function parseGvizTable(rawText) {
@@ -202,7 +243,6 @@
       } else if (key.indexOf('i18n.ml.') === 0) {
         if (ml || en) patch.textOverrides.ml[key.slice(8)] = ml || en;
       } else {
-        // Treat any bare key as a data-i18n override for convenience
         if (en) patch.textOverrides.en[key] = en;
         if (ml) patch.textOverrides.ml[key] = ml;
       }
@@ -384,32 +424,73 @@
     if (stats.eparchyRank && String(stats.eparchyRank).trim()) cells[3].textContent = String(stats.eparchyRank).trim();
   }
 
-  function applyTextOverrides(overrides) {
-    if (!overrides || typeof overrides !== 'object') return;
-    window.ELAMTHOTTAM_CONFIG_OVERRIDES = {
-      en: overrides.en && typeof overrides.en === 'object' ? overrides.en : {},
-      ml: overrides.ml && typeof overrides.ml === 'object' ? overrides.ml : {}
-    };
+  function syncDictionariesAndApplyText() {
+    var content = window.ELAMTHOTTAM_CONTENT || { en: {}, ml: {} };
+    var config = window.ELAMTHOTTAM_SITE_CONFIG || {};
+    var overrides = config.textOverrides || { en: {}, ml: {} };
 
-    var mlDict = window.ELAMTHOTTAM_I18N_ML;
-    if (mlDict) {
-      Object.keys(window.ELAMTHOTTAM_CONFIG_OVERRIDES.ml).forEach(function (key) {
-        mlDict[key] = String(window.ELAMTHOTTAM_CONFIG_OVERRIDES.ml[key]);
+    var enMerged = Object.assign({}, content.en || {}, overrides.en || {});
+    var mlMerged = Object.assign({}, content.ml || {}, overrides.ml || {});
+
+    // Expose EN dictionary for site.js applyLang() on EN <-> ML switches
+    window.ELAMTHOTTAM_CONTENT_EN = enMerged;
+
+    // Update ML dictionary in-place so site.js (which holds reference) reads JSON values
+    if (window.ELAMTHOTTAM_I18N_ML) {
+      Object.keys(mlMerged).forEach(function (key) {
+        var val = String(mlMerged[key]);
+        // Sanitize HTML keys coming from remote/overrides to prevent XSS
+        window.ELAMTHOTTAM_I18N_ML[key] = /Html$/i.test(key) ? sanitizeInlineHtml(val) : val;
       });
     }
 
     var lang = getLang();
-    var activeMap = window.ELAMTHOTTAM_CONFIG_OVERRIDES[lang] || {};
+    var active = lang === 'ml' ? mlMerged : enMerged;
+
+    var titleKey = document.documentElement.getAttribute('data-page-title-key');
+    if (titleKey && active[titleKey]) {
+      document.title = String(active[titleKey]);
+    }
+
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var k = el.getAttribute('data-i18n');
-      if (Object.prototype.hasOwnProperty.call(activeMap, k)) {
-        el.textContent = String(activeMap[k]);
+      if (Object.prototype.hasOwnProperty.call(active, k)) {
+        el.textContent = String(active[k]);
       }
     });
+
+    document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-html');
+      if (Object.prototype.hasOwnProperty.call(active, k)) {
+        el.innerHTML = sanitizeInlineHtml(String(active[k]));
+      }
+    });
+
     document.querySelectorAll('[data-i18n-placeholder]').forEach(function (el) {
       var k = el.getAttribute('data-i18n-placeholder');
-      if (Object.prototype.hasOwnProperty.call(activeMap, k)) {
-        el.setAttribute('placeholder', String(activeMap[k]));
+      if (Object.prototype.hasOwnProperty.call(active, k)) {
+        el.setAttribute('placeholder', String(active[k]));
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-video-title]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-video-title');
+      if (Object.prototype.hasOwnProperty.call(active, k)) {
+        el.setAttribute('data-video-title', String(active[k]));
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-gallery-title]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-gallery-title');
+      if (Object.prototype.hasOwnProperty.call(active, k)) {
+        el.setAttribute('data-gallery-title', String(active[k]));
+      }
+    });
+
+    document.querySelectorAll('[data-i18n-gallery-caption]').forEach(function (el) {
+      var k = el.getAttribute('data-i18n-gallery-caption');
+      if (Object.prototype.hasOwnProperty.call(active, k)) {
+        el.setAttribute('data-gallery-caption', String(active[k]));
       }
     });
   }
@@ -423,7 +504,7 @@
     applyContact(config.contact);
     applyResources(config.resources);
     applyStats(config.stats);
-    applyTextOverrides(config.textOverrides);
+    syncDictionariesAndApplyText();
     document.dispatchEvent(new CustomEvent('site-config:applied', { detail: config }));
   }
 
@@ -435,10 +516,49 @@
     });
   }
 
+  function loadContentJson(cacheMinutes) {
+    return fetch(LOCAL_CONTENT_PATH)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (localContent) {
+        if (!localContent) return;
+        window.ELAMTHOTTAM_CONTENT = localContent;
+        syncDictionariesAndApplyText();
+        document.dispatchEvent(new CustomEvent('site-content:loaded', { detail: localContent }));
+
+        var extContentUrl = typeof localContent.externalContentUrl === 'string' ? localContent.externalContentUrl.trim() : '';
+        if (!/^https:\/\//i.test(extContentUrl)) return;
+
+        var ttlMs = Math.max(Number(cacheMinutes) || 5, 1) * 60 * 1000;
+        var cached = readCache(CONTENT_CACHE_KEY, ttlMs);
+        if (cached) {
+          window.ELAMTHOTTAM_CONTENT = deepMerge(localContent, cached);
+          syncDictionariesAndApplyText();
+          return;
+        }
+
+        return fetchWithTimeout(extContentUrl, 4500)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (remoteContent) {
+            if (!remoteContent || typeof remoteContent !== 'object') return;
+            writeCache(CONTENT_CACHE_KEY, remoteContent);
+            window.ELAMTHOTTAM_CONTENT = deepMerge(localContent, remoteContent);
+            syncDictionariesAndApplyText();
+          })
+          .catch(function () {
+            /* Keep local content.json gracefully if remote URL is unreachable */
+          });
+      })
+      .catch(function () {
+        /* Keep static HTML + i18n-ml.js fallback when offline or via file:// */
+      });
+  }
+
   function initSiteConfig() {
     fetch(LOCAL_CONFIG_PATH)
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (localCfg) {
+        var cacheMins = (localCfg && localCfg.cacheMinutes) || 5;
+        loadContentJson(cacheMins);
         if (!localCfg) return;
         applyFullConfig(localCfg);
 
@@ -446,8 +566,8 @@
         var extSheetUrl = typeof localCfg.externalConfigSheetUrl === 'string' ? localCfg.externalConfigSheetUrl.trim() : '';
         if (!/^https:\/\//i.test(extJsonUrl) && !/^https:\/\//i.test(extSheetUrl)) return;
 
-        var ttlMs = Math.max(Number(localCfg.cacheMinutes) || 5, 1) * 60 * 1000;
-        var cached = readCache(ttlMs);
+        var ttlMs = Math.max(Number(cacheMins), 1) * 60 * 1000;
+        var cached = readCache(CACHE_KEY, ttlMs);
         if (cached) {
           applyFullConfig(deepMerge(localCfg, cached));
           return;
@@ -465,7 +585,7 @@
         remotePromise
           .then(function (remotePatch) {
             if (!remotePatch) return;
-            writeCache(remotePatch);
+            writeCache(CACHE_KEY, remotePatch);
             applyFullConfig(deepMerge(localCfg, remotePatch));
           })
           .catch(function () {
@@ -473,16 +593,16 @@
           });
       })
       .catch(function () {
-        /* Keep static HTML fallback when offline or opened via file:// */
+        loadContentJson(5);
       });
 
-    // Re-apply banner & language-specific overrides on EN/ML toggle
+    // Re-apply banner & JSON text on EN/ML toggle
     document.addEventListener('click', function (e) {
       var btn = e.target && e.target.closest ? e.target.closest('[data-lang-toggle]') : null;
-      if (!btn || !window.ELAMTHOTTAM_SITE_CONFIG) return;
+      if (!btn) return;
       setTimeout(function () {
-        applyBanner(window.ELAMTHOTTAM_SITE_CONFIG.banner);
-        applyTextOverrides(window.ELAMTHOTTAM_SITE_CONFIG.textOverrides);
+        if (window.ELAMTHOTTAM_SITE_CONFIG) applyBanner(window.ELAMTHOTTAM_SITE_CONFIG.banner);
+        syncDictionariesAndApplyText();
       }, 0);
     });
   }

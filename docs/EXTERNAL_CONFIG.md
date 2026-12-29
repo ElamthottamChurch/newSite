@@ -1,8 +1,16 @@
 # External Site Customization Guide
 
-Customize **colors, top announcement banner, section visibility, contact & social links, resources, stats, and any English/Malayalam text across all 6 pages** without editing HTML, CSS, or JavaScript.
+Every piece of text, configuration, and theme setting on the website is stored in **two clean JSON files** under `assets/data/`:
 
-All defaults live in [`assets/data/site-config.json`](../assets/data/site-config.json).
+1. **[`assets/data/content.json`](../assets/data/content.json)** — **All site writings** (`465` English + `468` Malayalam keys): every heading, paragraph, Qurbana timing, priest bio, feast date, button label, placeholder, gallery caption, and page title across all 6 pages.
+   - To edit **any wording** on the entire site, edit `en.<key>` or `ml.<key>` directly in `content.json`.
+   - To host **all writings externally**, upload a copy of `content.json` anywhere over HTTPS (e.g., GitHub Gist / raw repo URL) and paste its URL into `externalContentUrl`.
+   - To regenerate `content.json` after adding new `data-i18n` tags to HTML:
+     ```bash
+     node .github/scripts/extract-content-json.js
+     ```
+2. **[`assets/data/site-config.json`](../assets/data/site-config.json)** — **Theme colors, top announcement banner, section visibility, contact & social links, resources, stats, and optional overrides**.
+   - Static HTML and `assets/js/i18n-ml.js` stay in place purely as instant SEO / offline / `file://` fallbacks.
 
 ---
 
@@ -33,7 +41,8 @@ Edit values right from your phone or browser — changes appear live on the webs
 4. Paste it into `externalConfigSheetUrl` in `assets/data/site-config.json` (and commit once).
 
 ### Option B — Live External JSON URL
-Host a JSON file matching `assets/data/site-config.json` (e.g., on a public GitHub Gist or another repo) and set `externalConfigUrl` to its `https://` raw URL.
+- Host a `site-config.json` externally and set `externalConfigUrl` in `assets/data/site-config.json`.
+- Host a full `content.json` externally and set `externalContentUrl` in `assets/data/content.json`.
 
 ### Option C — Automated Daily Sync into GitHub Pages (Fastest)
 Add one of these **GitHub Repository Variables** under **Settings → Secrets and variables → Actions → Variables**:
@@ -44,7 +53,7 @@ Add one of these **GitHub Repository Variables** under **Settings → Secrets an
 
 ---
 
-## Supported Keys Reference
+## Supported Keys Reference (`site-config.json` & Google Sheet)
 
 | Key Prefix | Example | Effect |
 | --- | --- | --- |
@@ -54,6 +63,6 @@ Add one of these **GitHub Repository Variables** under **Settings → Secrets an
 | `contact.*` | `contact.phone`, `contact.email`, `contact.facebookUrl`, `contact.youtubeUrl` | Updates matching phone, email, and social links across all pages. |
 | `resources.*` | `resources.novenaVideoUrl`, `resources.bulletinDownloadUrl`, `resources.bulletinShareUrl` | Updates Novena & Bava Spandhanam links site-wide. |
 | `stats.*` | `stats.year`, `stats.families`, `stats.wards`, `stats.eparchyRank` | Updates the 4-cell Parish Milestones strip. |
-| `<any data-i18n key>` | `hero.title`, `vicar.name`, `asst.name`, `timings.sun.row1`, `feast.1.title`, etc. | Overrides **any** English (`en`) or Malayalam (`ml`) text across all 6 HTML pages! |
+| `<any key from content.json>` | `hero.title`, `vicar.name`, `asst.name`, `feast.1.title`, etc. | Overrides **any** English (`en`) or Malayalam (`ml`) text across all 6 HTML pages! |
 
-> **Security:** Every color must be a valid hex value (`#rrggbb`). Every URL must use `https://`, `http://`, `mailto:`, `tel:`, `#`, or a relative `.html` path — `javascript:` and `data:` URLs are blocked automatically. All text overrides are rendered safely via `textContent` (no raw HTML injection).
+> **Security:** Every color must be a valid hex value (`#rrggbb`). Every URL must use `https://`, `http://`, `mailto:`, `tel:`, `#`, or a relative `.html` path — `javascript:` and `data:` URLs are blocked automatically. Plain-text overrides use `textContent`, and rich `*Html` entries are sanitized to an explicit inline formatting tag allowlist with zero attributes.

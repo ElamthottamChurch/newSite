@@ -83,6 +83,28 @@ function validateConfig(cfg) {
   return errors;
 }
 
+function validateContent(content) {
+  const errors = [];
+  if (!content || typeof content !== 'object' || Array.isArray(content)) {
+    return ['content.json must be a JSON object.'];
+  }
+  if (content.externalContentUrl && !/^https:\/\//i.test(String(content.externalContentUrl).trim())) {
+    errors.push('content.json externalContentUrl must be empty or a valid https:// URL.');
+  }
+  for (const lang of ['en', 'ml']) {
+    if (!content[lang] || typeof content[lang] !== 'object' || Array.isArray(content[lang])) {
+      errors.push(`content.json missing '${lang}' object.`);
+      continue;
+    }
+    for (const [k, v] of Object.entries(content[lang])) {
+      if (typeof v !== 'string') {
+        errors.push(`content.json ${lang}.${k} must be a string.`);
+      }
+    }
+  }
+  return errors;
+}
+
 function main() {
   const cfgPath = path.resolve(process.cwd(), 'assets/data/site-config.json');
   if (!fs.existsSync(cfgPath)) {
@@ -91,6 +113,18 @@ function main() {
   }
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
   const errors = validateConfig(cfg);
+
+  const contentPath = path.resolve(process.cwd(), 'assets/data/content.json');
+  if (!fs.existsSync(contentPath)) {
+    errors.push('Missing assets/data/content.json');
+  } else {
+    const content = JSON.parse(fs.readFileSync(contentPath, 'utf8'));
+    errors.push(...validateContent(content));
+    if (!errors.length) {
+      console.log(`content.json OK (${Object.keys(content.en).length} EN / ${Object.keys(content.ml).length} ML keys).`);
+    }
+  }
+
   if (errors.length) {
     errors.forEach((e) => console.error('ERROR:', e));
     process.exit(1);
@@ -102,4 +136,4 @@ if (require.main === module) {
   main();
 }
 
-module.exports = { validateConfig };
+module.exports = { validateConfig, validateContent };
