@@ -32,6 +32,14 @@
     }
   }
 
+  function safeStorageRemove(storeName, key) {
+    try {
+      window[storeName].removeItem(key);
+    } catch {
+      /* Ignore privacy-mode errors */
+    }
+  }
+
   function padDay(n) {
     return String(n).padStart(2, '0');
   }
@@ -1544,6 +1552,557 @@
     observer.observe(strip);
   }
 
+
+  function formatFileSize(bytes) {
+    if (!bytes || bytes < 1024) return (bytes || 0) + ' B';
+    if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(String(reader.result || ''));
+      reader.onerror = () => reject(new Error('Could not read file.'));
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function compressImageForUpload(file) {
+    // Keep GIFs intact (preserve animation)
+    if (file.type === 'image/gif') {
+      return fileToDataUrl(file).then((dataUrl) => ({
+        name: file.name,
+        mimeType: file.type,
+        dataBase64: dataUrl,
+        size: file.size,
+        originalSize: file.size
+      }));
+    }
+
+    return new Promise((resolve, reject) => {
+      const objUrl = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        URL.revokeObjectURL(objUrl);
+        const maxSide = 1600;
+        let { width, height } = img;
+        const needsResize = width > maxSide || height > maxSide;
+        const needsCompress = file.size > 700 * 1024;
+
+        if (!needsResize && !needsCompress) {
+          fileToDataUrl(file).then((dataUrl) =>
+            resolve({
+              name: file.name,
+              mimeType: file.type,
+              dataBase64: dataUrl,
+              size: file.size,
+              originalSize: file.size
+            })
+          ).catch(reject);
+          return;
+        }
+
+        if (needsResize) {
+          const scale = Math.min(maxSide / width, maxSide / height);
+          width = Math.max(1, Math.round(width * scale));
+          height = Math.max(1, Math.round(height * scale));
+        }
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, width, height);
+
+        const outMime = file.type === 'image/png' && file.size < 1.2 * 1024 * 1024 ? 'image/png' : 'image/jpeg';
+        const dataUrl = canvas.toDataURL(outMime, 0.85);
+        const base64Body = dataUrl.split(',')[1] || '';
+        const estSize = Math.floor((base64Body.length * 3) / 4);
+        const safeName = file.name.replace(/\.[a-zA-Z0-9]+$/, '') + (outMime === 'image/png' ? '.png' : '.jpg');
+
+        if (estSize >= file.size && !needsResize) {
+          fileToDataUrl(file).then((origUrl) =>
+            resolve({
+              name: file.name,
+              mimeType: file.type,
+              dataBase64: origUrl,
+              size: file.size,
+              originalSize: file.size
+            })
+          ).catch(reject);
+          return;
+        }
+
+        resolve({
+          name: safeName,
+          mimeType: outMime,
+          dataBase64: dataUrl,
+          size: estSize,
+          originalSize: file.size
+        });
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(objUrl);
+        reject(new Error('Could not decode selected image.'));
+      };
+      img.src = objUrl;
+    });
+  }
+
+  function initNewsComposer() {
+    const form = document.getElementById('news-composer-form');
+    const previewSlot = document.getElementById('composer-preview-slot');
+    if (!form || !previewSlot) return;
+
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+    const MAX_DOC_BYTES = 10 * 1024 * 1024;
+    const ALLOWED_IMAGES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+    const titleEnEl = document.getElementById('na-title-en');
+    const summaryEnEl = document.getElementById('na-summary-en');
+    const categoryEl = document.getElementById('na-category');
+    const dateEl = document.getElementById('na-date');
+    const imageUrlEl = document.getElementById('na-image');
+    const linkUrlEl = document.getElementById('na-link');
+    const pinnedEl = document.getElementById('na-pinned');
+    const titleMlEl = document.getElementById('na-title-ml');
+    const summaryMlEl = document.getElementById('na-summary-ml');
+    const scriptUrlEl = document.getElementById('na-script-url');
+    const scriptSecretEl = document.getElementById('na-script-secret');
+    const settingsDetails = document.getElementById('na-settings-details');
+
+    const imageDropzone = document.getElementById('na-image-dropzone');
+    const imageInput = document.getElementById('na-image-file');
+    const imagePrompt = document.getElementById('na-image-prompt');
+    const imageSelected = document.getElementById('na-image-selected');
+    const imageThumb = document.getElementById('na-image-thumb');
+    const imageNameEl = document.getElementById('na-image-name');
+    const imageSizeEl = document.getElementById('na-image-size');
+    const imageRemoveBtn = document.getElementById('na-image-remove');
+
+    const docDropzone = document.getElementById('na-doc-dropzone');
+    const docInput = document.getElementById('na-doc-file');
+    const docPrompt = document.getElementById('na-doc-prompt');
+    const docSelected = document.getElementById('na-doc-selected');
+    const docNameEl = document.getElementById('na-doc-name');
+    const docSizeEl = document.getElementById('na-doc-size');
+    const docRemoveBtn = document.getElementById('na-doc-remove');
+
+    const copyHeadersBtn = document.getElementById('copy-sheet-headers');
+    const copyRowBtn = document.getElementById('btn-copy-row');
+    const clearComposerBtn = document.getElementById('btn-clear-composer');
+    const sendSheetBtn = document.getElementById('btn-send-sheet');
+    const statusEl = document.getElementById('composer-status');
+
+    const HEADER_COLS = ['titleEn', 'summaryEn', 'category', 'date', 'image', 'link', 'pinned', 'titleMl', 'summaryMl'];
+    const CAT_LABELS = {
+      liturgy: { en: 'Liturgy & Devotions', ml: '\u0d06\u0d30\u0d3e\u0d27\u0d28\u0d2f\u0d41\u0d02 \u0d28\u0d4a\u0d35\u0d47\u0d28\u0d2f\u0d41\u0d02' },
+      feasts: { en: 'Feasts & Devotions', ml: '\u0d24\u0d3f\u0d30\u0d41\u0d28\u0d3e\u0d33\u0d41\u0d15\u0d33\u0d41\u0d02 \u0d2d\u0d15\u0d4d\u0d24\u0d3f\u0d2f\u0d41\u0d02' },
+      media: { en: 'Parish Media', ml: '\u0d07\u0d1f\u0d35\u0d15 \u0d2e\u0d40\u0d21\u0d3f\u0d2f' }
+    };
+
+    let selectedImageFile = null; // { name, mimeType, dataBase64, size, originalSize }
+    let selectedImagePreviewUrl = '';
+    let selectedDocFile = null;   // { name, mimeType, dataBase64, size }
+
+    if (dateEl && !dateEl.value) {
+      dateEl.value = new Date().toISOString().slice(0, 10);
+    }
+
+    if (scriptUrlEl) {
+      scriptUrlEl.value = safeStorageGet('localStorage', 'elamthottam_news_script_url') || '';
+      if (scriptUrlEl.value && settingsDetails) settingsDetails.removeAttribute('open');
+      scriptUrlEl.addEventListener('input', () => {
+        safeStorageSet('localStorage', 'elamthottam_news_script_url', scriptUrlEl.value.trim());
+      });
+    }
+
+    if (scriptSecretEl) {
+      safeStorageRemove('localStorage', 'elamthottam_news_script_secret');
+      scriptSecretEl.value = safeStorageGet('sessionStorage', 'elamthottam_news_script_secret') || '';
+      scriptSecretEl.addEventListener('input', () => {
+        if (scriptSecretEl.value) {
+          safeStorageSet('sessionStorage', 'elamthottam_news_script_secret', scriptSecretEl.value);
+        } else {
+          safeStorageRemove('sessionStorage', 'elamthottam_news_script_secret');
+        }
+      });
+    }
+
+    function showStatus(msg, type) {
+      if (!statusEl) return;
+      statusEl.textContent = msg;
+      statusEl.classList.remove('is-success', 'is-error');
+      if (type) statusEl.classList.add(type === 'error' ? 'is-error' : 'is-success');
+    }
+
+    function clearSelectedImage() {
+      selectedImageFile = null;
+      if (selectedImagePreviewUrl) {
+        URL.revokeObjectURL(selectedImagePreviewUrl);
+        selectedImagePreviewUrl = '';
+      }
+      if (imageInput) imageInput.value = '';
+      if (imageDropzone) imageDropzone.classList.remove('has-file');
+      if (imagePrompt) imagePrompt.hidden = false;
+      if (imageSelected) imageSelected.hidden = true;
+      if (imageThumb) imageThumb.removeAttribute('src');
+      renderComposerPreview();
+    }
+
+    function clearSelectedDoc() {
+      selectedDocFile = null;
+      if (docInput) docInput.value = '';
+      if (docDropzone) docDropzone.classList.remove('has-file');
+      if (docPrompt) docPrompt.hidden = false;
+      if (docSelected) docSelected.hidden = true;
+      renderComposerPreview();
+    }
+
+    async function handleImagePicked(file) {
+      if (!file) return;
+      if (!ALLOWED_IMAGES.includes(file.type)) {
+        showStatus('Please choose a JPG, PNG, WebP, or GIF image.', 'error');
+        if (imageInput) imageInput.value = '';
+        return;
+      }
+      showStatus('Optimizing photo for fast loading...', '');
+      try {
+        const processed = await compressImageForUpload(file);
+        if (processed.size > MAX_IMAGE_BYTES) {
+          showStatus('Image is still over 5 MB after optimization. Please choose a smaller image.', 'error');
+          if (imageInput) imageInput.value = '';
+          return;
+        }
+        if (selectedImagePreviewUrl) URL.revokeObjectURL(selectedImagePreviewUrl);
+        selectedImageFile = processed;
+        selectedImagePreviewUrl = URL.createObjectURL(file);
+
+        if (imageThumb) imageThumb.src = selectedImagePreviewUrl;
+        if (imageNameEl) imageNameEl.textContent = processed.name;
+        if (imageSizeEl) {
+          imageSizeEl.textContent =
+            processed.size < processed.originalSize
+              ? formatFileSize(processed.originalSize) + ' \u2192 ' + formatFileSize(processed.size) + ' (optimized)'
+              : formatFileSize(processed.size);
+        }
+        if (imagePrompt) imagePrompt.hidden = true;
+        if (imageSelected) imageSelected.hidden = false;
+        if (imageDropzone) imageDropzone.classList.add('has-file');
+        showStatus('Photo ready to upload.', 'success');
+        renderComposerPreview();
+      } catch (err) {
+        showStatus(err && err.message ? err.message : 'Failed to process image.', 'error');
+      }
+    }
+
+    async function handleDocPicked(file) {
+      if (!file) return;
+      const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+      if (!isPdf) {
+        showStatus('Please choose a PDF document (.pdf).', 'error');
+        if (docInput) docInput.value = '';
+        return;
+      }
+      if (file.size > MAX_DOC_BYTES) {
+        showStatus('PDF exceeds 10 MB direct upload limit. Compress it or paste a Google Drive link under "External URLs".', 'error');
+        if (docInput) docInput.value = '';
+        return;
+      }
+      try {
+        const dataUrl = await fileToDataUrl(file);
+        selectedDocFile = {
+          name: file.name,
+          mimeType: 'application/pdf',
+          dataBase64: dataUrl,
+          size: file.size
+        };
+        if (docNameEl) docNameEl.textContent = file.name;
+        if (docSizeEl) docSizeEl.textContent = formatFileSize(file.size) + ' \u2022 PDF';
+        if (docPrompt) docPrompt.hidden = true;
+        if (docSelected) docSelected.hidden = false;
+        if (docDropzone) docDropzone.classList.add('has-file');
+        showStatus('PDF attached and ready to upload.', 'success');
+        renderComposerPreview();
+      } catch (err) {
+        showStatus(err && err.message ? err.message : 'Failed to read PDF file.', 'error');
+      }
+    }
+
+    function wireDropzone(zone, input, onFile) {
+      if (!zone || !input) return;
+      input.addEventListener('change', () => {
+        if (input.files && input.files[0]) onFile(input.files[0]);
+      });
+      ['dragenter', 'dragover'].forEach((evt) => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.add('is-dragover');
+        });
+      });
+      ['dragleave', 'drop'].forEach((evt) => {
+        zone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          zone.classList.remove('is-dragover');
+        });
+      });
+      zone.addEventListener('drop', (e) => {
+        const dropped = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (dropped) onFile(dropped);
+      });
+    }
+
+    wireDropzone(imageDropzone, imageInput, handleImagePicked);
+    wireDropzone(docDropzone, docInput, handleDocPicked);
+    if (imageRemoveBtn) imageRemoveBtn.addEventListener('click', clearSelectedImage);
+    if (docRemoveBtn) docRemoveBtn.addEventListener('click', clearSelectedDoc);
+
+    function readDraft() {
+      const cat = (categoryEl && categoryEl.value) || 'liturgy';
+      const rawDate = String((dateEl && dateEl.value) || '').trim();
+      const rawImage = String((imageUrlEl && imageUrlEl.value) || '').trim();
+      return {
+        titleEn: String((titleEnEl && titleEnEl.value) || '').trim(),
+        summaryEn: String((summaryEnEl && summaryEnEl.value) || '').trim(),
+        category: cat,
+        date: rawDate,
+        image: normalizeNewsImageUrl(rawImage),
+        link: String((linkUrlEl && linkUrlEl.value) || '').trim(),
+        pinned: Boolean(pinnedEl && pinnedEl.checked),
+        titleMl: String((titleMlEl && titleMlEl.value) || '').trim(),
+        summaryMl: String((summaryMlEl && summaryMlEl.value) || '').trim()
+      };
+    }
+
+    function renderComposerPreview() {
+      const lang = getLang();
+      const isMl = lang === 'ml';
+      const d = readDraft();
+      const hasIsoDate = /^\d{4}-\d{2}-\d{2}$/.test(d.date);
+      const previewItem = {
+        categoryKey: d.category,
+        category: CAT_LABELS[d.category] || CAT_LABELS.liturgy,
+        pinned: d.pinned,
+        date: hasIsoDate ? d.date : null,
+        dateLabel: hasIsoDate ? null : { en: d.date || 'Today', ml: d.date || '\u0d07\u0d28\u0d4d\u0d28\u0d4d' },
+        image: selectedImagePreviewUrl ? '' : d.image,
+        title: {
+          en: d.titleEn || 'Sample Announcement Title',
+          ml: d.titleMl || d.titleEn || '\u0d05\u0d31\u0d3f\u0d2f\u0d3f\u0d2a\u0d4d\u0d2a\u0d3f\u0d28\u0d4d\u0d31\u0d46 \u0d24\u0d32\u0d15\u0d4d\u0d15\u0d46\u0d1f\u0d4d\u0d1f\u0d4d \u0d07\u0d35\u0d3f\u0d1f\u0d46 \u0d15\u0d3e\u0d23\u0d3e\u0d02'
+        },
+        summary: {
+          en: d.summaryEn || 'Fill in the details and upload a photo or PDF on the left to preview how your announcement will appear on the parish website.',
+          ml: d.summaryMl || d.summaryEn || '\u0d07\u0d1f\u0d24\u0d41\u0d35\u0d36\u0d24\u0d4d\u0d24\u0d4d \u0d35\u0d3f\u0d35\u0d30\u0d19\u0d4d\u0d19\u0d7e \u0d28\u0d7d\u0d15\u0d3f \u0d2b\u0d4b\u0d1f\u0d4d\u0d1f\u0d4b/PDF \u0d05\u0d2a\u0d4d\u200c\u0d32\u0d4b\u0d21\u0d4d \u0d1a\u0d46\u0d2f\u0d4d\u0d2f\u0d41\u0d2e\u0d4d\u0d2a\u0d4b\u0d7e \u0d15\u0d3e\u0d7c\u0d21\u0d4d \u0d07\u0d35\u0d3f\u0d1f\u0d46 \u0d24\u0d24\u0d4d\u0d38\u0d2e\u0d2f\u0d02 \u0d15\u0d3e\u0d23\u0d3e\u0d02.'
+        },
+        link: selectedDocFile ? '#preview-pdf' : d.link,
+        linkLabel: selectedDocFile
+          ? { en: 'Open PDF (' + formatFileSize(selectedDocFile.size) + ')', ml: 'PDF \u0d24\u0d41\u0d31\u0d15\u0d4d\u0d15\u0d41\u0d15 (' + formatFileSize(selectedDocFile.size) + ')' }
+          : { en: 'Read More', ml: '\u0d15\u0d42\u0d1f\u0d41\u0d24\u0d7d \u0d35\u0d3e\u0d2f\u0d3f\u0d15\u0d4d\u0d15\u0d41\u0d15' }
+      };
+
+      const card = buildNewsCardElement(previewItem, lang, isMl);
+      if (selectedImagePreviewUrl) {
+        const layout = card.querySelector('.news-card-layout');
+        if (layout) {
+          const wrap = document.createElement('div');
+          wrap.className = 'news-card-media';
+          const bg = document.createElement('img');
+          bg.className = 'news-media-bg';
+          bg.src = selectedImagePreviewUrl;
+          bg.alt = '';
+          bg.setAttribute('aria-hidden', 'true');
+          const trigger = document.createElement('div');
+          trigger.className = 'news-media-trigger';
+          const fg = document.createElement('img');
+          fg.className = 'news-media-fg';
+          fg.src = selectedImagePreviewUrl;
+          fg.alt = d.titleEn || 'Selected announcement photo';
+          trigger.appendChild(fg);
+          wrap.appendChild(bg);
+          wrap.appendChild(trigger);
+          layout.insertBefore(wrap, layout.firstChild);
+        }
+      }
+
+      previewSlot.textContent = '';
+      previewSlot.appendChild(card);
+    }
+
+    function cleanCell(v) {
+      return String(v || '').replace(/[\t\r\n]+/g, ' ').trim();
+    }
+
+    function copyText(text, successMsg) {
+      const fallback = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          ta.remove();
+          showStatus(ok ? successMsg : 'Copy blocked by browser.', ok ? 'success' : 'error');
+        } catch {
+          showStatus('Copy blocked by browser.', 'error');
+        }
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showStatus(successMsg, 'success'), fallback);
+      } else {
+        fallback();
+      }
+    }
+
+    form.querySelectorAll('input:not([type="file"]), textarea, select').forEach((el) => {
+      el.addEventListener('input', renderComposerPreview);
+      el.addEventListener('change', renderComposerPreview);
+    });
+
+    if (copyHeadersBtn) {
+      copyHeadersBtn.addEventListener('click', () => {
+        copyText(HEADER_COLS.join('\t'), 'Sheet headers copied! Paste into Row 1.');
+      });
+    }
+
+    if (copyRowBtn) {
+      copyRowBtn.addEventListener('click', () => {
+        const d = readDraft();
+        if (!d.titleEn || !d.summaryEn) {
+          showStatus('Please enter Title (English) and Summary (English) first.', 'error');
+          return;
+        }
+        const row = [
+          d.titleEn,
+          d.summaryEn,
+          d.category,
+          d.date,
+          d.image,
+          d.link,
+          d.pinned ? 'true' : 'false',
+          d.titleMl,
+          d.summaryMl
+        ].map(cleanCell);
+        const note = selectedImageFile || selectedDocFile
+          ? 'Row copied (text only — use "Upload & Publish" to upload attached files to Drive).'
+          : 'Row copied! Paste into Google Sheet Row 2.';
+        copyText(row.join('\t'), note);
+      });
+    }
+
+    if (clearComposerBtn) {
+      clearComposerBtn.addEventListener('click', () => {
+        form.reset();
+        if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
+        if (scriptUrlEl) scriptUrlEl.value = safeStorageGet('localStorage', 'elamthottam_news_script_url') || '';
+        if (scriptSecretEl) scriptSecretEl.value = safeStorageGet('sessionStorage', 'elamthottam_news_script_secret') || '';
+        clearSelectedImage();
+        clearSelectedDoc();
+        showStatus('Form cleared.', '');
+      });
+    }
+
+    if (sendSheetBtn) {
+      sendSheetBtn.addEventListener('click', async () => {
+        const d = readDraft();
+        if (!d.titleEn || !d.summaryEn) {
+          showStatus('Please enter Title (English) and Summary (English) first.', 'error');
+          return;
+        }
+
+        const scriptUrl = String((scriptUrlEl && scriptUrlEl.value) || '').trim();
+        const secret = String((scriptSecretEl && scriptSecretEl.value) || '');
+        if (!/^https:\/\/script\.google\.com\/macros\/s\//i.test(scriptUrl)) {
+          if (settingsDetails) settingsDetails.open = true;
+          showStatus('Enter a valid Google Apps Script Web App URL under Direct Publish Settings.', 'error');
+          if (scriptUrlEl) scriptUrlEl.focus();
+          return;
+        }
+        if (!secret) {
+          if (settingsDetails) settingsDetails.open = true;
+          showStatus('Enter the admin passcode (NEWS_ADMIN_SECRET) under Direct Publish Settings.', 'error');
+          if (scriptSecretEl) scriptSecretEl.focus();
+          return;
+        }
+
+        const payload = {
+          titleEn: d.titleEn,
+          summaryEn: d.summaryEn,
+          category: d.category,
+          date: d.date,
+          image: d.image,
+          link: d.link,
+          pinned: d.pinned,
+          titleMl: d.titleMl,
+          summaryMl: d.summaryMl,
+          secret
+        };
+
+        if (selectedImageFile) {
+          payload.imageFile = {
+            name: selectedImageFile.name,
+            mimeType: selectedImageFile.mimeType,
+            dataBase64: selectedImageFile.dataBase64
+          };
+        }
+        if (selectedDocFile) {
+          payload.attachmentFile = {
+            name: selectedDocFile.name,
+            mimeType: selectedDocFile.mimeType,
+            dataBase64: selectedDocFile.dataBase64
+          };
+        }
+
+        sendSheetBtn.disabled = true;
+        showStatus(
+          selectedImageFile || selectedDocFile
+            ? 'Uploading file(s) to Google Drive and publishing...'
+            : 'Publishing announcement to Google Sheet...',
+          ''
+        );
+
+        try {
+          const res = await fetch(scriptUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
+          });
+          const data = await res.json();
+          if (!data || !data.ok) {
+            throw new Error((data && data.error) || 'Publish failed. Check passcode and Apps Script deployment.');
+          }
+          const parts = ['Published to Google Sheet Row 2!'];
+          if (data.uploadedImage) parts.push('Photo uploaded to Drive.');
+          if (data.uploadedAttachment) parts.push('PDF uploaded to Drive.');
+          showStatus(parts.join(' '), 'success');
+          form.reset();
+          if (dateEl) dateEl.value = new Date().toISOString().slice(0, 10);
+          if (scriptUrlEl) scriptUrlEl.value = scriptUrl;
+          if (scriptSecretEl) scriptSecretEl.value = secret;
+          clearSelectedImage();
+          clearSelectedDoc();
+        } catch (err) {
+          showStatus(err && err.message ? err.message : 'Network error while publishing.', 'error');
+        } finally {
+          sendSheetBtn.disabled = false;
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-lang-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setTimeout(renderComposerPreview, 0);
+      });
+    });
+
+    renderComposerPreview();
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     initHeaderAndScrollTop();
     initMobileDrawer();
@@ -1551,6 +2110,7 @@
     initScheduleFilters();
     initTodayScheduleHighlight();
     initNewsFeed();
+    initNewsComposer();
     initVicarSearch();
     initLanguageToggle();
     initVideoModal();
