@@ -3,8 +3,10 @@
  * Allows authorized parish maintainers (with NEWS_ADMIN_SECRET) to:
  *   1. Upload a photo/poster image and/or a PDF document directly to Google Drive
  *      (automatically shared as "Anyone with the link can view").
- *   2. Insert the validated news row into Google Sheet Row 2 WITHOUT granting
- *      anyone direct Google Sheet edit permission.
+ *   2. Insert the validated news row into Google Sheet Row 2 mapped BY ROW 1
+ *      HEADER NAME (works with both Google Form Responses sheets that start
+ *      with "Timestamp" AND standalone news sheets) WITHOUT granting anyone
+ *      direct Google Sheet edit permission.
  *
  * Setup (takes ~3 minutes):
  * 1. Open your Google Sheet -> Extensions -> Apps Script.
@@ -19,10 +21,9 @@
  *      NEWS_SHEET_ID = <Google Sheet ID>
  *    NOTE: All POST requests are rejected (fail-closed) until NEWS_ADMIN_SECRET is set.
  * 4. Click "Run" with setupAndVerify selected to authorize Drive & Sheet permissions
- *    and verify your setup in the Execution Log.
- * 5. Click Deploy -> New deployment -> Web app:
- *      Execute as: Me
- *      Who has access: Anyone
+ *    and verify your setup (including detected Row 1 headers) in the Execution Log.
+ * 5. Click Deploy -> Manage deployments -> Edit (pencil) -> Version: "New version" -> Deploy.
+ *    (Or Deploy -> New deployment -> Web app: Execute as Me, Who has access Anyone.)
  * 6. Copy the Web App URL (https://script.google.com/macros/s/.../exec)
  *    and paste it into news-admin.html -> "Direct Publish Settings".
  */
@@ -63,18 +64,19 @@ var DEFAULT_UPLOAD_FOLDER_NAME = 'Elamthottam News Uploads';
 /**
  * Run this ONCE from the Apps Script Editor toolbar ("Run" button) to:
  *   - Authorize Google Sheets & Google Drive access
- *   - Ensure headers exist on Row 1
+ *   - Verify detected Row 1 headers (creates defaults only if Row 1 is blank)
  *   - Create/verify the "Elamthottam News Uploads" Drive folder
  *   - Check whether NEWS_ADMIN_SECRET is configured
  */
 function setupAndVerify() {
   var sheet = getTargetSheet_();
-  ensureHeaders_(sheet);
+  var headers = ensureHeaders_(sheet);
   var folder = getUploadFolder_();
   var secretSet = Boolean(PropertiesService.getScriptProperties().getProperty('NEWS_ADMIN_SECRET'));
 
   Logger.log('OK: Connected to sheet tab "' + sheet.getName() + '" (' + sheet.getParent().getName() + ').');
-  Logger.log('OK: Upload folder ready: "' + folder.getName() + '" — ' + folder.getUrl());
+  Logger.log('OK: Detected Row 1 headers (' + headers.length + ' cols): ' + headers.join(' | '));
+  Logger.log('OK: Upload folder ready: "' + folder.getName() + '" - ' + folder.getUrl());
   if (secretSet) {
     Logger.log('OK: NEWS_ADMIN_SECRET is configured. Ready to deploy as Web App!');
   } else {
@@ -114,11 +116,42 @@ function getTargetSheet_() {
 function ensureHeaders_(sheet) {
   var target = sheet || getTargetSheet_();
   var lastCol = target.getLastColumn();
-  var firstRow = lastCol > 0 ? target.getRange(1, 1, 1, HEADERS.length).getValues()[0] : [];
-  if (!firstRow[0]) {
-    target.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
-    target.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  if (lastCol > 0) {
+    var existing = target.getRange(1, 1, 1, lastCol).getValues()[0];
+    var hasAny = existing.some(function (h) { return String(h || '').trim() !== ''; });
+    if (hasAny) return existing.map(function (h) { return String(h || '').trim(); });
   }
+  target.getRange(1, 1, 1, HEADERS.length).setValues([HEADERS]);
+  target.getRange(1, 1, 1, HEADERS.length).setFontWeight('bold');
+  return HEADERS.slice();
+}
+
+/**
+ * Maps news fields onto the sheet's actual Row 1 headers (any column order),
+ * supporting both Google Form Responses columns ("Timestamp", "Title (English)",
+ * "Summary (English)", "Date or Schedule Label", "Image URL", "Related Link",
+ * "Pinned", "Title (Malayalam)", "Summary (Malayalam)") and camelCase headers.
+ */
+function buildRowForHeaders_(headers, fields) {
+  var isFormSheet = headers.some(function (h) {
+    return /^timestamp$/i.test(h) || /title\s*\(english\)/i.test(h);
+  });
+
+  return headers.map(function (rawHeader) {
+    var h = String(rawHeader || '').trim().toLowerCase();
+    if (!h) return '';
+    if (h === 'timestamp') return new Date();
+    if (h === 'title (english)' || h === 'titleen' || h === 'title_en' || h === 'title') return fields.titleEn;
+    if (h === 'summary (english)' || h === 'summaryen' || h === 'summary_en' || h === 'summary') return fields.summaryEn;
+    if (h === 'category' || h === 'categorykey' || h === 'category_key') return fields.category;
+    if (h === 'date or schedule label' || h === 'date' || h === 'schedule') return fields.date;
+    if (h === 'image url' || h === 'image' || h === 'imageurl' || h === 'image_url' || h === 'upload photo' || h === 'upload image' || h === 'photo' || h === 'poster') return fields.image;
+    if (h === 'related link' || h === 'link' || h === 'url') return fields.link;
+    if (h === 'pinned') return isFormSheet ? (fields.pinned ? 'Yes' : 'No') : (fields.pinned ? 'true' : 'false');
+    if (h === 'title (malayalam)' || h === 'titleml' || h === 'title_ml') return fields.titleMl;
+    if (h === 'summary (malayalam)' || h === 'summaryml' || h === 'summary_ml') return fields.summaryMl;
+    return '';
+  });
 }
 
 function jsonResponse_(obj) {
@@ -283,27 +316,28 @@ function doPost(e) {
     }
 
     var sheet = getTargetSheet_();
-    ensureHeaders_(sheet);
+    var headers = ensureHeaders_(sheet);
+    var isPinned = payload.pinned === true || String(payload.pinned).toLowerCase() === 'true';
 
-    var rowValues = [
-      titleEn,
-      summaryEn,
-      category,
-      safeSheetCell_(payload.date, 80),
-      safeSheetCell_(rawImage, 500),
-      safeSheetCell_(rawLink, 500),
-      payload.pinned === true || String(payload.pinned).toLowerCase() === 'true' ? 'true' : 'false',
-      safeSheetCell_(payload.titleMl, 240),
-      safeSheetCell_(payload.summaryMl, 1500)
-    ];
+    var rowValues = buildRowForHeaders_(headers, {
+      titleEn: titleEn,
+      summaryEn: summaryEn,
+      category: category,
+      date: safeSheetCell_(payload.date, 80),
+      image: safeSheetCell_(rawImage, 500),
+      link: safeSheetCell_(rawLink, 500),
+      pinned: isPinned,
+      titleMl: safeSheetCell_(payload.titleMl, 240),
+      summaryMl: safeSheetCell_(payload.summaryMl, 1500)
+    });
 
     sheet.insertRowAfter(1);
-    sheet.getRange(2, 1, 1, HEADERS.length).setValues([rowValues]);
+    sheet.getRange(2, 1, 1, rowValues.length).setValues([rowValues]);
 
     return jsonResponse_({
       ok: true,
       insertedAtRow: 2,
-      headers: HEADERS,
+      headers: headers,
       imageUrl: rawImage,
       linkUrl: rawLink,
       uploadedImage: uploadedImage ? { name: uploadedImage.name, size: uploadedImage.size, viewUrl: uploadedImage.viewUrl } : null,
