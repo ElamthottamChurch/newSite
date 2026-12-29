@@ -603,21 +603,6 @@ window.ELAMTHOTTAM_I18N_ML = {
 
   'pwa.install': 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക',
 
-  /* Members Portal (members.html) */
-  'page.title.members': 'അംഗങ്ങളുടെ പോർട്ടൽ | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',
-  'members.bc': 'അംഗങ്ങളുടെ പോർട്ടൽ',
-  'members.hero.title': 'ഇടവക അംഗങ്ങളുടെ പോർട്ടൽ',
-  'members.hero.sub': 'അനുമതിയുള്ള ഇടവക അംഗങ്ങൾക്കും കമ്മിറ്റി അഡ്മിൻമാർക്കും മാത്രമുള്ള സുരക്ഷിത പ്രവേശനം.',
-  'members.signin.title': 'അംഗ സൈൻ ഇൻ',
-  'members.signin.sub': 'മുൻകൂട്ടി അനുമതിയുള്ള അക്കൗണ്ടുകൾക്ക് മാത്രമേ സ്വകാര്യ അറിയിപ്പുകളും രേഖകളും കാണാൻ സാധിക്കൂ.',
-  'members.btn.google': 'Google വഴി തുടരുക',
-  'members.or': 'അല്ലെങ്കിൽ ഇമെയിൽ വഴി സൈൻ ഇൻ ചെയ്യുക',
-  'members.label.email': 'ഇമെയിൽ വിലാസം',
-  'members.label.password': 'പാസ്‌വേഡ്',
-  'members.btn.signin': 'സൈൻ ഇൻ',
-  'members.btn.forgot': 'പാസ്‌വേഡ് മറന്നോ?',
-  'members.btn.signout': 'സൈൻ ഔട്ട്',
-
   /* Parish Directory (directory.html) */
   'nav.directory': 'ഡയറക്ടറി',
   'page.title.directory': 'ഇടവക ഡയറക്ടറി | വി. അന്തോനീസ് ബാവ പള്ളി, ഇളന്തോട്ടം',

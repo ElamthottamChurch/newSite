@@ -1,31 +1,84 @@
 /**
- * Elamthottam Pally — OTP-Authenticated Parish Directory (Firebase Phone Auth + Firestore)
+ * Elamthottam Pally — Parish Directory (Mock Local Mode, no Firebase)
  *
- * Privacy & security model:
- * - Zero real phone numbers or addresses are committed to public GitHub.
- * - Visitors MUST verify a registered mobile number via SMS OTP (Firebase Phone Auth).
- * - Firestore rules enforce that only verified E.164 phone numbers listed in
- *   /directoryAuth/{e164Phone} with active == true can read /directoryEntries.
- * - Admin accounts (initial admin: +917034863808) can add/edit/delete entries,
- *   manage OTP access & admin roles, and bulk-import private local JSON backups.
+ * Notes:
+ * - Uses a hardcoded mock admin login (+917034863808) with demo OTP "123456".
+ * - Stores directory entries and allowed phone numbers in browser localStorage
+ *   and the current login session in sessionStorage.
+ * - Zero real parishioner data is committed to this public repository.
+ *   Admins can import their private local directory-seed.local.json directly
+ *   in the browser via Admin Panel -> Import Seed JSON.
+ * - This mock mode is for preview/local testing only and is NOT real server-side
+ *   authentication.
  */
 (function () {
   'use strict';
 
-  var cfg = window.ELAMTHOTTAM_FIREBASE_CONFIG || {};
+  var MOCK_ADMIN_PHONE = '+917034863808';
+  var MOCK_OTP = '123456';
+  var STORAGE_ENTRIES_KEY = 'elamthottam_dir_entries_v1';
+  var STORAGE_AUTH_KEY = 'elamthottam_dir_auth_v1';
+  var SESSION_PHONE_KEY = 'elamthottam_dir_session_v1';
+
+  var DEFAULT_AUTH = [
+    {
+      phone: MOCK_ADMIN_PHONE,
+      role: 'admin',
+      active: true,
+      name: 'Parish Admin'
+    }
+  ];
+
+  // Clearly fictional placeholder entries shown before importing a local seed file.
+  var DEFAULT_ENTRIES = [
+    {
+      id: 'sample-religious-1',
+      type: 'religious',
+      ward: '',
+      serial: '1',
+      name: 'Sample Consecrated Entry',
+      houseOrOrg: 'Congregation (Demo Placeholder)',
+      phone: '7034863808',
+      phones: [MOCK_ADMIN_PHONE],
+      email: '',
+      address: 'Use Admin Panel -> Import Seed JSON to load your private local directory.',
+      notes: 'Placeholder entry for mock preview mode.'
+    },
+    {
+      id: 'sample-family-1',
+      type: 'family',
+      ward: '1',
+      serial: '1',
+      name: 'Sample Family One',
+      houseOrOrg: 'Sample House, Elamthottam',
+      phone: '',
+      phones: [],
+      email: '',
+      address: 'Ward 1 (Demo Placeholder)',
+      notes: 'Placeholder entry for mock preview mode.'
+    },
+    {
+      id: 'sample-family-2',
+      type: 'family',
+      ward: '2',
+      serial: '1',
+      name: 'Sample Family Two',
+      houseOrOrg: 'Sample House, Elamthottam',
+      phone: '',
+      phones: [],
+      email: '',
+      address: 'Ward 2 (Demo Placeholder)',
+      notes: 'Placeholder entry for mock preview mode.'
+    }
+  ];
+
   var el = function (id) { return document.getElementById(id); };
 
   var cards = {
-    setup: el('dir-setup-card'),
-    loading: el('dir-loading'),
     auth: el('dir-auth-card'),
     denied: el('dir-denied-card'),
     dashboard: el('dir-dashboard')
   };
-
-  function isConfigured() {
-    return Boolean(cfg.apiKey && cfg.authDomain && cfg.projectId && cfg.appId);
-  }
 
   function showOnly(name) {
     Object.keys(cards).forEach(function (k) {
@@ -40,6 +93,81 @@
     node.classList.remove('is-success', 'is-error');
     if (type === 'error') node.classList.add('is-error');
     if (type === 'success') node.classList.add('is-success');
+  }
+
+  function safeParseArray(raw) {
+    if (!raw) return null;
+    try {
+      var parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function readEntries() {
+    try {
+      var saved = safeParseArray(localStorage.getItem(STORAGE_ENTRIES_KEY));
+      if (saved) return saved;
+    } catch { /* ignore storage errors */ }
+    return DEFAULT_ENTRIES.slice();
+  }
+
+  function writeEntries(list) {
+    try {
+      localStorage.setItem(STORAGE_ENTRIES_KEY, JSON.stringify(list));
+    } catch { /* ignore storage errors */ }
+  }
+
+  function ensureAdminInAuth(list) {
+    var out = Array.isArray(list) ? list.slice() : [];
+    var idx = out.findIndex(function (item) { return item && item.phone === MOCK_ADMIN_PHONE; });
+    if (idx === -1) {
+      out.unshift({
+        phone: MOCK_ADMIN_PHONE,
+        role: 'admin',
+        active: true,
+        name: 'Parish Admin'
+      });
+    } else {
+      out[idx] = Object.assign({}, out[idx], {
+        phone: MOCK_ADMIN_PHONE,
+        role: 'admin',
+        active: true
+      });
+    }
+    return out;
+  }
+
+  function readAuthList() {
+    try {
+      var saved = safeParseArray(localStorage.getItem(STORAGE_AUTH_KEY));
+      if (saved) return ensureAdminInAuth(saved);
+    } catch { /* ignore storage errors */ }
+    return ensureAdminInAuth(DEFAULT_AUTH);
+  }
+
+  function writeAuthList(list) {
+    var next = ensureAdminInAuth(list);
+    try {
+      localStorage.setItem(STORAGE_AUTH_KEY, JSON.stringify(next));
+    } catch { /* ignore storage errors */ }
+    return next;
+  }
+
+  function getSessionPhone() {
+    try {
+      return sessionStorage.getItem(SESSION_PHONE_KEY) || '';
+    } catch {
+      return '';
+    }
+  }
+
+  function setSessionPhone(phone) {
+    try {
+      if (phone) sessionStorage.setItem(SESSION_PHONE_KEY, phone);
+      else sessionStorage.removeItem(SESSION_PHONE_KEY);
+    } catch { /* ignore storage errors */ }
   }
 
   function toE164List(rawPhone, defaultCc) {
@@ -72,39 +200,30 @@
     }
     var digits = trimmed.replace(/\D/g, '');
     if (digits.length === 11 && digits.charAt(0) === '0') digits = digits.slice(1);
+    if (digits.length === 12 && digits.indexOf('91') === 0 && cc === '+91') return '+' + digits;
     if (digits.length < 6 || digits.length > 14) return '';
     return cc + digits;
   }
 
-  function friendlyErr(err) {
-    var code = (err && err.code) || '';
-    if (code === 'auth/invalid-phone-number') return 'Please enter a valid mobile number.';
-    if (code === 'auth/invalid-verification-code') return 'Incorrect OTP code. Please check and try again.';
-    if (code === 'auth/code-expired') return 'OTP expired. Request a new code.';
-    if (code === 'auth/too-many-requests') return 'Too many OTP requests. Please wait a minute and try again.';
-    if (code === 'auth/quota-exceeded') return 'SMS OTP quota reached. Try again later or check Firebase Blaze billing.';
-    if (code === 'auth/captcha-check-failed') return 'reCAPTCHA check failed. Refresh and try again.';
-    if (code === 'auth/unauthorized-domain') return 'Add this domain to Firebase Authentication → Authorized domains.';
-    return (err && err.message) || 'Something went wrong.';
+  function sortEntries(list) {
+    var rank = { religious: 0, family: 1, cooperating: 2 };
+    return list.slice().sort(function (a, b) {
+      var ra = rank[a.type] !== undefined ? rank[a.type] : 1;
+      var rb = rank[b.type] !== undefined ? rank[b.type] : 1;
+      if (ra !== rb) return ra - rb;
+      var wa = Number(a.ward) || 99;
+      var wb = Number(b.ward) || 99;
+      if (wa !== wb) return wa - wb;
+      return (Number(a.serial) || 999) - (Number(b.serial) || 999);
+    });
   }
 
   function init() {
-    if (!isConfigured() || typeof window.firebase === 'undefined') {
-      showOnly('setup');
-      return;
-    }
-
-    var firebase = window.firebase;
-    if (!firebase.apps.length) firebase.initializeApp(cfg);
-    var auth = firebase.auth();
-    var db = firebase.firestore();
-    var serverTimestamp = firebase.firestore.FieldValue.serverTimestamp;
-
-    var recaptchaVerifier = null;
-    var confirmationResult = null;
-    var currentUser = null;
+    var pendingPhone = '';
+    var currentPhone = '';
     var isAdmin = false;
-    var allEntries = [];
+    var allEntries = sortEntries(readEntries());
+    var authList = readAuthList();
     var activeFilter = 'all';
     var selectedWard = '';
 
@@ -119,16 +238,44 @@
       }
     }
 
-    function ensureRecaptcha() {
-      if (recaptchaVerifier) return recaptchaVerifier;
-      recaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
-        size: 'normal'
-      });
-      return recaptchaVerifier;
+    function findMember(phone) {
+      return authList.find(function (m) { return m.phone === phone; }) || null;
+    }
+
+    function applySession(phone) {
+      currentPhone = phone || '';
+      setSessionPhone(currentPhone);
+      if (!currentPhone) {
+        isAdmin = false;
+        showOnly('auth');
+        return;
+      }
+      var member = findMember(currentPhone);
+      if (!member || member.active !== true) {
+        isAdmin = false;
+        el('dir-denied-phone').textContent = currentPhone;
+        showOnly('denied');
+        return;
+      }
+      isAdmin = member.role === 'admin';
+      el('dir-role-badge').textContent = isAdmin ? 'Administrator (Mock)' : 'Member (Mock)';
+      el('dir-welcome').textContent = member.name ? 'Welcome, ' + member.name : 'Parish Directory';
+      el('dir-phone-display').textContent = currentPhone + (member.ward ? ' • Ward ' + member.ward : '');
+      el('dir-admin-toggle').hidden = !isAdmin;
+      el('dir-admin-panel').hidden = !isAdmin;
+      showOnly('dashboard');
+      renderGrid();
+      if (isAdmin) renderAuthList();
     }
 
     document.querySelectorAll('[data-dir-signout]').forEach(function (btn) {
-      btn.addEventListener('click', function () { auth.signOut(); });
+      btn.addEventListener('click', function () {
+        pendingPhone = '';
+        el('dir-otp-form').hidden = true;
+        el('dir-phone-form').hidden = false;
+        setStatus('dir-auth-status', '', '');
+        applySession('');
+      });
     });
 
     el('dir-admin-toggle')?.addEventListener('click', function () {
@@ -143,52 +290,38 @@
       var cc = el('dir-phone-cc').value || '+91';
       var e164 = buildFullE164(cc, el('dir-phone-input').value);
       if (!e164) {
-        setStatus('dir-auth-status', 'Enter a valid mobile number (e.g., 10 digits for India).', 'error');
+        setStatus('dir-auth-status', 'Enter a valid mobile number (e.g., 7034863808).', 'error');
         return;
       }
-      var sendBtn = el('dir-send-otp');
-      sendBtn.disabled = true;
-      setStatus('dir-auth-status', 'Sending OTP to ' + e164 + '…', '');
-      var verifier = ensureRecaptcha();
-      auth.signInWithPhoneNumber(e164, verifier)
-        .then(function (result) {
-          confirmationResult = result;
-          el('dir-otp-phone').textContent = e164;
-          el('dir-phone-form').hidden = true;
-          el('dir-otp-form').hidden = false;
-          el('dir-otp-input').focus();
-          setStatus('dir-auth-status', 'OTP sent! Check your SMS messages.', 'success');
-        })
-        .catch(function (err) {
-          setStatus('dir-auth-status', friendlyErr(err), 'error');
-          if (window.grecaptcha && recaptchaVerifier) {
-            recaptchaVerifier.render().then(function (wid) { window.grecaptcha.reset(wid); }).catch(function () {});
-          }
-        })
-        .finally(function () { sendBtn.disabled = false; });
+      pendingPhone = e164;
+      el('dir-otp-phone').textContent = e164;
+      el('dir-phone-form').hidden = true;
+      el('dir-otp-form').hidden = false;
+      el('dir-otp-input').focus();
+      setStatus('dir-auth-status', 'Mock OTP sent! Enter demo code: ' + MOCK_OTP, 'success');
     });
 
     el('dir-change-phone')?.addEventListener('click', function () {
+      pendingPhone = '';
       el('dir-otp-form').hidden = true;
       el('dir-phone-form').hidden = false;
-      confirmationResult = null;
       setStatus('dir-auth-status', '', '');
     });
 
     el('dir-otp-form')?.addEventListener('submit', function (e) {
       e.preventDefault();
       var code = String(el('dir-otp-input').value || '').replace(/\D/g, '');
-      if (!confirmationResult || code.length !== 6) {
-        setStatus('dir-auth-status', 'Enter the 6-digit OTP code.', 'error');
+      if (code !== MOCK_OTP) {
+        setStatus('dir-auth-status', 'Incorrect demo OTP. Use ' + MOCK_OTP + '.', 'error');
         return;
       }
-      var verifyBtn = el('dir-verify-otp');
-      verifyBtn.disabled = true;
-      setStatus('dir-auth-status', 'Verifying OTP…', '');
-      confirmationResult.confirm(code)
-        .then(function () { el('dir-otp-form').reset(); })
-        .catch(function (err) { setStatus('dir-auth-status', friendlyErr(err), 'error'); })
-        .finally(function () { verifyBtn.disabled = false; });
+      var target = pendingPhone;
+      pendingPhone = '';
+      el('dir-otp-form').reset();
+      el('dir-otp-form').hidden = true;
+      el('dir-phone-form').hidden = false;
+      setStatus('dir-auth-status', '', '');
+      applySession(target);
     });
 
     function renderGrid() {
@@ -303,7 +436,9 @@
           delBtn.textContent = 'Delete';
           delBtn.addEventListener('click', function () {
             if (!confirm('Delete "' + item.name + '" from the directory?')) return;
-            db.collection('directoryEntries').doc(item.id).delete().then(loadEntries);
+            allEntries = allEntries.filter(function (entry) { return entry.id !== item.id; });
+            writeEntries(allEntries);
+            renderGrid();
           });
           admRow.appendChild(editBtn);
           admRow.appendChild(delBtn);
@@ -349,97 +484,96 @@
       renderGrid();
     });
 
-    function loadEntries() {
-      return db.collection('directoryEntries').get().then(function (snap) {
-        allEntries = [];
-        snap.forEach(function (d) {
-          var obj = d.data();
-          obj.id = d.id;
-          allEntries.push(obj);
-        });
-        allEntries.sort(function (a, b) {
-          var rank = { religious: 0, family: 1, cooperating: 2 };
-          if ((rank[a.type] || 1) !== (rank[b.type] || 1)) return (rank[a.type] || 1) - (rank[b.type] || 1);
-          var wa = Number(a.ward) || 99;
-          var wb = Number(b.ward) || 99;
-          if (wa !== wb) return wa - wb;
-          return (Number(a.serial) || 999) - (Number(b.serial) || 999);
-        });
-        renderGrid();
-      });
-    }
-
-    function loadAuthList() {
+    function renderAuthList() {
       var list = el('dir-auth-list');
+      if (!list) return;
       list.textContent = '';
-      return db.collection('directoryAuth').get().then(function (snap) {
-        snap.forEach(function (docSnap) {
-          var d = docSnap.data();
-          var row = document.createElement('div');
-          row.className = 'members-mini-row';
-          var label = document.createElement('span');
-          label.textContent = d.phone + (d.name ? ' — ' + d.name : '') + ' (' + d.role + (d.active ? '' : ', off') + ')';
-          row.appendChild(label);
-          if (d.phone !== currentUser.phoneNumber) {
-            var rm = document.createElement('button');
-            rm.type = 'button';
-            rm.className = 'members-del-btn';
-            rm.textContent = 'Remove';
-            rm.addEventListener('click', function () {
-              db.collection('directoryAuth').doc(docSnap.id).delete().then(loadAuthList);
-            });
-            row.appendChild(rm);
-          }
-          list.appendChild(row);
-        });
+      authList.forEach(function (d) {
+        var row = document.createElement('div');
+        row.className = 'members-mini-row';
+        var label = document.createElement('span');
+        label.textContent = d.phone + (d.name ? ' — ' + d.name : '') + ' (' + d.role + (d.active ? '' : ', off') + ')';
+        row.appendChild(label);
+        if (d.phone !== MOCK_ADMIN_PHONE && d.phone !== currentPhone) {
+          var rm = document.createElement('button');
+          rm.type = 'button';
+          rm.className = 'members-del-btn';
+          rm.textContent = 'Remove';
+          rm.addEventListener('click', function () {
+            authList = writeAuthList(authList.filter(function (item) { return item.phone !== d.phone; }));
+            renderAuthList();
+          });
+          row.appendChild(rm);
+        }
+        list.appendChild(row);
       });
     }
 
-    // Add / edit directory entry (+ auto-register phone for OTP login!)
+    function upsertAuth(record) {
+      var next = authList.slice();
+      var idx = next.findIndex(function (m) { return m.phone === record.phone; });
+      if (idx === -1) {
+        next.push(record);
+      } else {
+        var existing = next[idx];
+        next[idx] = Object.assign({}, existing, record, {
+          role: record.preserveAdmin && existing.role === 'admin' ? 'admin' : record.role
+        });
+      }
+      authList = writeAuthList(next);
+    }
+
+    // Add / edit directory entry (+ auto-register phone for mock OTP login)
     el('dir-entry-form')?.addEventListener('submit', function (e) {
       e.preventDefault();
       var editId = String(el('dir-entry-id').value || '').trim();
+      var name = String(el('dir-entry-name').value || '').trim();
+      if (!name) {
+        setStatus('dir-admin-status', 'Full Name is required.', 'error');
+        return;
+      }
       var rawPhone = String(el('dir-entry-phone').value || '').trim();
       var phones = toE164List(rawPhone, '+91');
-      var payload = {
+      var entry = {
+        id: editId || ('local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6)),
         type: String(el('dir-entry-type').value || 'family'),
         ward: String(el('dir-entry-ward').value || '').trim(),
         serial: String(el('dir-entry-serial').value || '').trim(),
-        name: String(el('dir-entry-name').value || '').trim(),
+        name: name,
         houseOrOrg: String(el('dir-entry-house').value || '').trim(),
         phone: rawPhone,
         phones: phones,
         address: String(el('dir-entry-address').value || '').trim(),
-        email: String(el('dir-entry-email').value || '').trim(),
-        updatedAt: serverTimestamp(),
-        updatedBy: currentUser.phoneNumber
+        email: String(el('dir-entry-email').value || '').trim()
       };
-      var ref = editId ? db.collection('directoryEntries').doc(editId) : db.collection('directoryEntries').doc();
-      ref.set(payload)
-        .then(function () {
-          // Map every valid phone to OTP login access automatically (keep existing admin role intact!)
-          return Promise.all(phones.map(function (ph) {
-            return db.collection('directoryAuth').doc(ph).get().then(function (snap) {
-              if (snap.exists && snap.data().role === 'admin') return;
-              return db.collection('directoryAuth').doc(ph).set({
-                phone: ph,
-                role: 'member',
-                active: true,
-                name: payload.name,
-                ward: payload.ward,
-                updatedAt: serverTimestamp()
-              });
-            });
-          }));
-        })
-        .then(function () {
-          el('dir-entry-form').reset();
-          el('dir-entry-id').value = '';
-          el('dir-entry-form-title').textContent = 'Add Directory Entry';
-          setStatus('dir-admin-status', 'Saved "' + payload.name + '" & enabled OTP login for ' + (phones.join(', ') || 'no phone') + '.', 'success');
-          return Promise.all([loadEntries(), loadAuthList()]);
-        })
-        .catch(function (err) { setStatus('dir-admin-status', friendlyErr(err), 'error'); });
+
+      var idx = allEntries.findIndex(function (item) { return item.id === entry.id; });
+      if (idx === -1) allEntries.push(entry);
+      else allEntries[idx] = Object.assign({}, allEntries[idx], entry);
+      allEntries = sortEntries(allEntries);
+      writeEntries(allEntries);
+
+      phones.forEach(function (ph) {
+        upsertAuth({
+          phone: ph,
+          role: 'member',
+          active: true,
+          name: entry.name,
+          ward: entry.ward,
+          preserveAdmin: true
+        });
+      });
+
+      el('dir-entry-form').reset();
+      el('dir-entry-id').value = '';
+      el('dir-entry-form-title').textContent = 'Add Directory Entry';
+      setStatus(
+        'dir-admin-status',
+        'Saved "' + entry.name + '" locally' + (phones.length ? ' & enabled mock login for ' + phones.join(', ') : '') + '.',
+        'success'
+      );
+      renderGrid();
+      renderAuthList();
     });
 
     el('dir-auth-manage-form')?.addEventListener('submit', function (e) {
@@ -449,28 +583,25 @@
         setStatus('dir-admin-status', 'Phone must be in E.164 format (e.g., +917034863808).', 'error');
         return;
       }
-      db.collection('directoryAuth').doc(ph).set({
+      upsertAuth({
         phone: ph,
         name: String(el('dir-auth-name').value || '').trim(),
-        role: String(el('dir-auth-role').value || 'member'),
-        active: Boolean(el('dir-auth-active').checked),
-        updatedAt: serverTimestamp()
-      })
-        .then(function () {
-          el('dir-auth-manage-form').reset();
-          el('dir-auth-active').checked = true;
-          setStatus('dir-admin-status', 'Updated OTP access for ' + ph + '.', 'success');
-          return loadAuthList();
-        })
-        .catch(function (err) { setStatus('dir-admin-status', friendlyErr(err), 'error'); });
+        role: ph === MOCK_ADMIN_PHONE ? 'admin' : String(el('dir-auth-role').value || 'member'),
+        active: ph === MOCK_ADMIN_PHONE ? true : Boolean(el('dir-auth-active').checked),
+        preserveAdmin: false
+      });
+      el('dir-auth-manage-form').reset();
+      el('dir-auth-active').checked = true;
+      setStatus('dir-admin-status', 'Updated local access for ' + ph + '.', 'success');
+      renderAuthList();
     });
 
-    // Bulk import private local seed JSON in batches of 200 writes
+    // Bulk import private local seed JSON into browser localStorage
     el('dir-import-file')?.addEventListener('change', function (e) {
       var file = e.target.files && e.target.files[0];
       if (!file) return;
       var reader = new FileReader();
-      reader.onload = async function () {
+      reader.onload = function () {
         try {
           var parsed = JSON.parse(String(reader.result || '{}'));
           var entries = Array.isArray(parsed) ? parsed : (parsed.entries || []);
@@ -478,58 +609,54 @@
             setStatus('dir-admin-status', 'No entries found in JSON file.', 'error');
             return;
           }
-          setStatus('dir-admin-status', 'Importing ' + entries.length + ' entries and mapping OTP logins…', '');
-          var ops = [];
-          var authMap = {};
+          var adminPhones = Array.isArray(parsed.adminPhones) ? parsed.adminPhones : [];
+          var importedEntries = [];
+          var nextAuth = ensureAdminInAuth(DEFAULT_AUTH);
+          var seenPhones = {};
+          nextAuth.forEach(function (a) { seenPhones[a.phone] = true; });
 
           entries.forEach(function (raw, idx) {
             var phones = toE164List(raw.phone || '', '+91');
             var docId = [raw.type || 'family', raw.ward || '0', raw.serial || idx].join('-').replace(/[^a-zA-Z0-9_-]/g, '');
-            ops.push({
-              ref: db.collection('directoryEntries').doc(docId),
-              data: {
-                type: raw.type || 'family',
-                ward: String(raw.ward || ''),
-                serial: String(raw.serial || ''),
-                name: String(raw.name || '').slice(0, 200),
-                houseOrOrg: String(raw.houseOrOrg || '').slice(0, 300),
-                phone: String(raw.phone || '').slice(0, 60),
-                phones: phones,
-                email: String(raw.email || '').slice(0, 150),
-                address: String(raw.address || '').slice(0, 500),
-                notes: String(raw.notes || '').slice(0, 300),
-                updatedAt: serverTimestamp(),
-                updatedBy: currentUser.phoneNumber
-              }
+            importedEntries.push({
+              id: docId || ('imp-' + idx),
+              type: raw.type || 'family',
+              ward: String(raw.ward || ''),
+              serial: String(raw.serial || ''),
+              name: String(raw.name || '').slice(0, 200),
+              houseOrOrg: String(raw.houseOrOrg || '').slice(0, 300),
+              phone: String(raw.phone || '').slice(0, 60),
+              phones: phones,
+              email: String(raw.email || '').slice(0, 150),
+              address: String(raw.address || '').slice(0, 500),
+              notes: String(raw.notes || '').slice(0, 300)
             });
             phones.forEach(function (ph) {
-              if (!authMap[ph]) {
-                authMap[ph] = {
+              if (!seenPhones[ph]) {
+                seenPhones[ph] = true;
+                nextAuth.push({
                   phone: ph,
-                  role: (parsed.adminPhones || []).indexOf(ph) !== -1 || ph === currentUser.phoneNumber ? 'admin' : 'member',
+                  role: adminPhones.indexOf(ph) !== -1 || ph === MOCK_ADMIN_PHONE ? 'admin' : 'member',
                   active: true,
                   name: String(raw.name || '').slice(0, 120),
-                  ward: String(raw.ward || '').slice(0, 40),
-                  updatedAt: serverTimestamp()
-                };
+                  ward: String(raw.ward || '').slice(0, 40)
+                });
               }
             });
           });
 
-          Object.keys(authMap).forEach(function (ph) {
-            ops.push({ ref: db.collection('directoryAuth').doc(ph), data: authMap[ph] });
-          });
-
-          for (var i = 0; i < ops.length; i += 400) {
-            var batch = db.batch();
-            ops.slice(i, i + 400).forEach(function (op) { batch.set(op.ref, op.data, { merge: true }); });
-            await batch.commit();
-          }
-
-          setStatus('dir-admin-status', 'Imported ' + entries.length + ' entries & ' + Object.keys(authMap).length + ' OTP logins!', 'success');
-          await Promise.all([loadEntries(), loadAuthList()]);
+          allEntries = sortEntries(importedEntries);
+          writeEntries(allEntries);
+          authList = writeAuthList(nextAuth);
+          setStatus(
+            'dir-admin-status',
+            'Imported ' + allEntries.length + ' entries & ' + authList.length + ' allowed numbers into this browser!',
+            'success'
+          );
+          renderGrid();
+          renderAuthList();
         } catch (err) {
-          setStatus('dir-admin-status', 'Import failed: ' + friendlyErr(err), 'error');
+          setStatus('dir-admin-status', 'Import failed: ' + (err && err.message ? err.message : err), 'error');
         } finally {
           e.target.value = '';
         }
@@ -547,35 +674,17 @@
       URL.revokeObjectURL(url);
     });
 
-    auth.onAuthStateChanged(function (user) {
-      currentUser = user;
-      if (!user || !user.phoneNumber) {
-        showOnly('auth');
-        return;
-      }
-      showOnly('loading');
-      db.collection('directoryAuth').doc(user.phoneNumber).get()
-        .then(function (snap) {
-          if (!snap.exists || snap.data().active !== true) {
-            el('dir-denied-phone').textContent = user.phoneNumber;
-            showOnly('denied');
-            return;
-          }
-          var m = snap.data();
-          isAdmin = m.role === 'admin';
-          el('dir-role-badge').textContent = isAdmin ? 'Administrator' : 'Member';
-          el('dir-welcome').textContent = m.name ? 'Welcome, ' + m.name : 'Parish Directory';
-          el('dir-phone-display').textContent = user.phoneNumber + (m.ward ? ' • Ward ' + m.ward : '');
-          el('dir-admin-toggle').hidden = !isAdmin;
-          el('dir-admin-panel').hidden = !isAdmin;
-          showOnly('dashboard');
-          return Promise.all([loadEntries(), isAdmin ? loadAuthList() : Promise.resolve()]);
-        })
-        .catch(function () {
-          el('dir-denied-phone').textContent = user.phoneNumber;
-          showOnly('denied');
-        });
+    el('dir-reset-btn')?.addEventListener('click', function () {
+      if (!confirm('Reset local directory data back to the sample placeholder entries?')) return;
+      allEntries = sortEntries(DEFAULT_ENTRIES.slice());
+      authList = writeAuthList(DEFAULT_AUTH);
+      writeEntries(allEntries);
+      setStatus('dir-admin-status', 'Reset to sample demo data.', 'success');
+      renderGrid();
+      renderAuthList();
     });
+
+    applySession(getSessionPhone());
   }
 
   if (document.readyState === 'loading') {

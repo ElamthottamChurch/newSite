@@ -118,22 +118,8 @@
 
     <section class="section">
       <div class="container">
-        <!-- Firebase Setup Card -->
-        <article id="dir-setup-card" class="members-card members-card--centered" hidden>
-          <i class="bi bi-gear members-icon" aria-hidden="true"></i>
-          <h2>Firebase Setup Needed</h2>
-          <p class="members-muted">
-            Add your Firebase Web App config to <code>assets/js/firebase-config.js</code>, enable <strong>Phone Authentication</strong>, and deploy <code>firestore.rules</code>. See <code>docs/DIRECTORY_SETUP.md</code> for the full setup checklist.
-          </p>
-        </article>
-
-        <!-- Loading Card -->
-        <div id="dir-loading" class="members-card members-card--centered">
-          <p>Checking directory access&hellip;</p>
-        </div>
-
-        <!-- Phone + OTP Login Card -->
-        <article id="dir-auth-card" class="members-card members-card--centered" hidden>
+        <!-- Phone + OTP Mock Login Card -->
+        <article id="dir-auth-card" class="members-card members-card--centered">
           <i class="bi bi-phone members-icon" aria-hidden="true"></i>
           <h2 data-i18n="dir.login.title">Sign In with Mobile OTP</h2>
           <p class="members-muted" data-i18n="dir.login.sub">
@@ -154,10 +140,10 @@
                   <option value="+61">+61 (AU)</option>
                 </select>
                 <input id="dir-phone-input" type="tel" inputmode="tel" autocomplete="tel-national"
-                  placeholder="Mobile number" required>
+                  placeholder="7034863808" required>
               </div>
+              <span class="composer-hint">Preview / mock mode &mdash; admin number: <code>7034863808</code> (demo OTP: <code>123456</code>).</span>
             </div>
-            <div id="recaptcha-container" class="dir-recaptcha"></div>
             <button type="submit" id="dir-send-otp" class="btn btn-primary members-full-btn">
               <i class="bi bi-chat-dots" aria-hidden="true"></i>
               <span data-i18n="dir.btn.sendOtp">Send OTP</span>
@@ -322,7 +308,7 @@
               <div class="members-card members-form">
                 <h4>Bulk Import &amp; Backup</h4>
                 <p class="members-muted">
-                  Import your private local <code>directory-seed.local.json</code> (generated from <em>Bava Spandhanam</em> pp. 66–77) directly into private Firestore — zero personal numbers stored in public GitHub.
+                  Import your private local <code>directory-seed.local.json</code> (generated from <em>Bava Spandhanam</em> pp. 66–77) into this browser&rsquo;s local storage &mdash; zero personal numbers are uploaded or pushed to public GitHub.
                 </p>
                 <label class="btn btn-primary members-full-btn" style="cursor:pointer;">
                   <i class="bi bi-upload" aria-hidden="true"></i> Import Seed JSON
@@ -330,6 +316,9 @@
                 </label>
                 <button type="button" id="dir-export-btn" class="btn btn-outline-navy members-full-btn">
                   <i class="bi bi-download" aria-hidden="true"></i> Download Backup JSON
+                </button>
+                <button type="button" id="dir-reset-btn" class="members-link-btn">
+                  Reset to sample demo data
                 </button>
                 <div id="dir-admin-status" class="members-status" role="status" aria-live="polite"></div>
               </div>
@@ -392,10 +381,6 @@
 
   <script src="assets/js/i18n-ml.js"></script>
   <script src="assets/js/site.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore-compat.js"></script>
-  <script src="assets/js/firebase-config.js"></script>
   <script src="assets/js/directory.js"></script>
 </body>
 
