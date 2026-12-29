@@ -4826,7 +4826,7 @@ body.has-site-banner main {
 }
 
 .dir-ward-select {
-  padding: 0.56rem 0.9rem;
+  padding: 0.56rem 1.85rem 0.56rem 0.95rem;
   min-height: 42px;
   border-radius: 999px;
   border: 1px solid var(--border-light);
@@ -4836,6 +4836,7 @@ body.has-site-banner main {
   font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .dir-hub {
@@ -5213,6 +5214,7 @@ body.has-site-banner main {
   gap: 0.35rem;
   padding: 0.34rem 0.7rem;
   min-height: 36px;
+  max-width: 100%;
   border-radius: 999px;
   border: 1px solid var(--border-light);
   background: var(--bg-ivory);
@@ -5220,7 +5222,7 @@ body.has-site-banner main {
   font-size: 0.8rem;
   font-weight: 600;
   text-decoration: none;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .dir-action-pill--call {
@@ -5258,10 +5260,12 @@ body.has-site-banner main {
   background: #fff;
   color: var(--navy-900);
   border-radius: 999px;
-  padding: 0.22rem 0.72rem;
+  padding: 0.28rem 0.78rem;
   font-size: 0.76rem;
   font-weight: 700;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .composer-btn-row {
@@ -5287,6 +5291,44 @@ body.has-site-banner main {
 
   .dir-hub-grid--wards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dir-results-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem;
+  }
+
+  .dir-back-btn {
+    align-self: flex-start;
+  }
+
+  .dir-results-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .dir-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 0.25rem;
+    margin-inline: -0.25rem;
+    padding-inline: 0.25rem;
+  }
+
+  .dir-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dir-filters .filter-pill {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .dir-member-edit-row {
+    grid-template-columns: 1fr;
   }
 
   .dir-grid {

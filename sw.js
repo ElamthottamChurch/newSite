@@ -10,7 +10,7 @@
  */
 'use strict';
 
-var CACHE_VERSION = 'elamthottam-pwa-v5';
+var CACHE_VERSION = 'elamthottam-pwa-v6';
 var CORE_ASSETS = [
   './',
   './index.html',
