@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="St. Antony the Abbot Church, Elamthottam Emblem">
+  <defs>
+    <!-- Circular text paths -->
+    <path id="topArc" d="M 64,256 A 192,192 0 1,1 448,256" fill="none" />
+    <path id="botArc" d="M 60,256 A 196,196 0 1,0 452,256" fill="none" />
+
+    <!-- Clip for inner medallion illustration -->
+    <clipPath id="innerClip">
+      <circle cx="256" cy="256" r="158" />
+    </clipPath>
+
+    <!-- Sacred gold gradient for central dome & accents -->
+    <linearGradient id="goldDome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0d380" />
+      <stop offset="48%" stop-color="#d4af5a" />
+      <stop offset="100%" stop-color="#9a7220" />
+    </linearGradient>
+
+    <!-- Warm sky wash inside medallion -->
+    <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f1e3" />
+      <stop offset="68%" stop-color="#efe5cf" />
+      <stop offset="100%" stop-color="#e3d3b1" />
+    </linearGradient>
+
+    <!-- Side dome silver-ivory gradient -->
+    <linearGradient id="sideDome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#faf7f0" />
+      <stop offset="55%" stop-color="#e4dcc8" />
+      <stop offset="100%" stop-color="#bfb398" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer circular ivory badge -->
+  <circle cx="256" cy="256" r="256" fill="#faf7f0" />
+  <circle cx="256" cy="256" r="244" fill="none" stroke="#0e223d" stroke-width="10" />
+  <circle cx="256" cy="256" r="232" fill="none" stroke="#d4af5a" stroke-width="3" />
+
+  <!-- Navy seal ring background -->
+  <circle cx="256" cy="256" r="228" fill="#0e223d" />
+  <circle cx="256" cy="256" r="168" fill="none" stroke="#d4af5a" stroke-width="2.5" />
+  <circle cx="256" cy="256" r="162" fill="none" stroke="#faf7f0" stroke-width="1.5" opacity="0.55" />
+
+  <!-- Outer ring lettering -->
+  <text fill="#faf7f0" font-family="Georgia, 'Times New Roman', serif" font-size="25.5" font-weight="700" letter-spacing="2.2">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">ST. ANTONY THE ABBOT CHURCH</textPath>
+  </text>
+  <text fill="#f0d380" font-family="Georgia, 'Times New Roman', serif" font-size="22.5" font-weight="700" letter-spacing="3.2">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">ELAMTHOTTAM &#8226; EST. 1872</textPath>
+  </text>
+
+  <!-- Side 4-point sacred gold stars -->
+  <g fill="#d4af5a">
+    <path d="M 60,256 L 66,251 L 72,256 L 66,261 Z M 66,248 L 69,256 L 66,264 L 63,256 Z" />
+    <path d="M 440,256 L 446,251 L 452,256 L 446,261 Z M 446,248 L 449,256 L 446,264 L 443,256 Z" />
+  </g>
+
+  <!-- Inner medallion background & real church illustration -->
+  <g clip-path="url(#innerClip)">
+    <circle cx="256" cy="256" r="158" fill="url(#skyWash)" />
+
+    <!-- Subtle golden sunburst halo behind central dome -->
+    <g stroke="#d4af5a" stroke-width="2" opacity="0.45" stroke-linecap="round">
+      <line x1="256" y1="108" x2="256" y2="124" />
+      <line x1="224" y1="115" x2="231" y2="130" />
+      <line x1="288" y1="115" x2="281" y2="130" />
+      <line x1="196" y1="132" x2="207" y2="144" />
+      <line x1="316" y1="132" x2="305" y2="144" />
+    </g>
+
+    <!-- Distant Kerala coconut palm silhouettes (framing left & right) -->
+    <g fill="#1c3554" opacity="0.32">
+      <!-- Left palm -->
+      <path d="M 122,332 Q 126,275 118,225 L 125,225 Q 134,275 130,332 Z" />
+      <path d="M 121,226 C 98,214 82,226 76,238 C 94,230 107,230 121,231 Z" />
+      <path d="M 122,226 C 102,202 88,200 76,204 C 95,208 109,216 122,228 Z" />
+      <path d="M 122,226 C 118,198 110,185 100,178 C 114,191 120,206 123,226 Z" />
+      <path d="M 123,226 C 138,200 150,192 162,190 C 148,202 136,214 124,228 Z" />
+      <path d="M 123,226 C 145,214 159,218 168,228 C 151,224 138,225 123,230 Z" />
+      <!-- Right palm -->
+      <path d="M 384,332 Q 382,272 392,220 L 385,220 Q 374,272 376,332 Z" />
+      <path d="M 389,221 C 412,210 428,222 436,234 C 418,226 404,226 389,227 Z" />
+      <path d="M 388,221 C 408,197 422,195 434,200 C 415,204 402,212 388,223 Z" />
+      <path d="M 388,221 C 392,193 400,180 410,173 C 396,186 390,201 387,221 Z" />
+      <path d="M 387,221 C 372,195 360,187 348,185 C 362,197 374,209 386,223 Z" />
+      <path d="M 387,221 C 364,209 351,214 342,224 C 358,220 372,220 387,226 Z" />
+    </g>
+
+    <!-- Connecting sloping sanctuary roof wings -->
+    <polygon points="184,268 232,232 232,292 184,292" fill="#b45a4a" stroke="#0e223d" stroke-width="2.5" stroke-linejoin="round" />
+    <polygon points="328,268 280,232 280,292 328,292" fill="#b45a4a" stroke="#0e223d" stroke-width="2.5" stroke-linejoin="round" />
+
+    <!-- Left Bell Tower -->
+    <g>
+      <path d="M 155,214 C 155,188 164,174 176,174 C 188,174 197,188 197,214 Z" fill="url(#sideDome)" stroke="#0e223d" stroke-width="2.5" />
+      <!-- Left small finial cross -->
+      <path d="M 176,158 L 176,174 M 170,164 L 182,164" stroke="#b88a2e" stroke-width="3" stroke-linecap="round" />
+      <!-- Belfry cornice -->
+      <rect x="148" y="212" width="56" height="8" rx="2" fill="#0e223d" />
+      <!-- Tower body -->
+      <rect x="152" y="220" width="48" height="106" fill="#f7f1e3" stroke="#0e223d" stroke-width="2.5" />
+      <!-- Terracotta pilasters -->
+      <rect x="152" y="220" width="9" height="106" fill="#b45a4a" stroke="#0e223d" stroke-width="1.5" />
+      <rect x="191" y="220" width="9" height="106" fill="#b45a4a" stroke="#0e223d" stroke-width="1.5" />
+      <!-- Belfry arch opening -->
+      <path d="M 164,255 L 164,239 A 12,12 0 0,1 188,239 L 188,255 Z" fill="#0e223d" />
+      <path d="M 172,248 Q 176,240 180,248 L 182,253 L 170,253 Z" fill="#d4af5a" />
+      <!-- Lower round window -->
+      <circle cx="176" cy="274" r="7" fill="#0e223d" stroke="#b88a2e" stroke-width="1.5" />
+    </g>
+
+    <!-- Right Bell Tower -->
+    <g>
+      <path d="M 315,214 C 315,188 324,174 336,174 C 348,174 357,188 357,214 Z" fill="url(#sideDome)" stroke="#0e223d" stroke-width="2.5" />
+      <!-- Right small finial cross -->
+      <path d="M 336,158 L 336,174 M 330,164 L 342,164" stroke="#b88a2e" stroke-width="3" stroke-linecap="round" />
+      <!-- Belfry cornice -->
+      <rect x="308" y="212" width="56" height="8" rx="2" fill="#0e223d" />
+      <!-- Tower body -->
+      <rect x="312" y="220" width="48" height="106" fill="#f7f1e3" stroke="#0e223d" stroke-width="2.5" />
+      <!-- Terracotta pilasters -->
+      <rect x="312" y="220" width="9" height="106" fill="#b45a4a" stroke="#0e223d" stroke-width="1.5" />
+      <rect x="351" y="220" width="9" height="106" fill="#b45a4a" stroke="#0e223d" stroke-width="1.5" />
+      <!-- Belfry arch opening -->
+      <path d="M 324,255 L 324,239 A 12,12 0 0,1 348,239 L 348,255 Z" fill="#0e223d" />
+      <path d="M 332,248 Q 336,240 340,248 L 342,253 L 330,253 Z" fill="#d4af5a" />
+      <!-- Lower round window -->
+      <circle cx="336" cy="274" r="7" fill="#0e223d" stroke="#b88a2e" stroke-width="1.5" />
+    </g>
+
+    <!-- Central Sanctuary Tower -->
+    <g>
+      <!-- Iconic Golden Dome -->
+      <path d="M 222,190 C 222,150 238,132 256,132 C 274,132 290,150 290,190 Z" fill="url(#goldDome)" stroke="#0e223d" stroke-width="2.8" />
+      <path d="M 243,189 C 243,157 248,139 256,134 C 252,146 250,164 250,189 Z" fill="#faf0c8" opacity="0.55" />
+
+      <!-- Syro-Malabar Mar Thoma Cross crowning the dome -->
+      <g stroke="#b88a2e" stroke-width="3.6" stroke-linecap="round" fill="#d4af5a">
+        <line x1="256" y1="108" x2="256" y2="132" />
+        <line x1="244" y1="118" x2="268" y2="118" />
+        <circle cx="256" cy="107" r="2.6" stroke="none" />
+        <circle cx="243" cy="118" r="2.4" stroke="none" />
+        <circle cx="269" cy="118" r="2.4" stroke="none" />
+      </g>
+
+      <!-- Drum cornice -->
+      <rect x="215" y="187" width="82" height="10" rx="2.5" fill="#0e223d" />
+      <!-- Central tower body -->
+      <rect x="220" y="197" width="72" height="130" fill="#faf7f0" stroke="#0e223d" stroke-width="2.8" />
+      <!-- Terracotta vertical corner columns -->
+      <rect x="220" y="197" width="11" height="130" fill="#b45a4a" stroke="#0e223d" stroke-width="1.6" />
+      <rect x="281" y="197" width="11" height="130" fill="#b45a4a" stroke="#0e223d" stroke-width="1.6" />
+
+      <!-- Circular Clock Window -->
+      <circle cx="256" cy="222" r="14" fill="#0e223d" stroke="#d4af5a" stroke-width="2.6" />
+      <path d="M 256,213 L 256,222 L 263,225" fill="none" stroke="#f0d380" stroke-width="2.2" stroke-linecap="round" />
+
+      <!-- Sacred Eucharistic Emblem Plaque -->
+      <rect x="242" y="246" width="28" height="32" rx="3" fill="#faf7f0" stroke="#d4af5a" stroke-width="1.8" />
+      <circle cx="256" cy="259" r="6" fill="#d4af5a" />
+      <path d="M 256,265 L 256,274 M 251,274 L 261,274" stroke="#b88a2e" stroke-width="2" stroke-linecap="round" />
+    </g>
+
+    <!-- Front Portico Balcony & Triple Arched Entrance -->
+    <rect x="136" y="287" width="240" height="11" rx="2" fill="#faf7f0" stroke="#0e223d" stroke-width="2.5" />
+    <!-- Subtle balcony balustrade ticks -->
+    <g stroke="#0e223d" stroke-width="1.6" opacity="0.55">
+      <line x1="150" y1="288" x2="150" y2="297" />
+      <line x1="164" y1="288" x2="164" y2="297" />
+      <line x1="178" y1="288" x2="178" y2="297" />
+      <line x1="192" y1="288" x2="192" y2="297" />
+      <line x1="206" y1="288" x2="206" y2="297" />
+      <line x1="220" y1="288" x2="220" y2="297" />
+      <line x1="234" y1="288" x2="234" y2="297" />
+      <line x1="248" y1="288" x2="248" y2="297" />
+      <line x1="264" y1="288" x2="264" y2="297" />
+      <line x1="278" y1="288" x2="278" y2="297" />
+      <line x1="292" y1="288" x2="292" y2="297" />
+      <line x1="306" y1="288" x2="306" y2="297" />
+      <line x1="320" y1="288" x2="320" y2="297" />
+      <line x1="334" y1="288" x2="334" y2="297" />
+      <line x1="348" y1="288" x2="348" y2="297" />
+      <line x1="362" y1="288" x2="362" y2="297" />
+    </g>
+
+    <!-- Lower Portico Wall & Triple Doors -->
+    <rect x="144" y="298" width="224" height="38" fill="#f3ede0" stroke="#0e223d" stroke-width="2.5" />
+    <path d="M 164,336 L 164,316 A 12,12 0 0,1 188,316 L 188,336 Z" fill="#0e223d" />
+    <path d="M 240,336 L 240,312 A 16,16 0 0,1 272,312 L 272,336 Z" fill="#0e223d" />
+    <path d="M 324,336 L 324,316 A 12,12 0 0,1 348,316 L 348,336 Z" fill="#0e223d" />
+
+    <!-- Foreground Steps & Parish Ground -->
+    <rect x="86" y="336" width="340" height="84" fill="#0e223d" />
+    <line x1="128" y1="343" x2="384" y2="343" stroke="#d4af5a" stroke-width="2" />
+    <line x1="146" y1="351" x2="366" y2="351" stroke="#faf7f0" stroke-width="1.2" opacity="0.45" />
+
+    <!-- Iconic Foreground Open-Air Granite Cross (Kal-kurishu) -->
+    <g>
+      <!-- Cross shaft & trefoil arms (clear ivory/gold contrast against dark steps) -->
+      <path d="M 251,322 L 251,363 L 261,363 L 261,322 Z" fill="#faf7f0" stroke="#0e223d" stroke-width="1.6" />
+      <path d="M 239,332 L 273,332 L 273,340 L 239,340 Z" fill="#faf7f0" stroke="#0e223d" stroke-width="1.6" />
+      <circle cx="256" cy="321" r="3.8" fill="#faf7f0" stroke="#0e223d" stroke-width="1.4" />
+      <circle cx="238" cy="336" r="3.4" fill="#faf7f0" stroke="#0e223d" stroke-width="1.4" />
+      <circle cx="274" cy="336" r="3.4" fill="#faf7f0" stroke="#0e223d" stroke-width="1.4" />
+      <!-- Stepped Granite Pedestal -->
+      <rect x="242" y="362" width="28" height="8" rx="1.5" fill="#d4af5a" stroke="#0e223d" stroke-width="1.4" />
+      <rect x="231" y="370" width="50" height="9" rx="2" fill="#173357" stroke="#d4af5a" stroke-width="1.8" />
+      <rect x="218" y="379" width="76" height="11" rx="2" fill="#0e223d" stroke="#d4af5a" stroke-width="1.8" />
+    </g>
+  </g>
+</svg>
