@@ -32,7 +32,7 @@ jobs:
           $htmlFiles = Get-ChildItem -Path "*.html"
           $errors = @()
 
-          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/i18n-ml.js", "assets/js/site.js", "assets/data/news.json")) {
+          foreach ($required in @("robots.txt", "sitemap.xml", "site.webmanifest", "assets/css/style.css", "assets/js/i18n-ml.js", "assets/js/site.js", "assets/data/news.json", "sw.js", "offline.html")) {
             if (-not (Test-Path $required)) {
               $errors += "Missing required site file: $required"
             }

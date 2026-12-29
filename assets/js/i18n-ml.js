@@ -601,4 +601,5 @@ window.ELAMTHOTTAM_I18N_ML = {
   'newsAdmin.preview.title': 'വെബ്സൈറ്റിൽ കാണുന്ന രീതി',
   'newsAdmin.preview.note': 'അപ്‌ലോഡ് ചെയ്യുന്ന ഫയലുകൾ Google Drive-ലെ “Elamthottam News Uploads” ഫോൾഡറിൽ സുരക്ഷിതമായി സൂക്ഷിച്ച് സന്ദർശകർക്ക് വായിക്കാൻ മാത്രം ലഭ്യമാക്കും.',
 
+  'pwa.install': 'ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക',
 };

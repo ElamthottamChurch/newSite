@@ -27,7 +27,7 @@ jobs:
       - name: Stage runtime site files (exclude raw source originals & unused media)
         run: |
           mkdir -p _site/assets/vendor/bootstrap-icons
-          cp *.html robots.txt sitemap.xml site.webmanifest _site/
+          cp *.html robots.txt sitemap.xml site.webmanifest sw.js _site/
           cp -r assets/css assets/data assets/js _site/assets/
           mkdir -p _site/assets/img
           cp -r assets/img/optimized _site/assets/img/
