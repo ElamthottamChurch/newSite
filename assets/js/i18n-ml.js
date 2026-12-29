@@ -194,7 +194,6 @@ window.ELAMTHOTTAM_I18N_ML = {
   'asst.meta.ordainedVal': '26 ഡിസംബർ 2013',
   'asst.meta.birthdayVal': '18 ഡിസംബർ 1986',
   'asst.meta.feastVal': 'മാർച്ച് 19',
-  'asst.meta.priestId': 'വൈദിക ഐഡി',
 
   /* Sacred Celebrations */
   'feasts.eyebrow': 'തിരുനാൾ കലണ്ടർ',
