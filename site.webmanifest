@@ -1,21 +1,57 @@
 {
+  "id": "./index.html",
   "name": "St. Antony the Abbot Church, Elamthottam",
   "short_name": "Elamthottam Pally",
-  "description": "Syro-Malabar Eparchy of Pala (Est. 1872) — Holy Qurbana timings, parish history, patron saint, and priest directory.",
-  "start_url": "./index.html",
+  "description": "Syro-Malabar Eparchy of Pala (Est. 1872) — Holy Qurbana timings, parish news, patron saint, and priest directory.",
+  "lang": "en",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait-primary",
   "background_color": "#faf7f0",
   "theme_color": "#0e223d",
+  "categories": ["lifestyle", "social"],
   "icons": [
     {
       "src": "assets/img/optimized/logo-128.png",
       "sizes": "128x128",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "assets/img/optimized/logo-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/optimized/logo-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Holy Qurbana Timings",
+      "short_name": "Timings",
+      "description": "View weekly Holy Qurbana and Novena schedules",
+      "url": "./index.html#timings",
+      "icons": [{ "src": "assets/img/optimized/logo-128.png", "sizes": "128x128", "type": "image/png" }]
+    },
+    {
+      "name": "Parish News",
+      "short_name": "News",
+      "description": "Read the latest parish announcements",
+      "url": "./news.html",
+      "icons": [{ "src": "assets/img/optimized/logo-128.png", "sizes": "128x128", "type": "image/png" }]
+    },
+    {
+      "name": "Our Priests",
+      "short_name": "Priests",
+      "description": "Current clergy and former vicars directory",
+      "url": "./our_priests.html",
+      "icons": [{ "src": "assets/img/optimized/logo-128.png", "sizes": "128x128", "type": "image/png" }]
     }
   ]
 }

@@ -4458,3 +4458,68 @@ body.has-site-banner .site-header {
 body.has-site-banner main {
   margin-top: var(--banner-offset, 0px);
 }
+
+/* ==========================================================================
+   Progressive Web App (PWA) Install Button & Offline/Online Toast
+   ========================================================================== */
+.pwa-install-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.56rem 1.05rem;
+  min-height: 42px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 175, 90, 0.55);
+  background: rgba(212, 175, 90, 0.14);
+  color: var(--gold-400);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), border-color var(--transition);
+}
+
+.pwa-install-btn[hidden] {
+  display: none;
+}
+
+.pwa-install-btn:hover {
+  background: var(--gold-400);
+  border-color: var(--gold-400);
+  color: var(--navy-950);
+}
+
+.pwa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 16px);
+  z-index: 1200;
+  max-width: min(92vw, 440px);
+  padding: 0.72rem 1.15rem;
+  border-radius: 999px;
+  background: var(--navy-950);
+  color: #fff;
+  border: 1px solid rgba(212, 175, 90, 0.45);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pwa-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.pwa-toast--success {
+  border-color: rgba(74, 222, 128, 0.6);
+}
+
+.pwa-toast--warn {
+  border-color: rgba(251, 191, 36, 0.7);
+}

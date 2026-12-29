@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0e223d">
+  <title>Offline | St. Antony the Abbot Church, Elamthottam</title>
+  <link rel="icon" href="assets/img/optimized/logo-128.png">
+  <link rel="apple-touch-icon" href="assets/img/optimized/logo-128.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .offline-shell {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem;
+      background: linear-gradient(155deg, #091526 0%, #0e223d 55%, #173357 100%);
+      color: #fff;
+    }
+    .offline-card {
+      width: min(520px, 100%);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(212, 175, 90, 0.35);
+      border-radius: 22px;
+      padding: 2rem 1.6rem;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
+    }
+    .offline-logo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 1rem;
+      border: 2px solid rgba(212, 175, 90, 0.55);
+      display: block;
+    }
+    .offline-card h1 {
+      color: #fff;
+      font-size: 1.75rem;
+      margin: 0 0 0.5rem;
+    }
+    .offline-card p {
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.95rem;
+      margin: 0 0 1.4rem;
+    }
+    .offline-timings {
+      background: rgba(9, 21, 38, 0.55);
+      border: 1px solid rgba(212, 175, 90, 0.25);
+      border-radius: 14px;
+      padding: 1rem 1.15rem;
+      text-align: left;
+      margin-bottom: 1.4rem;
+    }
+    .offline-timings h2 {
+      color: #d4af5a;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 0 0 0.65rem;
+      font-family: var(--font-sans);
+    }
+    .offline-timings ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.48rem;
+      font-size: 0.9rem;
+    }
+    .offline-timings li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.75rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    .offline-timings span {
+      color: #d4af5a;
+      font-weight: 600;
+      text-align: right;
+    }
+    .offline-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: center;
+    }
+    .offline-actions .btn {
+      min-height: 44px;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="offline-shell">
+    <section class="offline-card" aria-labelledby="offline-title">
+      <img class="offline-logo" src="assets/img/optimized/logo-128.png" width="72" height="72"
+        alt="St. Antony the Abbot Church Emblem">
+      <h1 id="offline-title">You&rsquo;re Offline</h1>
+      <p>No internet connection right now, but essential parish timings are saved on your device.</p>
+
+      <div class="offline-timings">
+        <h2>Holy Qurbana Timings</h2>
+        <ul>
+          <li><strong>Sunday</strong><span>06:45 am &bull; 09:30 am</span></li>
+          <li><strong>Mon &ndash; Sat (Excl. Thu)</strong><span>06:25 am</span></li>
+          <li><strong>Wednesday</strong><span>07:00 am Novena</span></li>
+          <li><strong>Thursday (Patron Day)</strong><span>05:00 am &bull; 06:15 am &bull; 07:15 am Novena</span></li>
+        </ul>
+      </div>
+
+      <div class="offline-actions">
+        <button type="button" class="btn btn-primary" onclick="location.reload()">
+          <i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Try Again
+        </button>
+        <a href="index.html" class="btn btn-outline-light">
+          <i class="bi bi-house-door" aria-hidden="true"></i> Home
+        </a>
+        <a href="news.html" class="btn btn-outline-light">
+          <i class="bi bi-newspaper" aria-hidden="true"></i> News
+        </a>
+      </div>
+    </section>
+  </main>
+</body>
+
+</html>
